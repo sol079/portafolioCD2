@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Guía Completa CSS3 · Tarea 04 · Cultura Digital 2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --rosa-oscuro:  #c2185b;
+      --rosa-medio:   #e91e8c;
+      --rosa-vivo:    #f06292;
+      --rosa-claro:   #f8bbd0;
+      --rosa-palido:  #fce4ec;
+      --hueso:        #faf6f0;
+      --blanco:       #ffffff;
+      --negro:        #1a1a1a;
+      --gris:         #555;
+      --gris-claro:   #888;
+      --code-bg:      #1a1a2e;
+      --css-azul:     #1572b6;
+      --css-claro:    #33a9dc;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--hueso);
+      color: var(--negro);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* ══ BOTÓN REGRESAR FIJO ══ */
+    .btn-back {
+      position: fixed;
+      top: 22px; left: 22px;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,.95);
+      border: 2px solid var(--rosa-claro);
+      color: var(--rosa-oscuro);
+      text-decoration: none;
+      font-family: 'Fredoka One', cursive;
+      font-size: 0.88rem;
+      letter-spacing: 0.05em;
+      padding: 9px 20px 9px 16px;
+      border-radius: 40px;
+      box-shadow: 0 4px 18px rgba(194,24,91,.18);
+      backdrop-filter: blur(8px);
+      transition: background .2s, transform .2s;
+    }
+    .btn-back:hover { background: var(--rosa-palido); transform: translateX(-4px); }
+
+    /* ══ ÍNDICE FLOTANTE ══ */
+    .toc {
+      position: fixed;
+      right: 22px; top: 50%;
+      transform: translateY(-50%);
+      z-index: 900;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .toc-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--rosa-claro);
+      border: 2px solid var(--rosa-vivo);
+      cursor: pointer;
+      transition: transform .2s, background .2s;
+      display: block;
+    }
+    .toc-dot:hover { transform: scale(1.6); background: var(--rosa-medio); }
+    @media(max-width:900px){ .toc{display:none;} }
+
+    /* ══ HERO ══ */
+    .hero {
+      background: linear-gradient(135deg, #020c1b 0%, #0a1628 35%, #0d2a5e 70%, var(--css-azul) 100%);
+      min-height: 340px;
+      display: flex;
+      align-items: stretch;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content:'';position:absolute;width:560px;height:560px;border-radius:50%;
+      background:radial-gradient(circle,rgba(21,114,182,.22) 0%,transparent 65%);
+      top:-210px;right:-130px;
+    }
+    .hero::after {
+      content:'';position:absolute;width:300px;height:300px;border-radius:50%;
+      background:radial-gradient(circle,rgba(51,169,220,.14) 0%,transparent 65%);
+      bottom:-110px;left:-70px;
+    }
+
+    .hero-content {
+      flex:1;display:flex;align-items:center;justify-content:space-between;
+      gap:40px;padding:90px 60px 50px;position:relative;z-index:2;flex-wrap:wrap;
+    }
+    .hero-text { flex:1; min-width:260px; }
+
+    .hero-tag {
+      display:inline-block;font-family:'Fredoka One',cursive;font-size:.72rem;
+      letter-spacing:.24em;text-transform:uppercase;color:#7dd3fc;
+      background:rgba(125,211,252,.12);border:1.5px solid rgba(125,211,252,.35);
+      padding:5px 18px;border-radius:30px;margin-bottom:16px;
+    }
+    .hero-tarea {
+      font-family:'Fredoka One',cursive;font-size:.8rem;letter-spacing:.18em;
+      text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:10px;
+    }
+    .hero-title {
+      font-family:'Fredoka One',cursive;font-size:clamp(2rem,5vw,3.5rem);
+      color:#fff;line-height:1.08;margin-bottom:14px;
+    }
+    .hero-title span { color:#7dd3fc; }
+    .hero-subtitle {
+      font-size:.95rem;color:rgba(255,255,255,.5);font-weight:700;
+      letter-spacing:.06em;margin-bottom:22px;
+    }
+    .hero-meta {
+      display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+    }
+    .hero-meta span {
+      display:flex;align-items:center;gap:6px;
+      font-size:.82rem;color:rgba(255,255,255,.4);font-weight:700;
+    }
+    .hero-meta i { color:#7dd3fc; }
+
+    /* CSS preview chips */
+    .hero-preview {
+      display:flex;flex-direction:column;gap:10px;max-width:270px;
+    }
+    .preview-chip {
+      background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+      border-radius:10px;padding:8px 14px;
+      font-family:'Fira Code',monospace;font-size:.78rem;color:rgba(255,255,255,.65);
+    }
+    .preview-chip .css-prop { color:#7dd3fc; }
+    .preview-chip .css-val  { color:#f1fa8c; }
+    .preview-chip .css-sel  { color:#ff79c6; }
+
+    /* Barra de stats */
+    .levels-bar {
+      background:#050d1a;display:flex;justify-content:center;flex-wrap:wrap;
+      border-bottom:2px solid rgba(21,114,182,.35);
+    }
+    .level-item {
+      padding:14px 28px;text-align:center;
+      border-right:1px solid rgba(255,255,255,.05);
+    }
+    .level-item:last-child{border-right:none;}
+    .level-num {
+      font-family:'Fredoka One',cursive;font-size:1.4rem;color:#7dd3fc;display:block;
+    }
+    .level-label {
+      font-size:.7rem;color:rgba(255,255,255,.38);text-transform:uppercase;
+      letter-spacing:.12em;font-weight:700;
+    }
+
+    /* ══ WRAPPER ══ */
+    .page-wrapper {
+      max-width:980px;margin:0 auto;padding:60px 32px 80px;flex:1;
+    }
+
+    .intro-box {
+      background:var(--rosa-palido);border-left:5px solid var(--rosa-medio);
+      border-radius:0 16px 16px 0;padding:22px 26px;margin-bottom:52px;
+    }
+    .intro-box p {
+      font-size:1.02rem;color:var(--rosa-oscuro);font-weight:700;line-height:1.68;
+    }
+
+    /* ══ SECTION HEADER ══ */
+    .section-anchor { display:block;margin-top:-80px;padding-top:80px; }
+
+    .cat-header {
+      display:flex;align-items:center;gap:16px;margin-bottom:28px;
+      padding-bottom:16px;border-bottom:2px solid var(--rosa-claro);
+    }
+    .cat-header-icon {
+      width:50px;height:50px;border-radius:16px;
+      display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    }
+    .cat-header-icon i{color:white;font-size:1.3rem;}
+    .cat-header h2 {
+      font-family:'Fredoka One',cursive;font-size:1.65rem;
+      color:var(--rosa-oscuro);letter-spacing:.02em;
+    }
+    .cat-header p{font-size:.84rem;color:var(--gris-claro);font-weight:700;margin-top:2px;}
+
+    /* ══ CONTENT CARD ══ */
+    .content-card {
+      background:var(--blanco);border-radius:20px;
+      border:1.5px solid var(--rosa-claro);
+      box-shadow:0 4px 20px rgba(194,24,91,.07);
+      overflow:hidden;margin-bottom:28px;
+    }
+    .content-card-header {
+      display:flex;align-items:center;gap:14px;padding:18px 24px;
+      background:linear-gradient(135deg,#f0f8ff,#e8f4ff);
+      border-bottom:1.5px solid var(--rosa-claro);
+    }
+    .cc-icon {
+      width:38px;height:38px;border-radius:10px;
+      display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    }
+    .cc-icon i{color:white;font-size:.95rem;}
+    .content-card-header h3 {
+      font-family:'Fredoka One',cursive;font-size:1.15rem;
+      color:var(--css-azul);letter-spacing:.02em;
+    }
+    .content-card-header p{font-size:.8rem;color:var(--gris-claro);font-weight:700;margin-top:1px;}
+
+    .content-card-body{padding:22px 26px;}
+    .content-card-body p {
+      font-size:.93rem;color:var(--gris);line-height:1.75;font-weight:600;margin-bottom:14px;
+    }
+    .content-card-body p:last-child{margin-bottom:0;}
+
+    /* Props grid */
+    .props-grid {
+      display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px;margin-top:6px;
+    }
+    .prop-item {
+      background:#f0f8ff;border:1.5px solid #bfdbfe;border-radius:12px;padding:12px 14px;
+      display:flex;align-items:flex-start;gap:10px;
+    }
+    .prop-item code {
+      font-family:'Fira Code',monospace;font-size:.8rem;color:var(--css-azul);font-weight:600;
+      flex-shrink:0;background:#dbeafe;padding:2px 8px;border-radius:6px;
+      display:inline-block;min-width:90px;
+    }
+    .prop-item .prop-desc{font-size:.78rem;color:var(--gris);font-weight:700;line-height:1.45;}
+
+    /* ══ SYNTAX BLOCK ══ */
+    .syntax-block {
+      background:var(--code-bg);border-radius:0 0 18px 18px;
+      border-top:2px solid rgba(21,114,182,.3);overflow:hidden;
+    }
+    .syntax-header {
+      display:flex;align-items:center;justify-content:space-between;
+      padding:10px 20px;border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .syntax-title {
+      font-family:'Fredoka One',cursive;font-size:.75rem;letter-spacing:.16em;
+      text-transform:uppercase;color:rgba(255,255,255,.35);
+      display:flex;align-items:center;gap:7px;
+    }
+    .syntax-title i{color:var(--rosa-vivo);}
+    .win-dots{display:flex;gap:6px;}
+    .win-dot{width:10px;height:10px;border-radius:50%;}
+    .wd-r{background:#ff5f57}.wd-y{background:#febc2e}.wd-g{background:#28c840}
+
+    .syntax-body{padding:18px 24px 22px;overflow-x:auto;}
+    pre{font-family:'Fira Code',monospace;font-size:.82rem;line-height:1.72;color:#e2e8f0;}
+
+    /* Syntax colors */
+    .kw  {color:#ff79c6;font-weight:600;}
+    .fn  {color:#50fa7b;}
+    .str {color:#f1fa8c;}
+    .cm  {color:#6272a4;font-style:italic;}
+    .num {color:#bd93f9;}
+    .tag {color:#ff79c6;}
+    .atr {color:#50fa7b;}
+    .val {color:#f1fa8c;}
+    .sel {color:#8be9fd;}
+    .prop{color:#ff79c6;}
+    .pval{color:#f1fa8c;}
+    .unit{color:#bd93f9;}
+    .at  {color:#8be9fd;}
+
+    /* Note boxes */
+    .note-box {
+      display:flex;gap:14px;align-items:flex-start;border-radius:14px;
+      padding:16px 20px;margin:14px 0;font-size:.88rem;font-weight:700;line-height:1.6;
+    }
+    .note-box i{font-size:1.1rem;flex-shrink:0;margin-top:2px;}
+    .note-box.tip  {background:#f0fdf4;border-left:4px solid #22c55e;color:#166534;}
+    .note-box.tip i{color:#22c55e;}
+    .note-box.warn {background:#fefce8;border-left:4px solid #eab308;color:#854d0e;}
+    .note-box.warn i{color:#eab308;}
+    .note-box.info {background:#eff6ff;border-left:4px solid #3b82f6;color:#1e40af;}
+    .note-box.info i{color:#3b82f6;}
+    .note-box.css  {background:#f0f8ff;border-left:4px solid var(--css-azul);color:#1e3a5f;}
+    .note-box.css i{color:var(--css-azul);}
+
+    /* Demo visual CSS (live preview) */
+    .demo-strip {
+      background:#fff8f5;border:1.5px solid var(--rosa-claro);
+      border-radius:14px;padding:20px 22px;margin:16px 0;
+      display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+    }
+    .demo-strip .demo-label {
+      font-family:'Fredoka One',cursive;font-size:.75rem;
+      letter-spacing:.14em;text-transform:uppercase;
+      color:var(--rosa-oscuro);flex-shrink:0;
+    }
+    .demo-strip .demo-items {
+      display:flex;gap:12px;flex-wrap:wrap;align-items:center;
+    }
+
+    /* Tabla atributos */
+    .attr-table {
+      width:100%;border-collapse:collapse;border-radius:14px;
+      overflow:hidden;font-size:.86rem;margin:12px 0;
+      box-shadow:0 2px 12px rgba(194,24,91,.08);
+    }
+    .attr-table thead tr {
+      background:linear-gradient(90deg,var(--css-azul),var(--css-claro));color:white;
+    }
+    .attr-table th {
+      padding:12px 16px;font-family:'Fredoka One',cursive;
+      font-size:.82rem;letter-spacing:.08em;text-align:left;
+    }
+    .attr-table td {
+      padding:10px 16px;color:var(--gris);font-weight:700;
+      border-bottom:1px solid #fce4ec;
+    }
+    .attr-table tbody tr:nth-child(even){background:var(--rosa-palido);}
+    .attr-table tbody tr:hover{background:#fce4ec;}
+    .attr-table code {
+      font-family:'Fira Code',monospace;font-size:.8rem;
+      background:#dbeafe;color:var(--css-azul);padding:1px 7px;border-radius:5px;
+    }
+
+    /* Separador */
+    .sep {
+      display:flex;align-items:center;gap:12px;margin:16px 0 44px;
+    }
+    .sep::before,.sep::after {
+      content:'';flex:1;height:1.5px;background:var(--rosa-claro);border-radius:2px;
+    }
+    .sep span{font-size:1rem;color:var(--rosa-vivo);}
+
+    .lang-section{margin-bottom:56px;}
+
+    /* Cuadros de color demo */
+    .color-swatch {
+      width:40px;height:40px;border-radius:8px;
+      display:inline-block;border:2px solid rgba(0,0,0,.1);
+    }
+
+    /* Box model visual */
+    .box-model-demo {
+      background:#1a1a2e;border-radius:14px;padding:24px;
+      display:flex;align-items:center;justify-content:center;margin:16px 0;
+    }
+
+    /* Flexbox demo boxes */
+    .flex-demo {
+      background:#1e3a5f;border-radius:10px;padding:14px;
+      display:flex;gap:8px;margin:8px 0;
+    }
+    .flex-box {
+      background:#3b82f6;color:white;border-radius:6px;
+      font-family:'Fira Code',monospace;font-size:.75rem;
+      padding:8px 12px;font-weight:600;
+    }
+
+    /* Grid demo */
+    .grid-demo {
+      background:#1e3a5f;border-radius:10px;padding:14px;
+      display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0;
+    }
+    .grid-box {
+      background:#7c3aed;color:white;border-radius:6px;
+      font-family:'Fira Code',monospace;font-size:.72rem;
+      padding:8px;font-weight:600;text-align:center;
+    }
+
+    /* Botón volver */
+    .back-footer{text-align:center;margin-top:56px;}
+    .btn-volver {
+      display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+      background:linear-gradient(135deg,var(--rosa-vivo),var(--rosa-medio));
+      color:white;font-family:'Fredoka One',cursive;font-size:1rem;
+      letter-spacing:.08em;padding:14px 34px;border-radius:40px;
+      box-shadow:0 6px 22px rgba(233,30,140,.3);transition:transform .2s,box-shadow .2s;
+    }
+    .btn-volver:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 10px 30px rgba(233,30,140,.45);}
+
+    /* Footer */
+    footer {
+      background:linear-gradient(135deg,#c2185b,#e91e8c);color:rgba(255,255,255,.75);
+      text-align:center;padding:38px 40px;display:flex;flex-direction:column;align-items:center;gap:7px;
+    }
+    .footer-escuela{font-family:'Fredoka One',cursive;font-size:1rem;color:#fff;max-width:520px;line-height:1.4;}
+    .footer-linea{width:44px;height:3px;background:rgba(255,255,255,.5);border-radius:3px;margin:6px auto;}
+    .footer-especialidad{font-family:'Fredoka One',cursive;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;color:#fce4ec;}
+    .footer-nombre{font-size:.88rem;color:rgba(255,255,255,.6);font-weight:700;}
+
+    @media(max-width:640px){
+      .hero-content{padding:70px 24px 40px;}
+      .page-wrapper{padding:40px 20px 60px;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ BOTÓN REGRESAR FIJO ══ -->
+<a href="index.html" class="btn-back"><i class="fas fa-arrow-left"></i> Regresar</a>
+
+<!-- ══ ÍNDICE FLOTANTE ══ -->
+<nav class="toc" aria-label="Índice">
+  <a class="toc-dot" href="#s1"></a>
+  <a class="toc-dot" href="#s2"></a>
+  <a class="toc-dot" href="#s3"></a>
+  <a class="toc-dot" href="#s4"></a>
+  <a class="toc-dot" href="#s5"></a>
+  <a class="toc-dot" href="#s6"></a>
+  <a class="toc-dot" href="#s7"></a>
+  <a class="toc-dot" href="#s8"></a>
+  <a class="toc-dot" href="#s9"></a>
+  <a class="toc-dot" href="#s10"></a>
+  <a class="toc-dot" href="#s11"></a>
+  <a class="toc-dot" href="#s12"></a>
+  <a class="toc-dot" href="#s13"></a>
+</nav>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-tag">✦ Tarea 04 · Cultura Digital 2 ✦</div>
+      <div class="hero-tarea">Inteligencia Artificial — CBTIS 144</div>
+      <h1 class="hero-title">Guía Completa<br><span>CSS 3</span></h1>
+      <div class="hero-subtitle">De cero a dominar los estilos de la web</div>
+      <div class="hero-meta">
+        <span><i class="fas fa-user-graduate"></i> Sol Luna</span>
+        <span><i class="fas fa-layer-group"></i> 13 temas</span>
+        <span><i class="fas fa-paint-brush"></i> 80+ propiedades</span>
+        <span><i class="fas fa-clock"></i> 18 min lectura</span>
+      </div>
+    </div>
+    <div class="hero-preview">
+      <div class="preview-chip"><span class="css-sel">.card</span> {</div>
+      <div class="preview-chip">&nbsp;&nbsp;<span class="css-prop">background</span>: <span class="css-val">#ffffff</span>;</div>
+      <div class="preview-chip">&nbsp;&nbsp;<span class="css-prop">border-radius</span>: <span class="css-val">16px</span>;</div>
+      <div class="preview-chip">&nbsp;&nbsp;<span class="css-prop">box-shadow</span>: <span class="css-val">0 4px 20px</span></div>
+      <div class="preview-chip">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="css-val">rgba(0,0,0,.1)</span>;</div>
+      <div class="preview-chip">&nbsp;&nbsp;<span class="css-prop">transition</span>: <span class="css-val">all .3s ease</span>;</div>
+      <div class="preview-chip">}</div>
+    </div>
+  </div>
+</div>
+
+<!-- Barra de stats -->
+<div class="levels-bar">
+  <div class="level-item"><span class="level-num">1996</span><span class="level-label">Año de creación</span></div>
+  <div class="level-item"><span class="level-num">CSS3</span><span class="level-label">Versión actual</span></div>
+  <div class="level-item"><span class="level-num">300+</span><span class="level-label">Propiedades disponibles</span></div>
+  <div class="level-item"><span class="level-num">W3C</span><span class="level-label">Organismo estándar</span></div>
+  <div class="level-item"><span class="level-num">#2</span><span class="level-label">Lenguaje más usado</span></div>
+</div>
+
+<!-- ══ CONTENIDO ══ -->
+<div class="page-wrapper">
+
+  <div class="intro-box">
+    <p>CSS (Cascading Style Sheets — Hojas de Estilo en Cascada) es el lenguaje que da vida visual a las páginas web. Sin CSS, HTML es solo texto plano. Con CSS controlas colores, tipografías, espaciados, animaciones, layouts y diseño responsivo. Esta guía te lleva de cero a dominar CSS3 con teoría, ejemplos prácticos y código real. 🎨</p>
+  </div>
+
+  <!-- ══════════════════ S1: ¿QUÉ ES CSS? ══════════════════ -->
+  <span class="section-anchor" id="s1"></span>
+  <div class="lang-section">
+    <div class="cat-header">
+      <div class="cat-header-icon" style="background:linear-gradient(135deg,#1572b6,#33a9dc)"><i class="fas fa-question-circle"></i></div>
+      <div><h2>1. ¿Qué es CSS y cómo funciona?</h2><p>Conceptos fundamentales antes de escribir tu primera regla</p></div>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-header">
+        <div class="cc-icon" style="background:linear-gradient(135deg,#1572b6,#33a9dc)"><i class="fas fa-info-circle"></i></div>
+        <div><h3>Definición, sintaxis y formas de incluir CSS</h3><p>La anatomía de una regla CSS</p></div>
+      </div>
+      <div class="content-card-body">
+        <p>CSS es el lenguaje que separa la presentación del contenido. Una <strong>regla CSS</strong> tiene tres partes: el <strong>selector</strong> (¿a qué elemento apunta?), la <strong>propiedad</strong> (¿qué cambia?) y el <strong>valor</strong> (¿cómo cambia?). Juntos forman una <strong>declaración</strong>.</p>
+
+        <div class="note-box css">
+          <i class="fas fa-lightbulb"></i>
+          <div><strong>Anatomía de una regla CSS:</strong><br>
+          <code style="font-family:'Fira Code',monospace">selector { propiedad: valor; }</code><br>
+          Ejemplo: <code style="font-family:'Fira Code',monospace">h1 { color: #e91e8c; font-size: 2rem; }</code></div>
+        </div>
+
+        <p>Hay <strong>tres formas</strong> de incluir CSS en HTML, ordenadas de mejor a peor práctica:</p>
+        <div class="props-grid">
+          <div class="prop-item"><code>Externo</code><span class="prop-desc">Archivo .css separado vinculado con &lt;link&gt;. La mejor práctica para proyectos reales.</span></div>
+          <div class="prop-item"><code>Interno</code><span class="prop-desc">Bloque &lt;style&gt; dentro del &lt;head&gt;. Útil para páginas únicas o prototipos.</span></div>
+          <div class="prop-item"><code>En línea</code><span class="prop-desc">Atributo style="" en la etiqueta HTML. Evitar: mezcla estructura y presentación.</span></div>
+        </div>
+
+        <div class="note-box tip">
+          <i class="fas fa-star"></i>
+          <div><strong>La "C" de Cascada:</strong> Cuando varias reglas aplican al mismo elemento, CSS decide cuál gana por <strong>especificidad</strong> y <strong>orden</strong>. Una regla más específica siempre gana a una más general. Si son iguales, gana la última declarada.</div>
+        </div>
+      </div>
+      <div class="syntax-block">
+        <div class="syntax-header">
+          <div class="win-dots"><div class="win-dot wd-r"></div><div class="win-dot wd-y"></div><div class="win-dot wd-g"></div></div>
+          <div class="syntax-title"><i class="fas fa-code"></i> Las 3 formas de incluir CSS</div><div></div>
+        </div>
+        <div class="syntax-body">
+<pre><span class="cm">/* ── 1. CSS EXTERNO (recomendado) ── */</span>
+<span class="cm">/* En HTML: */</span>
+<span class="tag">&lt;link</span> <span class="atr">rel</span>=<span class="val">"stylesheet"</span> <span class="atr">href</span>=<span class="val">"css/estilos.css"</span><span class="tag">/&gt;</span>
+
+<span class="cm">/* En estilos.css: */</span>
+<span class="sel">body</span> {
+  <span class="prop">font-family</span>: <span class="pval">'Nunito', sans-serif</span>;
+  <span class="prop">background</span>: <span class="pval">#faf6f0</span>;
+}
+
+<span class="cm">/* ── 2. CSS INTERNO ── */</span>
+<span class="tag">&lt;style&gt;</span>
+  <span class="sel">h1</span> { <span class="prop">color</span>: <span class="pval">#e91e8c</span>; }
+<span class="tag">&lt;/style&gt;</span>
+
+<span class="cm">/* ── 3. CSS EN LÍNEA (evitar) ── */</span>
+<span class="tag">&lt;p</span> <span class="atr">style</span>=<span class="val">"color: red; font-size: 18px;"</span><span class="tag">&gt;</span>
+  Texto rojo
+<span class="tag">&lt;/p&gt;</span>
+
+<span class="cm">/* ── Comentarios en CSS ── */</span>
+<span class="cm">/* Esto es un comentario — no se muestra */</span>
+
+<span class="cm">/* ── Especificidad (de mayor a menor): ── */</span>
+<span class="cm">/* !important  →  id  →  clase  →  etiqueta */</span>
+<span class="sel">#titulo</span>       { <span class="prop">color</span>: <span class="pval">blue</span>;  }  <span class="cm">/* gana */</span>
+<span class="sel">.titulo-rojo</span>  { <span class="prop">color</span>: <span class="pval">red</span>;   }
+<span class="sel">h1</span>             { <span class="prop">color</span>: <span class="pval">green</span>; }  <span class="cm">/* pierde */</span></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ S2: SELECTORES ══════════════════ -->
+  <span class="section-anchor" id="s2"></span>
+  <div class="lang-section">
+    <div class="cat-header">
+      <div class="cat-header-icon" style="background:linear-gradient(135deg,#c2185b,#e91e8c)"><i class="fas fa-crosshairs"></i></div>
+      <div><h2>2. Selectores CSS</h2><p>Cómo apuntar exactamente al elemento que quieres estilizar</p></div>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-header">
+        <div class="cc-icon" style="background:linear-gradient(135deg,#c2185b,#e91e8c)"><i class="fas fa-mouse-pointer"></i></div>
+        <div><h3>Todos los tipos de selectores</h3><p>Desde los básicos hasta los avanzados</p></div>
+      </div>
+      <div class="content-card-body">
+        <table class="attr-table">
+          <thead><tr><th>Selector</th><th>Ejemplo</th><th>Selecciona...</th></tr></thead>
+          <tbody>
+            <tr><td><code>Etiqueta</code></td><td><code>p { }</code></td><td>Todos los párrafos del documento.</td></tr>
+            <tr><td><code>.clase</code></td><td><code>.tarjeta { }</code></td><td>Todos los elementos con class="tarjeta".</td></tr>
+            <tr><td><code>#id</code></td><td><code>#hero { }</code></td><td>El elemento único con id="hero".</td></tr>
+            <tr><td><code>*</code></td><td><code>* { }</code></td><td>Todos los elementos. Universal.</td></tr>
+            <tr><td><code>A, B</code></td><td><code>h1, h2 { }</code></td><td>h1 Y h2 al mismo tiempo.</td></tr>
+            <tr><td><code>A B</code></td><td><code>nav a { }</code></td><td>Todo enlace dentro de nav (descendiente).</td></tr>
+            <tr><td><code>A > B</code></td><td><code>ul > li { }</code></td><td>Solo hijos directos de ul.</td></tr>
+            <tr><td><code>A + B</code></td><td><code>h2 + p { }</code></td><td>El primer párrafo inmediatamente después de h2.</td></tr>
+            <tr><td><code>A ~ B</code></td><td><code>h2 ~ p { }</code></td><td>Todos los párrafos hermanos después de h2.</td></tr>
+            <tr><td><code>[atributo]</code></td><td><code>[required] { }</code></td><td>Elementos con el atributo required.</td></tr>
+            <tr><td><code>[attr="val"]</code></td><td><code>[type="email"] { }</code></td><td>Inputs de tipo email.</td></tr>
+            <tr><td><code>[attr^="val"]</code></td><td><code>[href^="https"] { }</code></td><td>Hrefs que empiezan con https.</td></tr>
+            <tr><td><code>[attr*="val"]</code></td><td><code>[class*="btn"] { }</code></td><td>Clases que contienen "btn".</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="syntax-block">
+        <div class="syntax-header">
+          <div class="win-dots"><div class="win-dot wd-r"></div><div class="win-dot wd-y"></div><div class="win-dot wd-g"></div></div>
+          <div class="syntax-title"><i class="fas fa-code"></i> Selectores en práctica</div><div></div>
+        </div>
+        <div class="syntax-body">
+<pre><span class="cm">/* Selector de etiqueta — todos los h2 */</span>
+<span class="sel">h2</span> { <span class="prop">color</span>: <span class="pval">#e91e8c</span>; }
+
+<span class="cm">/* Selector de clase — reutilizable en varios elementos */</span>
+<span class="sel">.tarjeta</span> {
+  <span class="prop">background</span>: <span class="pval">white</span>;
+  <span class="prop">border-radius</span>: <span class="pval">16px</span>;
+  <span class="prop">padding</span>: <span class="pval">24px</span>;
+}
+
+<span class="cm">/* Múltiples clases en un mismo elemento */</span>
+<span class="cm">/* HTML: &lt;div class="tarjeta activa grande"&gt; */</span>
+<span class="sel">.tarjeta.activa</span> { <span class="prop">border</span>: <span class="pval">2px solid #e91e8c</span>; }
+
+<span class="cm">/* Selector de ID — único en la página */</span>
+<span class="sel">#portada</span> { <span class="prop">height</span>: <span class="pval">100vh</span>; }
+
+<span class="cm">/* Descendiente vs hijo directo */</span>
+<span class="sel">nav a</span>    { <span class="prop">color</span>: <span class="pval">white</span>; }      <span class="cm">/* todos los a dentro de nav */</span>
+<span class="sel">ul > li</span>  { <span class="prop">list-style</span>: <span class="pval">none</span>; } <span class="cm">/* solo hijos directos */</span>
+
+<span class="cm">/* Selector de atributo */</span>
+<span class="sel">input[type="text"]</span>  { <span class="prop">border</span>: <span class="pval">2px solid #1572b6</span>; }
+<span class="sel">a[href^="https"]</span>    { <span class="prop">color</span>: <span class="pval">green</span>; } <span class="cm">/* enlaces seguros */</span>
+<span class="sel">img[loading="lazy"]</span> { <span class="prop">opacity</span>: <span class="pval">.8</span>; }
+
+<span class="cm">/* Combinación: más específico */</span>
+<span class="sel">.seccion .tarjeta:first-child</span> {
+  <span class="prop">background</span>: <span class="pval">var(--rosa-palido)</span>;
+}</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sep"><span>🎨</span></div>
+
+  <!-- ══════════════════ S3: COLORES ══════════════════ -->
+  <span class="section-anchor" id="s3"></span>
+  <div class="lang-section">
+    <div class="cat-header">
+      <div class="cat-header-icon" style="background:linear-gradient(135deg,#7c3aed,#ec4899)"><i class="fas fa-palette"></i></div>
+      <div><h2>3. Colores y Fondos</h2><p>Todas las formas de definir color y trabajar con fondos</p></div>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-header">
+        <div class="cc-icon" style="background:linear-gradient(135deg,#7c3aed,#ec4899)"><i class="fas fa-fill-drip"></i></div>
+        <div><h3>Formatos de color y propiedades de fondo</h3><p>HEX, RGB, HSL, gradientes y más</p></div>
+      </div>
+      <div class="content-card-body">
+        <div class="demo-strip">
+          <span class="demo-label">Colores:</span>
+          <div class="demo-items">
+            <span class="color-swatch" style="background:#e91e8c" title="#e91e8c"></span>
+            <span class="color-swatch" style="background:rgb(233,30,140)" title="rgb()"></span>
+            <span class="color-swatch" style="background:hsl(327,80%,52%)" title="hsl()"></span>
+            <span class="color-swatch" style="background:rgba(233,30,140,.4)" title="rgba() transparente"></span>
+            <span class="color-swatch" style="background:linear-gradient(135deg,#e91e8c,#7c3aed)" title="gradiente"></span>
+            <span class="color-swatch" style="background:linear-gradient(to right,#fce4ec,#f8bbd0,#f48fb1)" title="gradiente pastel"></span>
+          </div>
+        </div>
+        <div class="props-grid" style="margin-top:14px">
+          <div class="prop-item"><code>color</code><span class="prop-desc">Color del texto y los elementos de texto como bordes de texto.</span></div>
+          <div class="prop-item"><code>background</code><span class="prop-desc">Shorthand: color, imagen, posición, tamaño, repetición y origen.</span></div>
+          <div class="prop-item"><code>background-color</code><span class="prop-desc">Color sólido de fondo. Acepta todos los formatos de color.</span></div>
+          <div class="prop-item"><code>background-image</code><span class="prop-desc">Imagen de fondo o gradiente (linear-gradient, radial-gradient).</span></div>
+          <div class="prop-item"><code>background-size</code><span class="prop-desc">cover (cubre todo), contain (cabe completo), o tamaño específico.</span></div>
+          <div class="prop-item"><code>background-position</code><span class="prop-desc">Center, top, bottom, left, right o coordenadas X Y.</span></div>
+          <div class="prop-item"><code>background-repeat</code><span class="prop-desc">repeat, no-repeat, repeat-x, repeat-y.</span></div>
+          <div class="prop-item"><code>opacity</code><span class="prop-desc">Transparencia del elemento completo. 0 = invisible, 1 = sólido.</span></div>
+        </div>
+        <div class="note-box tip" style="margin-top:14px">
+          <i class="fas fa-lightbulb"></i>
+          <div><strong>HEX vs RGB vs HSL:</strong> HEX (<code style="font-family:'Fira Code',monospace">#e91e8c</code>) es el más usado. RGB (<code style="font-family:'Fira Code',monospace">rgb(233,30,140)</code>) es intuitivo. HSL (<code style="font-family:'Fira Code',monospace">hsl(327,80%,52%)</code>) es el mejor para crear paletas: cambia solo el primer valor (matiz 0-360) para variar el color.</div>
+        </div>
+      </div>
+      <div class="syntax-block">
+        <div class="syntax-header">
+          <div class="win-dots"><div class="win-dot wd-r"></div><div class="win-dot wd-y"></div><div class="win-dot wd-g"></div></div>
+          <div class="syntax-title"><i class="fas fa-code"></i> Colores, fondos y gradientes</div><div></div>
+        </div>
+        <div class="syntax-body">
+<pre><span class="cm">/* ── Formatos de color ── */</span>
+<span class="sel">.ejemplo</span> {
+  <span class="prop">color</span>: <span class="pval">#e91e8c</span>;           <span class="cm">/* HEX */</span>
+  <span class="prop">color</span>: <span class="pval">rgb(233, 30, 140)</span>;  <span class="cm">/* RGB */</span>
+  <span class="prop">color</span>: <span class="pval">rgba(233,30,140,.5)</span>;<span class="cm">/* RGBA con transparencia */</span>
+  <span class="prop">color</span>: <span class="pval">hsl(327, 80%, 52%)</span>; <span class="cm">/* HSL: matiz,saturación,luz */</span>
+  <span class="prop">color</span>: <span class="pval">hotpink</span>;             <span class="cm">/* Nombre CSS */</span>
+  <span class="prop">color</span>: <span class="pval">currentColor</span>;       <span class="cm">/* Hereda color del padre */</span>
+  <span class="prop">color</span>: <span class="pval">transparent</span>;        <span class="cm">/* Completamente transparente */</span>
+}
+
+<span class="cm">/* ── Fondos sólidos ── */</span>
+<span class="sel">.tarjeta</span> {
+  <span class="prop">background-color</span>: <span class="pval">#fce4ec</span>;
+  <span class="prop">opacity</span>: <span class="pval">0.9</span>;               <span class="cm">/* 90% opaco */</span>
+}
+
+<span class="cm">/* ── Gradientes lineales ── */</span>
+<span class="sel">.hero</span> {
+  <span class="prop">background</span>: <span class="fn">linear-gradient</span>(
+    <span class="pval">135deg</span>,
+    <span class="pval">#c2185b 0%</span>,
+    <span class="pval">#e91e8c 50%</span>,
+    <span class="pval">#f06292 100%</span>
+  );
+}
+
+<span class="cm">/* ── Gradiente radial ── */</span>
+<span class="sel">.circulo</span> {
+  <span class="prop">background</span>: <span class="fn">radial-gradient</span>(
+    <span class="pval">circle</span>,
+    <span class="pval">#f48fb1 0%</span>,
+    <span class="pval">transparent 70%</span>
+  );
+}
+
+<span class="cm">/* ── Imagen de fondo ── */</span>
+<span class="sel">.portada</span> {
+  <span class="prop">background-image</span>:  <span class="fn">url</span>(<span class="pval">'banner.jpg'</span>);
+  <span class="prop">background-size</span>:     <span class="pval">cover</span>;
+  <span class="prop">background-position</span>: <span class="pval">center</span>;
+  <span class="prop">background-repeat</span>:   <span class="pval">no-repeat</span>;
+  <span class="prop">background-attachment</span>:<span class="pval">fixed</span>;  <span class="cm">/* efecto parallax */</span>
+}
+
+<span class="cm">/* ── Múltiples fondos ── */</span>
+<span class="sel">.multi-bg</span> {
+  <span class="prop">background</span>:
+    <span class="fn">linear-gradient</span>(<span class="pval">rgba(0,0,0,.4)</span>,<span class="pval">rgba(0,0,0,.4)</span>),
+    <span class="fn">url</span>(<span class="pval">'foto.jpg'</span>) <span class="pval">center/cover</span>;
+}</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ S4: TIPOGRAFÍA ══════════════════ -->
+  <span class="section-anchor" id="s4"></span>
+  <div class="lang-section">
+    <div class="cat-header">
+      <div class="cat-header-icon" style="background:linear-gradient(135deg,#0369a1,#0ea5e9)"><i class="fas fa-font"></i></div>
+      <div><h2>4. Tipografía y Texto</h2><p>Control total sobre fuentes, tamaños, espaciados y alineación</p></div>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-header">
+        <div class="cc-icon" style="background:linear-gradient(135deg,#0369a1,#0ea5e9)"><i class="fas fa-text-height"></i></div>
+        <div><h3>Propiedades de fuente y texto</h3><p>Todo lo que necesitas saber para tipografía web</p></div>
+      </div>
+      <div class="content-card-body">
+        <div class="props-grid">
+          <div class="prop-item"><code>font-family</code><span class="prop-desc">Fuente principal con alternativas: 'Nunito', Arial, sans-serif.</span></div>
+          <div class="prop-item"><code>font-size</code><span class="prop-desc">Tamaño: px, rem, em, %, vw. rem relativo al root; em relativo al padre.</span></div>
+          <div class="prop-item"><code>font-weight</code><span class="prop-desc">Grosor: 100–900 o bold/normal. 400=normal, 700=bold.</span></div>
+          <div class="prop-item"><code>font-style</code><span class="prop-desc">normal | italic | oblique.</span></div>
+          <div class="prop-item"><code>font-variant</code><span class="prop-desc">small-caps: texto en mayúsculas pequeñas.</span></div>
+          <div class="prop-item"><code>line-height</code><span class="prop-desc">Altura de línea. 1.5–1.8 es lo más legible para párrafos.</span></div>
+          <div class="prop-item"><code>letter-spacing</code><span class="prop-desc">Espacio entre caracteres. Positivo = más espacio.</span></div>
+          <div class="prop-item"><code>word-spacing</code><span class="prop-desc">Espacio entre palabras.</span></div>
+          <div class="prop-item"><code>text-align</code><span class="prop-desc">left | center | right | justify. Alineación del texto.</span></div>
+          <div class="prop-item"><code>text-decoration</code><span class="prop-desc">none | underline | overline | line-through.</span></div>
+          <div class="prop-item"><code>text-transform</code><span class="prop-desc">uppercase | lowercase | capitalize.</span></div>
+          <div class="prop-item"><code>text-shadow</code><span class="prop-desc">Sombra del texto: x y blur color.</span></div>
+          <div class="prop-item"><code>text-overflow</code><span class="prop-desc">ellipsis: corta con "..." cuando el texto no cabe.</span></div>
+          <div class="prop-item"><code>white-space</code><span class="prop-desc">nowrap: evita saltos de línea.</span></div>
+          <div class="prop-item"><code>@font-face</code><span class="prop-desc">Cargar fuentes personalizadas desde un archivo.</span></div>
+          <div class="prop-item"><code>clamp()</code><span class="prop-desc">Tamaño fluido: clamp(mínimo, preferido, máximo).</span></div>
+        </div>
+        <div class="note-box info" style="margin-top:14px">
+          <i class="fas fa-info-circle"></i>
+          <div><strong>rem vs em vs px:</strong> <code style="font-family:'Fira Code',monospace">px</code> = tamaño fijo. <code style="font-family:'Fira Code',monospace">rem</code> = relativo al &lt;html&gt; (16px por defecto) — ideal para accesibilidad. <code style="font-family:'Fira Code',monospace">em</code> = relativo al elemento padre — útil para componentes autocontenidos.</div>
+        </div>
+      </div>
+      <div class="syntax-block">
+        <div class="syntax-header">
+          <div class="win-dots"><div class="win-dot wd-r"></div><div class="win-dot wd-y"></div><div class="win-dot wd-g"></div></div>
+          <div class="syntax-title"><i class="fas fa-code"></i> Tipografía completa con Google Fonts</div><div></div>
+        </div>
+        <div class="syntax-body">
+<pre><span class="cm">/* ── Fuente de Google Fonts (en HTML &lt;head&gt;) ── */</span>
+<span class="tag">&lt;link</span> <span class="atr">href</span>=<span class="val">"https://fonts.googleapis.com/css2?
+      family=Fredoka+One&family=Nunito:wght@400;700&
+      family=Fira+Code&display=swap"</span>
+      <span class="atr">rel</span>=<span class="val">"stylesheet"</span><span class="tag">/&gt;</span>
+
+<span class="cm">/* ── Fuente personalizada con @font-face ── */</span>
+<span class="at">@font-face</span> {
+  <span class="prop">font-family</span>: <span class="pval">'MiFuente'</span>;
+  <span class="prop">src</span>: <span class="fn">url</span>(<span class="pval">'fonts/mifuente.woff2'</span>) <span class="pval">format('woff2')</span>;
+  <span class="prop">font-weight</span>: <span class="pval">400</span>;
+  <span class="prop">font-style</span>: <span class="pval">normal</span>;
+  <span class="prop">font-display</span>: <span class="pval">swap</span>; <span class="cm">/* evita texto invisible */</span>
+}
+
+<span class="cm">/* ── Sistema tipográfico completo ── */</span>
+<span class="sel">:root</span> {
+  <span class="prop">font-size</span>: <span class="pval">16px</span>; <span class="cm">/* base del rem */</span>
+}
+
+<span class="sel">body</span> {
+  <span class="prop">font-family</span>: <span class="pval">'Nunito', Arial, sans-serif</span>;
+  <span class="prop">font-size</span>:   <span class="pval">1rem</span>;        <span class="cm">/* 16px */</span>
+  <span class="prop">line-height</span>: <span class="pval">1.7</span>;
+  <span class="prop">color</span>:       <span class="pval">#1a1a1a</span>;
+}
+
+<span class="sel">h1</span> {
+  <span class="prop">font-family</span>:  <span class="pval">'Fredoka One', cursive</span>;
+  <span class="prop">font-size</span>:    <span class="fn">clamp</span>(<span class="pval">2rem, 5vw, 4rem</span>); <span class="cm">/* fluido */</span>
+  <span class="prop">font-weight</span>:  <span class="pval">900</span>;
+  <span class="prop">letter-spacing</span>: <span class="pval">-0.02em</span>;
+  <span class="prop">text-shadow</span>:  <span class="pval">0 2px 12px rgba(233,30,140,.2)</span>;
+}
+
+<span class="sel">p</span> {
+  <span class="prop">font-size</span>:   <span class="pval">1rem</span>;
+  <span class="prop">line-height</span>: <span class="pval">1.75</span>;
+  <span class="prop">text-align</span>:  <span class="pval">left</span>;
+}
+
+<span class="cm">/* ── Texto truncado con ellipsis ── */</span>
+<span class="sel">.titulo-corto</span> {
+  <span class="prop">white-space</span>:   <span class="pval">nowrap</span>;
+  <span class="prop">overflow</span>:      <span class="pval">hidden</span>;
+  <span class="prop">text-overflow</span>: <span class="pval">ellipsis</span>;
+  <span class="prop">max-width</span>:     <span class="pval">200px</span>;
+}</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sep"><span>📦</span></div>
+
+  <!-- ══════════════════ S5: BOX MODEL ══════════════════ -->
+  <span class="section-anchor" id="s5"></span>
+  <div class="lang-section">
+    <div class="cat-header">
+      <div class="cat-header-icon" style="background:linear-gradient(135deg,#065f46,#10b981)"><i class="fas fa-box-open"></i></div>
+      <div><h2>5. El Modelo de Caja (Box Model)</h2><p>El concepto más importante de CSS: todo elemento es una caja</p></div>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-header">
+        <div class="cc-icon" style="background:linear-gradient(135deg,#065f46,#10b981)"><i class="fas fa-border-all"></i></div>
+        <div><h3>Margin, Border, Padding y Content</h3><p>Las 4 capas que componen cada elemento HTML</p></div>
+      </div>
+      <div class="content-card-body">
+        <div class="box-model-demo">
+          <svg viewBox="0 0 420 280" xmlns="http://www.w3.org/2000/svg" width="100%" height="auto" style="max-width:420px">
+            <!-- Margin -->
+            <rect x="10" y="10" width="400" height="260" rx="8" fill="#2d1b69" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6 3"/>
+            <text x="220" y="32" text-anchor="middle" fill="#a78bfa" font-family="'Fredoka One',cursive" font-size="13" letter-spacing="2">MARGIN</text>
+            <!-- Border -->
+            <rect x="38" y="40" width="344" height="200" rx="6" fill="#1e3a5f" stroke="#3b82f6" stroke-width="3"/>
+            <text x="220" y="58" text-anchor="middle" fill="#93c5fd" font-family="'Fredoka One',cursive" font-size="12" letter-spacing="2">BORDER</text>
+            <!-- Padding -->
+            <rect x="68" y="68" width="284" height="144" rx="4" fill="#1a2e1a" stroke="#22c55e" stroke-width="2" stroke-dasharray="4 2"/>
+            <text x="220" y="84" text-anchor="middle" fill="#86efac" font-family="'Fredoka One',cursive" font-size="12" letter-spacing="2">PADDING</text>
+            <!-- Content -->
+            <rect x="100" y="96" width="220" height="88" rx="4" fill="#e91e8c"/>
+            <text x="210" y="142" text-anchor="middle" fill="white" font-family="'Fredoka One',cursive" font-size="15" letter-spacing="1">CONTENT</text>
+            <text x="210" y="162" text-anchor="middle" fill="rgba(255,255,255,.7)" font-family="'Fira Code',monospace" font-size="10">width × height</text>
+            <!-- Flechas medida -->
+            <text x="22" y="148" text-anchor="middle" fill="#a78bfa" font-size="9" font-family="'Fira Code',monospace" transform="rotate(-90,22,148)">margin</text>
+            <text x="53" y="148" text-anchor="middle" fill="#93c5fd" font-size="9" font-family="'Fira Code',monospace" transform="rotate(-90,53,148)">border</text>
+            <text x="84" y="148" text-anchor="middle" fill="#86efac" font-size="9" font-family="'Fira Code',monospace" transform="rotate(-90,84,148)">padding</text>
+          </svg>
+        </div>
+        <div class="props-grid">
+          <div class="prop-item"><code>margin</code><span class="prop-desc">Espacio externo. Separa el elemento de otros. Shorthand: top right bottom left.</span></div>
+          <div class="prop-item"><code>padding</code><span class="prop-desc">Espacio interno. Entre el contenido y el borde. Mismo shorthand que margin.</span></div>
+          <div class="prop-item"><code>border</code><span class="prop-desc">Borde. Shorthand: grosor estilo color. Ej: 2px solid #e91e8c.</span></div>
+          <div class="prop-item"><code>border-radius</code><span class="prop-desc">Esquinas redondeadas. 50% = círculo perfecto.</span></div>
+          <div class="prop-item"><code>width / height</code><span class="prop-desc">Ancho y alto del contenido. Admite px, %, rem, vw, vh, auto.</span></div>
+          <div class="prop-item"><code>max / min-width</code><span class="prop-desc">Límites de ancho. max-width: 1200px es estándar para centrar contenido.</span></div>
+          <div class="prop-item"><code>box-sizing</code><span class="prop-desc">border-box: el padding y border se incluyen en el width. Siempre usar esto.</span></div>
+          <div class="prop-item"><code>box-shadow</code><span class="prop-desc">Sombra exterior: x y blur spread color. Múltiples separadas por coma.</span></div>
+          <div class="prop-item"><code>outline</code><span class="prop-desc">Similar al border pero no ocupa espacio. Usado en focus de accesibilidad.</span></div>
+          <div class="prop-item"><code>overflow</code><span class="prop-desc">visible | hidden | scroll | auto. Qué pasa cuando el contenido se desborda.</span></div>
+        </div>
+      </div>
+      <div class="syntax-block">
+        <div class="syntax-header">
+          <div class="win-dots"><div class="win-dot wd-r"></div><div class="win-dot wd-y"></div><div class="win-dot wd-g"></div></div>
+          <div class="syntax-title"><i class="fas fa-code"></i> Box Model completo</div><div></div>
+        </div>
+        <div class="syntax-body">
+<pre><span class="cm">/* ── Reset universal: siempre al inicio ── */</span>
+<span class="sel">*</span>,
+<span class="sel">*::before</span>,
+<span class="sel">*::after</span> {
+  <span class="prop">box-sizing</span>: <span class="pval">border-box</span>; <span class="cm">/* ¡Siempre! */</span>
+  <span class="prop">margin</span>:     <span class="pval">0</span>;
+  <span class="prop">padding</span>:    <span class="pval">0</span>;
+}
+
+<span class="cm">/* ── Margin: espacio exterior ── */</span>
+<span class="sel">.elemento</span> {
+  <span class="prop">margin</span>: <span class="pval">20px</span>;               <span class="cm">/* todos los lados */</span>
+  <span class="prop">margin</span>: <span class="pval">20px 40px</span>;          <span class="cm">/* top/bottom left/right */</span>
+  <span class="prop">margin</span>: <span class="pval">10px 20px 30px 40px</span>;<span class="cm">/* top right bottom left */</span>
+  <span class="prop">margin</span>: <span class="pval">auto</span>;               <span class="cm">/* centrar horizontalmente */</span>
+}
+
+<span class="cm">/* ── Padding: espacio interior ── */</span>
+<span class="sel">.tarjeta</span> {
+  <span class="prop">padding</span>: <span class="pval">24px</span>;
+  <span class="prop">padding-top</span>: <span class="pval">32px</span>;
+  <span class="prop">padding-inline</span>: <span class="pval">24px</span>; <span class="cm">/* izq y der (lógico) */</span>
+}
+
+<span class="cm">/* ── Border: borde ── */</span>
+<span class="sel">.caja</span> {
+  <span class="prop">border</span>:        <span class="pval">2px solid #e91e8c</span>;
+  <span class="prop">border-radius</span>: <span class="pval">16px</span>;
+  <span class="prop">border-top</span>:    <span class="pval">4px solid #c2185b</span>;
+  <span class="prop">border-bottom</span>: <span class="pval">none</span>;
+}
+
+<span class="cm">/* ── Box shadow: sombras ── */</span>
+<span class="sel">.elevado</span> {
+  <span class="prop">box-shadow</span>: <span class="pval">0 4px 20px rgba(0,0,0,.1)</span>;   <span class="cm">/* suave */</span>
+  <span class="prop">box-shadow</span>: <span class="pval">0 8px 32px rgba(194,24,91,.2)</span>; <span class="cm">/* rosa */</span>
+  <span class="cm">/* inset: sombra interior */</span>
+  <span class="prop">box-shadow</span>: <span class="pval">inset 0 2px 8px rgba(0,0,0,.15)</span>;
+}
+
+<span class="cm">/* ── Overflow ── */</span>
+<span class="sel">.scroll-horizontal</span> {
+  <span class="prop">overflow-x</span>: <span class="pval">auto</span>;
+  <span class="prop">overflow-y</span>: <span class="pval">hidden</span>;
+  <span class="prop">white-space</span>: <span class="pval">nowrap</span>;
+}</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ S6: DISPLAY Y POSICIONAMIENTO ══════════════════ -->
+  <span class="section-anchor" id="s6"></span>
+  <div class="lang-section">
+    <div class="cat-header">
+      <div class="cat-header-icon" style="background:linear-gradient(135deg,#b45309,#f59e0b)"><i class="fas fa-th-large"></i></div>
+      <div><h2>6. Display y Posicionamiento</h2><p>Cómo fluyen y se colocan los elementos en la página</p></div>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-header">
+        <div class="cc-icon" style="background:linear-gradient(135deg,#b45309,#f59e0b)"><i class="fas fa-layer-group"></i></div>
+        <div><h3>display, position, z-index y float</h3><p>El control del flujo y la posición de cada elemento</p></div>
+      </div>
+      <div class="content-card-body">
+        <table class="attr-table">
+          <thead><tr><th>Propiedad/Valor</th><th>Comportamiento</th></tr></thead>
+          <tbody>
+            <tr><td><code>display: block</code></td><td>Ocupa todo el ancho disponible. Salto de línea antes y después. Ej: div, p, h1.</td></tr>
+            <tr><td><code>display: inline</code></td><td>Solo ocupa el espacio de su contenido. No acepta width/height. Ej: span, a, em.</td></tr>
+            <tr><td><code>display: inline-block</code></td><td>Lo mejor de ambos: en línea pero acepta width, height, margin vertical.</td></tr>
+            <tr><td><code>display: none</code></td><td>Oculta el elemento completamente. No ocupa espacio en el layout.</td></tr>
+            <tr><td><code>visibility: hidden</code></td><td>Oculta visualmente pero mantiene su espacio en el layout.</td></tr>
+            <tr><td><code>position: static</code></td><td>Por defecto. Sigue el flujo normal del documento.</td></tr>
+            <tr><td><code>position: relative</code></td><td>Se desplaza relative a su posición normal. Los hijos absolute lo toman como referencia.</td></tr>
+            <tr><td><code>position: absolute</code></td><td>Sale del flujo. Se posiciona respecto al padre relative/absolute más cercano.</td></tr>
+            <tr><td><code>position: fixed</code></td><td>Sale del flujo. Se fija en la pantalla al hacer scroll. Ej: navbar fija.</td></tr>
+            <tr><td><code>position: sticky</code></td><td>Se comporta como relative hasta un scroll threshold; luego como fixed.</td></tr>
+            <tr><td><code>z-index</code></td><td>Orden de apilamiento. Mayor número = encima. Solo funciona con position != static.</td></tr>
+            <tr><td><code>top/right/bottom/left</code></td><td>Desplazamiento desde ese lado. Solo funciona con position != static.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="syntax-block">
+        <div class="syntax-header">
+          <div class="win-dots"><div class="win-dot wd-r"></div><div class="win-dot wd-y"></div><div class="win-dot wd-g"></div></div>
+          <div class="syntax-title"><i class="fas fa-code"></i> Display y Position en práctica</div><div></div>
+        </div>
+        <div class="syntax-body">
+<pre><span class="cm">/* ── Botón inline-block clásico ── */</span>
+<span class="sel">.btn</span> {
+  <span class="prop">display</span>:       <span class="pval">inline-block</span>;
+  <span class="prop">padding</span>:       <span class="pval">10px 24px</span>;
+  <span class="prop">border-radius</span>: <span class="pval">30px</span>;
+  <span class="prop">background</span>:    <span class="pval">#e91e8c</span>;
+  <span class="prop">color</span>:         <span class="pval">white</span>;
+}
+
+<span class="cm">/* ── Navbar fija en la cima ── */</span>
+<span class="sel">.navbar</span> {
+  <span class="prop">position</span>: <span class="pval">fixed</span>;
+  <span class="prop">top</span>:      <span class="pval">0</span>;
+  <span class="prop">left</span>:     <span class="pval">0</span>;
+  <span class="prop">right</span>:    <span class="pval">0</span>;
+  <span class="prop">z-index</span>:  <span class="pval">1000</span>;
+}
+
+<span class="cm">/* ── Posicionar un badge sobre una tarjeta ── */</span>
+<span class="sel">.tarjeta</span> {
+  <span class="prop">position</span>: <span class="pval">relative</span>; <span class="cm">/* referencia */</span>
+}
+<span class="sel">.badge</span> {
+  <span class="prop">position</span>: <span class="pval">absolute</span>;
+  <span class="prop">top</span>:   <span class="pval">-10px</span>;
+  <span class="prop">right</span>: <span class="pval">-10px</span>;
+  <span class="prop">z-index</span>: <span class="pval">10</span>;
+}
+
+<span class="cm">/* ── Sticky: encabezado de tabla ── */</span>
+<span class="sel">thead tr</span> {
+  <span class="prop">position</span>: <span class="pval">sticky</span>;
+  <span class="prop">top</span>:      <span class="pval">0</span>;
+  <span class="prop">z-index</span>:  <span class="pval">5</span>;
+}
+
+<span class="cm">/* ── Centrar con position absolute ── */</span>
+<span class="sel">.centrado</span> {
+  <span class="prop">position</span>:  <span class="pval">absolute</span>;
+  <span class="prop">top</span>:       <span class="pval">50%</span>;
+  <span class="prop">left</span>:      <span class="pval">50%</span>;
+  <span class="prop">transform</span>: <span class="fn">translate</span>(<span class="pval">-50%, -50%</span>);
+}</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sep"><span>📐</span></div>
+
+  <!-- ══════════════════ S7: FLEXBOX ══════════════════ -->
+  <span class="section-anchor" id="s7"></span>
+  <div class="lang-section">
+    <div class="cat-header">
+      <div class="cat-header-icon" style="background:linear-gradient(135deg,#0d9488,#14b8a6)"><i class="fas fa-arrows-alt-h"></i></div>
+      <div><h2>7. Flexbox</h2><p>El sistema de layout unidimensional más poderoso de CSS</p></div>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-header">
+        <div class="cc-icon" style="background:linear-gradient(135deg,#0d9488,#14b8a6)"><i class="fas fa-grip-lines"></i></div>
+        <div><h3>Propiedades del contenedor y los hijos</h3><p>Flexbox en una sola dimensión: fila o columna</p></div>
+      </div>
+      <div class="content-card-body">
+        <div class="flex-demo">
+          <div class="flex-box">Item 1</div>
+          <div class="flex-box">Item 2</div>
+          <div class="flex-box">Item 3</div>
+          <div class="flex-box" style="margin-left:auto">Auto →</div>
+        </div>
+        <table class="attr-table" style="margin-top:14px">
+          <thead><tr><th>Propiedad</th><th>Valores principales</th><th>Aplica a...</th></tr></thead>
+          <tbody>
+            <tr><td><code>display: flex</code></td><td>—</td><td>Activa flexbox en el contenedor.</td></tr>
+            <tr><td><code>flex-direction</code></td><td>row | column | row-reverse | column-reverse</td><td>Contenedor: dirección del eje principal.</td></tr>
+            <tr><td><code>flex-wrap</code></td><td>nowrap | wrap | wrap-reverse</td><td>Contenedor: si los hijos se envuelven.</td></tr>
+            <tr><td><code>flex-flow</code></td><td>row wrap</td><td>Contenedor: shorthand de direction + wrap.</td></tr>
+            <tr><td><code>justify-content</code></td><td>flex-start | center | flex-end | space-between | space-around | space-evenly</td><td>Contenedor: eje principal.</td></tr>
+            <tr><td><code>align-items</code></td><td>stretch | center | flex-start | flex-end | baseline</td><td>Contenedor: eje cruzado (una línea).</td></tr>
+            <tr><td><code>align-content</code></td><td>igual que justify-content</td><td>Contenedor: eje cruzado (múltiples líneas).</td></tr>
+            <tr><td><code>gap</code></td><td>16px | 1rem 2rem</td><td>Contenedor: espacio entre hijos.</td></tr>
+            <tr><td><code>flex</code></td><td>1 | 0 1 auto | none</td><td>Hijo: shorthand grow shrink basis.</td></tr>
+            <tr><td><code>flex-grow</code></td><td>0 | 1 | 2...</td><td>Hijo: cuánto crece relativamente.</td></tr>
+            <tr><td><code>flex-shrink</code></td><td>0 | 1</td><td>Hijo: si puede encoger. 0 = no encoger.</td></tr>
+            <tr><td><code>flex-basis</code></td><td>auto | 200px | 30%</td><td>Hijo: tamaño inicial antes de distribuir.</td></tr>
+            <tr><td><code>align-self</code></td><td>auto | center | flex-start...</td><td>Hijo: sobrescribe align-items para este hijo.</td></tr>
+            <tr><td><code>order</code></td><td>0 | 1 | -1</td><td>Hijo: orden visual (sin cambiar HTML).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="syntax-block">
+        <div class="syntax-header">
+          <div class="win-dots"><div class="win-dot wd-r"></div><div class="win-dot wd-y"></div><div class="win-dot wd-g"></div></div>
+          <div class="syntax-title"><i class="fas fa-code"></i> Flexbox — Casos de uso reales</div><div></div>
+        </div>
+        <div class="syntax-body">
+<pre><span class="cm">/* ── Navbar con flexbox ── */</span>
+<span class="sel">.navbar</span> {
+  <span class="prop">display</span>:         <span class="pval">flex</span>;
+  <span class="prop">align-items</span>:     <span class="pval">center</span>;
+  <span class="prop">justify-content</span>: <span class="pval">space-between</span>;
+  <span class="prop">padding</span>:         <span class="pval">0 24px</span>;
+  <span class="prop">gap</span>:             <span class="pval">16px</span>;
+}
+<span class="sel">.navbar .logo</span>  { <span class="prop">margin-right</span>: <span class="pval">auto</span>; } <span class="cm">/* empuja el resto a la der. */</span>
+
+<span class="cm">/* ── Centrar vertical y horizontal ── */</span>
+<span class="sel">.hero</span> {
+  <span class="prop">display</span>:         <span class="pval">flex</span>;
+  <span class="prop">align-items</span>:     <span class="pval">center</span>;
+  <span class="prop">justify-content</span>: <span class="pval">center</span>;
+  <span class="prop">min-height</span>:      <span class="pval">100vh</span>;
+}
+
+<span class="cm">/* ── Cards que crecen igual ── */</span>
+<span class="sel">.cards-row</span> {
+  <span class="prop">display</span>:   <span class="pval">flex</span>;
+  <span class="prop">gap</span>:       <span class="pval">24px</span>;
+  <span class="prop">flex-wrap</span>: <span class="pval">wrap</span>;
+}
+<span class="sel">.card</span> {
+  <span class="prop">flex</span>: <span class="pval">1 1 280px</span>; <span class="cm">/* crece, encoge, base 280px */</span>
+}
+
+<span class="cm">/* ── Layout clásico sidebar + contenido ── */</span>
+<span class="sel">.layout</span> {
+  <span class="prop">display</span>: <span class="pval">flex</span>;
+  <span class="prop">gap</span>:     <span class="pval">24px</span>;
+}
+<span class="sel">.sidebar</span> { <span class="prop">flex</span>: <span class="pval">0 0 280px</span>; } <span class="cm">/* ancho fijo */</span>
+<span class="sel">.main</span>    { <span class="prop">flex</span>: <span class="pval">1</span>; }         <span class="cm">/* ocupa el resto */</span>
+
+<span class="cm">/* ── Cambiar orden visual con order ── */</span>
+<span class="sel">@media (max-width: 768px)</span> {
+  <span class="sel">.sidebar</span> { <span class="prop">order</span>: <span class="pval">2</span>; }  <span class="cm">/* va después del main en móvil */</span>
+  <span class="sel">.main</span>    { <span class="prop">order</span>: <span class="pval">1</span>; }
+}</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ S8: CSS GRID ══════════════════ -->
+  <span class="section-anchor" id="s8"></span>
+  <div class="lang-section">
+    <div class="cat-header">
+      <div class="cat-header-icon" style="background:linear-gradient(135deg,#7c3aed,#a855f7)"><i class="fas fa-border-all"></i></div>
+      <div><h2>8. CSS Grid</h2><p>El sistema de layout bidimensional para crear estructuras complejas</p></div>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-header">
+        <div class="cc-icon" style="background:linear-gradient(135deg,#7c3aed,#a855f7)"><i class="fas fa-table"></i></div>
+        <div><h3>Grid de 2 dimensiones: filas Y columnas</h3><p>Layouts imposibles con Flexbox, triviales con Grid</p></div>
+      </div>
+      <div class="content-card-body">
+        <div class="grid-demo">
+          <div class="grid-box" style="grid-column:span 3;background:#e91e8c">Header (span 3)</div>
+          <div class="grid-box" style="grid-row:span 2;background:#7c3aed">Sidebar</div>
+          <div class="grid-box" style="grid-column:span 2">Contenido Principal</div>
+          <div class="grid-box" style="grid-column:span 2">Artículo 2</div>
+          <div class="grid-box" style="grid-column:span 3;background:#0369a1">Footer (span 3)</div>
+        </div>
+        <div class="props-grid" style="margin-top:14px">
+          <div class="prop-item"><code>display: grid</code><span class="prop-desc">Activa CSS Grid en el contenedor.</span></div>
+          <div class="prop-item"><code>grid-template-columns</code><span class="prop-desc">Define las columnas: px, fr, %, repeat(), auto-fill, minmax().</span></div>
+          <div class="prop-item"><code>grid-template-rows</code><span class="prop-desc">Define las filas. auto = altura del contenido.</span></div>
+          <div class="prop-item"><code>grid-template-areas</code><span class="prop-desc">Nombra áreas del grid con strings. Visualización intuitiva del layout.</span></div>
+          <div class="prop-item"><code>gap / row-gap / column-gap</code><span class="prop-desc">Espacio entre celdas del grid.</span></div>
+          <div class="prop-item"><code>grid-column</code><span class="prop-desc">Hijo: start / end. span 2 = ocupa 2 columnas.</span></div>
+          <div class="prop-item"><code>grid-row</code><span class="prop-desc">Hijo: start / end. span 2 = ocupa 2 filas.</span></div>
+          <div class="prop-item"><code>grid-area</code><span class="prop-desc">Hijo: nombre del área definida en grid-template-areas.</span></div>
+          <div class="prop-item"><code>fr</code><span class="prop-desc">Fracción del espacio disponible. 1fr 2fr = 33%/66%.</span></div>
+          <div class="prop-item"><code>minmax()</code><span class="prop-desc">Tamaño entre mínimo y máximo. minmax(200px,1fr).</span></div>
+          <div class="prop-item"><code>auto-fill</code><span class="prop-desc">Rellena automáticamente con columnas que caben.</span></div>
+          <div class="prop-item"><code>place-items</code><span class="prop-desc">Shorthand de align-items y justify-items. center = centrado total.</span></div>
+        </div>
+      </div>
+      <div class="syntax-block">
+        <div class="syntax-header">
+          <div class="win-dots"><div class="win-dot wd-r"></div><div class="win-dot wd-y"></div><div class="win-dot wd-g"></div></div>
+          <div class="syntax-title"><i class="fas fa-code"></i> CSS Grid — Layout real de portafolio</div><div></div>
+        </div>
+        <div class="syntax-body">
+<pre><span class="cm">/* ── Grid responsivo de cards ── */</span>
+<span class="sel">.cards-grid</span> {
+  <span class="prop">display</span>:               <span class="pval">grid</span>;
+  <span class="prop">grid-template-columns</span>: <span class="fn">repeat</span>(<span class="pval">auto-fill, minmax(260px, 1fr)</span>);
+  <span class="prop">gap</span>:                   <span class="pval">28px</span>;
+}
+
+<span class="cm">/* ── Layout completo con áreas nombradas ── */</span>
+<span class="sel">.pagina</span> {
+  <span class="prop">display</span>:              <span class="pval">grid</span>;
+  <span class="prop">grid-template-columns</span>:<span class="pval">250px 1fr</span>;
+  <span class="prop">grid-template-rows</span>:   <span class="pval">80px 1fr 60px</span>;
+  <span class="prop">grid-template-areas</span>:
+    <span class="str">"header  header"</span>
+    <span class="str">"sidebar main  "</span>
+    <span class="str">"footer  footer"</span>;
+  <span class="prop">min-height</span>: <span class="pval">100vh</span>;
+  <span class="prop">gap</span>:        <span class="pval">0</span>;
+}
+
+<span class="sel">header</span>  { <span class="prop">grid-area</span>: <span class="pval">header</span>;  }
+<span class="sel">.sidebar</span>{ <span class="prop">grid-area</span>: <span class="pval">sidebar</span>; }
+<span class="sel">main</span>    { <span class="prop">grid-area</span>: <span class="pval">main</span>;    }
+<span class="sel">footer</span>  { <span class="prop">grid-area</span>: <span class="pval">footer</span>;  }
+
+<span class="cm">/* ── Móvil: una sola columna ── */</span>
+<span class="sel">@media (max-width: 768px)</span> {
+  <span class="sel">.pagina</span> {
+    <span class="prop">grid-template-columns</span>: <span class="pval">1fr</span>;
+    <span class="prop">grid-template-areas</span>:
+      <span class="str">"header"</span>
+      <span class="str">"main"</span>
+      <span class="str">"sidebar"</span>
+      <span class="str">"footer"</span>;
+  }
+}
+
+<span class="cm">/* ── Galería tipo masonry ── */</span>
+<span class="sel">.galeria</span> {
+  <span class="prop">display</span>:               <span class="pval">grid</span>;
+  <span class="prop">grid-template-columns</span>: <span class="fn">repeat</span>(<span class="pval">3, 1fr</span>);
+  <span class="prop">grid-auto-rows</span>:        <span class="pval">200px</span>;
+  <span class="prop">gap</span>:                   <span class="pval">16px</span>;
+}
+<span class="sel">.foto-grande</span> {
+  <span class="prop">grid-column</span>: <span class="pval">span 2</span>;
+  <span class="prop">grid-row</span>:    <span class="pval">span 2</span>;
+}</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sep"><span>📱</span></div>
+
+  <!-- ══════════════════ S9: RESPONSIVE ══════════════════ -->
+  <span class="section-anchor" id="s9"></span>
+  <div class="lang-section">
+    <div class="cat-header">
+      <div class="cat-header-icon" style="background:linear-gradient(135deg,#1d4ed8,#60a5fa)"><i class="fas fa-mobile-alt"></i></div>
+      <div><h2>9. Diseño Responsivo</h2><p>Que tu sitio se vea perfecto en cualquier pantalla</p></div>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-header">
+        <div class="cc-icon" style="background:linear-gradient(135deg,#1d4ed8,#60a5fa)"><i class="fas fa-expand-arrows-alt"></i></div>
+        <div><h3>Media Queries, unidades fluidas y viewport</h3><p>Adaptación inteligente a cada dispositivo</p></div>
+      </div>
+      <div class="content-card-body">
+        <div class="props-grid">
+          <div class="prop-item"><code>@media</code><span class="prop-desc">Aplica estilos según condición: ancho, orientación, resolución, modo oscuro.</span></div>
+          <div class="prop-item"><code>min-width</code><span class="prop-desc">Mobile first: estilos base para móvil, aumenta en breakpoints. Lo recomendado.</span></div>
+          <div class="prop-item"><code>max-width</code><span class="prop-desc">Desktop first: estilos base para desktop, reduce en breakpoints.</span></div>
+          <div class="prop-item"><code>vw / vh</code><span class="prop-desc">Viewport Width/Height. 100vw = ancho completo de pantalla. 100vh = alto completo.</span></div>
+          <div class="prop-item"><code>vmin / vmax</code><span class="prop-desc">El menor/mayor de vw y vh. Útil para elementos cuadrados responsivos.</span></div>
+          <div class="prop-item"><code>clamp()</code><span class="prop-desc">Valor fluido entre mínimo y máximo. Ideal para fuentes y espaciados.</span></div>
+          <div class="prop-item"><code>prefers-color-scheme</code><span class="prop-desc">Detecta si el usuario usa modo oscuro o claro.</span></div>
+          <div class="prop-item"><code>prefers-reduced-motion</code><span class="prop-desc">Detecta si el usuario prefiere menos animaciones. Accesibilidad.</span></div>
+        </div>
+        <div class="note-box tip" style="margin-top:14px">
+          <i class="fas fa-mobile-alt"></i>
+          <div><strong>Breakpoints estándar recomendados:</strong><br>
+          📱 Móvil: hasta 640px · 📟 Tablet: 641–1024px · 💻 Desktop: 1025px+<br>
+          Con Tailwind CSS: sm=640px · md=768px · lg=1024px · xl=1280px</div>
+        </div>
+      </div>
+      <div class="syntax-block">
+        <div class="syntax-header">
+          <div class="win-dots"><div class="win-dot wd-r"></div><div class="win-dot wd-y"></div><div class="win-dot wd-g"></div></div>
+          <div class="syntax-title"><i class="fas fa-code"></i> Media Queries y diseño responsivo</div><div></div>
+        </div>
+        <div class="syntax-body">
+<pre><span class="cm">/* ── MOBILE FIRST (recomendado) ── */</span>
+
+<span class="cm">/* Estilos base: para móvil */</span>
+<span class="sel">.cards-grid</span> {
+  <span class="prop">display</span>: <span class="pval">grid</span>;
+  <span class="prop">grid-template-columns</span>: <span class="pval">1fr</span>; <span class="cm">/* 1 columna en móvil */</span>
+  <span class="prop">gap</span>: <span class="pval">16px</span>;
+}
+
+<span class="cm">/* Tablet: 2 columnas */</span>
+<span class="at">@media</span> (<span class="prop">min-width</span>: <span class="pval">640px</span>) {
+  <span class="sel">.cards-grid</span> {
+    <span class="prop">grid-template-columns</span>: <span class="pval">repeat(2, 1fr)</span>;
+  }
+}
+
+<span class="cm">/* Desktop: 3 columnas */</span>
+<span class="at">@media</span> (<span class="prop">min-width</span>: <span class="pval">1024px</span>) {
+  <span class="sel">.cards-grid</span> {
+    <span class="prop">grid-template-columns</span>: <span class="pval">repeat(3, 1fr)</span>;
+    <span class="prop">gap</span>: <span class="pval">28px</span>;
+  }
+}
+
+<span class="cm">/* ── Orientación del dispositivo ── */</span>
+<span class="at">@media</span> (<span class="prop">orientation</span>: <span class="pval">landscape</span>) {
+  <span class="sel">.hero</span> { <span class="prop">min-height</span>: <span class="pval">70vh</span>; }
+}
+
+<span class="cm">/* ── Modo oscuro automático ── */</span>
+<span class="at">@media</span> (<span class="prop">prefers-color-scheme</span>: <span class="pval">dark</span>) {
+  <span class="sel">body</span> {
+    <span class="prop">background</span>: <span class="pval">#0a0a0a</span>;
+    <span class="prop">color</span>:      <span class="pval">#f0f0f0</span>;
+  }
+}
+
+<span class="cm">/* ── Reducir animaciones (accesibilidad) ── */</span>
+<span class="at">@media</span> (<span class="prop">prefers-reduced-motion</span>: <span class="pval">reduce</span>) {
+  <span class="sel">*</span> { <span class="prop">animation-duration</span>: <span class="pval">0.01ms</span> <span class="pval">!important</span>; }
+}
+
+<span class="cm">/* ── Tamaños fluidos con clamp() ── */</span>
+<span class="sel">h1</span> {
+  <span class="cm">/* mínimo 2rem, preferido 5vw, máximo 5rem */</span>
+  <span class="prop">font-size</span>: <span class="fn">clamp</span>(<span class="pval">2rem, 5vw, 5rem</span>);
+  <span class="prop">padding</span>:   <span class="fn">clamp</span>(<span class="pval">16px, 3vw, 48px</span>);
+}</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ S10: PSEUDOCLASES Y PSEUDOELEMENTOS ══════════════════ -->
+  <span class="section-anchor" id="s10"></span>
+  <div class="lang-section">
+    <div class="cat-header">
+      <div class="cat-header-icon" style="background:linear-gradient(135deg,#be185d,#f472b6)"><i class="fas fa-magic"></i></div>
+      <div><h2>10. Pseudoclases y Pseudoelementos</h2><p>Selectores avanzados para estados y partes de un elemento</p></div>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-header">
+        <div class="cc-icon" style="background:linear-gradient(135deg,#be185d,#f472b6)"><i class="fas fa-wand-magic-sparkles"></i></div>
+        <div><h3>Los selectores más poderosos de CSS</h3><p>Pseudoclases con : y Pseudoelementos con ::</p></div>
+      </div>
+      <div class="content-card-body">
+        <table class="attr-table">
+          <thead><tr><th>Selector</th><th>Descripción</th></tr></thead>
+          <tbody>
+            <tr><td><code>:hover</code></td><td>Al pasar el mouse. Efectos de hover en botones, cards, enlaces.</td></tr>
+            <tr><td><code>:focus</code></td><td>Cuando el elemento tiene foco (tab o clic). Importante para accesibilidad.</td></tr>
+            <tr><td><code>:active</code></td><td>Mientras se hace clic. Feedback visual inmediato.</td></tr>
+            <tr><td><code>:visited</code></td><td>Enlace ya visitado. Cambiar color para indicarlo al usuario.</td></tr>
+            <tr><td><code>:checked</code></td><td>Checkbox o radio seleccionado. Para custom checkboxes.</td></tr>
+            <tr><td><code>:disabled</code></td><td>Input o botón deshabilitado.</td></tr>
+            <tr><td><code>:first-child</code></td><td>El primer hijo de su padre.</td></tr>
+            <tr><td><code>:last-child</code></td><td>El último hijo de su padre.</td></tr>
+            <tr><td><code>:nth-child(n)</code></td><td>El hijo número n. 2n = pares, 2n+1 = impares, 3n = cada 3.</td></tr>
+            <tr><td><code>:not(selector)</code></td><td>Todos los elementos excepto el indicado.</td></tr>
+            <tr><td><code>:is()</code></td><td>Agrupa selectores. :is(h1,h2,h3) { }.</td></tr>
+            <tr><td><code>:where()</code></td><td>Como :is() pero con especificidad cero.</td></tr>
+            <tr><td><code>::before</code></td><td>Pseudoelemento: inserta contenido ANTES del contenido real.</td></tr>
+            <tr><td><code>::after</code></td><td>Pseudoelemento: inserta contenido DESPUÉS del contenido real.</td></tr>
+            <tr><td><code>::placeholder</code></td><td>El texto placeholder de un input.</td></tr>
+            <tr><td><code>::selection</code></td><td>El texto seleccionado con el mouse.</td></tr>
+            <tr><td><code>::first-line</code></td><td>La primera línea de un párrafo.</td></tr>
+            <tr><td><code>::first-letter</code></td><td>La primera letra de un párrafo. Para capitales decorativas.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="syntax-block">
+        <div class="syntax-header">
+          <div class="win-dots"><div class="win-dot wd-r"></div><div class="win-dot wd-y"></div><div class="win-dot wd-g"></div></div>
+          <div class="syntax-title"><i class="fas fa-code"></i> Pseudo-clases y pseudo-elementos</div><div></div>
+        </div>
+        <div class="syntax-body">
+<pre><span class="cm">/* ── Hover en botón ── */</span>
+<span class="sel">.btn</span> {
+  <span class="prop">background</span>:  <span class="pval">#e91e8c</span>;
+  <span class="prop">transition</span>:  <span class="pval">all .3s ease</span>;
+}
+<span class="sel">.btn:hover</span> {
+  <span class="prop">background</span>:  <span class="pval">#c2185b</span>;
+  <span class="prop">transform</span>:   <span class="fn">translateY</span>(<span class="pval">-3px</span>);
+  <span class="prop">box-shadow</span>:  <span class="pval">0 8px 24px rgba(194,24,91,.3)</span>;
+}
+<span class="sel">.btn:active</span> {
+  <span class="prop">transform</span>: <span class="fn">translateY</span>(<span class="pval">0</span>);
+}
+
+<span class="cm">/* ── Focus accesible ── */</span>
+<span class="sel">a:focus-visible</span>,
+<span class="sel">button:focus-visible</span> {
+  <span class="prop">outline</span>:        <span class="pval">3px solid #e91e8c</span>;
+  <span class="prop">outline-offset</span>: <span class="pval">3px</span>;
+}
+
+<span class="cm">/* ── Filas alternas de tabla ── */</span>
+<span class="sel">tr:nth-child(even)</span> { <span class="prop">background</span>: <span class="pval">#fce4ec</span>; }
+<span class="sel">tr:hover</span>           { <span class="prop">background</span>: <span class="pval">#f8bbd0</span>; }
+
+<span class="cm">/* ── ::before y ::after ── */</span>
+<span class="sel">.seccion-titulo::before</span> {
+  <span class="prop">content</span>: <span class="pval">'✦ '</span>;
+  <span class="prop">color</span>:   <span class="pval">#e91e8c</span>;
+}
+<span class="sel">.badge::after</span> {
+  <span class="prop">content</span>: <span class="pval">' 🌸'</span>;
+}
+
+<span class="cm">/* ── Decoración con ::before ── */</span>
+<span class="sel">.tarjeta::before</span> {
+  <span class="prop">content</span>:  <span class="pval">''</span>;
+  <span class="prop">position</span>: <span class="pval">absolute</span>;
+  <span class="prop">top</span>: <span class="pval">0</span>; <span class="prop">left</span>: <span class="pval">0</span>; <span class="prop">right</span>: <span class="pval">0</span>;
+  <span class="prop">height</span>:   <span class="pval">4px</span>;
+  <span class="prop">background</span>: <span class="fn">linear-gradient</span>(<span class="pval">90deg, #e91e8c, #f06292</span>);
+}
+
+<span class="cm">/* ── Texto seleccionado personalizado ── */</span>
+<span class="sel">::selection</span> {
+  <span class="prop">background</span>: <span class="pval">#f8bbd0</span>;
+  <span class="prop">color</span>:      <span class="pval">#880e4f</span>;
+}
+
+<span class="cm">/* ── Capital decorativa ── */</span>
+<span class="sel">p::first-letter</span> {
+  <span class="prop">font-size</span>:   <span class="pval">3rem</span>;
+  <span class="prop">font-family</span>: <span class="pval">'Fredoka One', cursive</span>;
+  <span class="prop">color</span>:       <span class="pval">#e91e8c</span>;
+  <span class="prop">float</span>:       <span class="pval">left</span>;
+  <span class="prop">line-height</span>: <span class="pval">1</span>;
+  <span class="prop">margin-right</span>:<span class="pval">6px</span>;
+}</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sep"><span>✨</span></div>
+
+  <!-- ══════════════════ S11: TRANSICIONES Y ANIMACIONES ══════════════════ -->
+  <span class="section-anchor" id="s11"></span>
+  <div class="lang-section">
+    <div class="cat-header">
+      <div class="cat-header-icon" style="background:linear-gradient(135deg,#0d9488,#6ee7b7)"><i class="fas fa-film"></i></div>
+      <div><h2>11. Transiciones y Animaciones</h2><p>Dar vida a la interfaz con movimiento y efectos CSS</p></div>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-header">
+        <div class="cc-icon" style="background:linear-gradient(135deg,#0d9488,#6ee7b7)"><i class="fas fa-play-circle"></i></div>
+        <div><h3>transition, animation y @keyframes</h3><p>Dos sistemas: cambios suaves y animaciones complejas</p></div>
+      </div>
+      <div class="content-card-body">
+        <div class="note-box info">
+          <i class="fas fa-info-circle"></i>
+          <div><strong>transition vs animation:</strong> <code style="font-family:'Fira Code',monospace">transition</code> suaviza cambios de estado (hover → normal). <code style="font-family:'Fira Code',monospace">animation</code> + <code style="font-family:'Fira Code',monospace">@keyframes</code> crea secuencias complejas que se reproducen automáticamente.</div>
+        </div>
+        <div class="props-grid" style="margin-top:14px">
+          <div class="prop-item"><code>transition</code><span class="prop-desc">Shorthand: propiedad duración timing-function delay.</span></div>
+          <div class="prop-item"><code>transition-property</code><span class="prop-desc">Qué propiedad animar: all, color, transform, opacity...</span></div>
+          <div class="prop-item"><code>transition-duration</code><span class="prop-desc">Duración: 0.3s, 500ms. 200-400ms es lo más natural.</span></div>
+          <div class="prop-item"><code>transition-timing-function</code><span class="prop-desc">ease | linear | ease-in | ease-out | ease-in-out | cubic-bezier().</span></div>
+          <div class="prop-item"><code>transform</code><span class="prop-desc">translate, scale, rotate, skew. No afecta el flujo del documento.</span></div>
+          <div class="prop-item"><code>@keyframes</code><span class="prop-desc">Define los estados de una animación: from/to o porcentajes 0%-100%.</span></div>
+          <div class="prop-item"><code>animation-name</code><span class="prop-desc">Nombre del @keyframes a usar.</span></div>
+          <div class="prop-item"><code>animation-duration</code><span class="prop-desc">Duración de un ciclo completo.</span></div>
+          <div class="prop-item"><code>animation-iteration-count</code><span class="prop-desc">Veces que se repite: número o infinite.</span></div>
+          <div class="prop-item"><code>animation-fill-mode</code><span class="prop-desc">forwards: mantiene el estado final. backwards: aplica estado inicial antes de empezar.</span></div>
+          <div class="prop-item"><code>animation-delay</code><span class="prop-desc">Retardo antes de empezar. Para animaciones escalonadas.</span></div>
+          <div class="prop-item"><code>animation-play-state</code><span class="prop-desc">running | paused. Pausar/reanudar con JS.</span></div>
+        </div>
+      </div>
+      <div class="syntax-block">
+        <div class="syntax-header">
+          <div class="win-dots"><div class="win-dot wd-r"></div><div class="win-dot wd-y"></div><div class="win-dot wd-g"></div></div>
+          <div class="syntax-title"><i class="fas fa-code"></i> Transiciones y animaciones completas</div><div></div>
+        </div>
+        <div class="syntax-body">
+<pre><span class="cm">/* ── TRANSICIONES ── */</span>
+<span class="sel">.tarjeta</span> {
+  <span class="prop">transition</span>: <span class="pval">transform .3s ease, box-shadow .3s ease</span>;
+}
+<span class="sel">.tarjeta:hover</span> {
+  <span class="prop">transform</span>:  <span class="fn">translateY</span>(<span class="pval">-8px</span>);
+  <span class="prop">box-shadow</span>: <span class="pval">0 16px 40px rgba(194,24,91,.2)</span>;
+}
+
+<span class="cm">/* ── TRANSFORM: los movimientos ── */</span>
+<span class="sel">.elemento</span> {
+  <span class="prop">transform</span>: <span class="fn">translateX</span>(<span class="pval">20px</span>);           <span class="cm">/* mover derecha */</span>
+  <span class="prop">transform</span>: <span class="fn">translateY</span>(<span class="pval">-10px</span>);          <span class="cm">/* mover arriba */</span>
+  <span class="prop">transform</span>: <span class="fn">scale</span>(<span class="pval">1.1</span>);                 <span class="cm">/* agrandar 10% */</span>
+  <span class="prop">transform</span>: <span class="fn">rotate</span>(<span class="pval">45deg</span>);              <span class="cm">/* girar */</span>
+  <span class="prop">transform</span>: <span class="fn">skew</span>(<span class="pval">10deg</span>, <span class="pval">0</span>);             <span class="cm">/* inclinar */</span>
+  <span class="prop">transform</span>: <span class="fn">translate</span>(<span class="pval">-50%,-50%</span>) <span class="fn">scale</span>(<span class="pval">1.05</span>); <span class="cm">/* combinar */</span>
+}
+
+<span class="cm">/* ── ANIMACIÓN: entrada desde abajo ── */</span>
+<span class="at">@keyframes</span> <span class="fn">aparecerAbajo</span> {
+  <span class="kw">from</span> {
+    <span class="prop">opacity</span>:   <span class="pval">0</span>;
+    <span class="prop">transform</span>: <span class="fn">translateY</span>(<span class="pval">30px</span>);
+  }
+  <span class="kw">to</span> {
+    <span class="prop">opacity</span>:   <span class="pval">1</span>;
+    <span class="prop">transform</span>: <span class="fn">translateY</span>(<span class="pval">0</span>);
+  }
+}
+
+<span class="sel">.card</span> {
+  <span class="prop">animation</span>: <span class="fn">aparecerAbajo</span> <span class="pval">.6s ease forwards</span>;
+}
+
+<span class="cm">/* ── Escalonado con delay ── */</span>
+<span class="sel">.card:nth-child(1)</span> { <span class="prop">animation-delay</span>: <span class="pval">0s</span>;   }
+<span class="sel">.card:nth-child(2)</span> { <span class="prop">animation-delay</span>: <span class="pval">.1s</span>;  }
+<span class="sel">.card:nth-child(3)</span> { <span class="prop">animation-delay</span>: <span class="pval">.2s</span>;  }
+
+<span class="cm">/* ── Pulso infinito ── */</span>
+<span class="at">@keyframes</span> <span class="fn">pulsar</span> {
+  <span class="kw">0%, 100%</span> { <span class="prop">transform</span>: <span class="fn">scale</span>(<span class="pval">1</span>);   }
+  <span class="kw">50%</span>      { <span class="prop">transform</span>: <span class="fn">scale</span>(<span class="pval">1.05</span>); }
+}
+<span class="sel">.logo</span> { <span class="prop">animation</span>: <span class="fn">pulsar</span> <span class="pval">2s ease-in-out infinite</span>; }
+
+<span class="cm">/* ── Girar: loading spinner ── */</span>
+<span class="at">@keyframes</span> <span class="fn">girar</span> {
+  <span class="kw">to</span> { <span class="prop">transform</span>: <span class="fn">rotate</span>(<span class="pval">360deg</span>); }
+}
+<span class="sel">.spinner</span> {
+  <span class="prop">animation</span>: <span class="fn">girar</span> <span class="pval">1s linear infinite</span>;
+  <span class="prop">width</span>: <span class="pval">40px</span>; <span class="prop">height</span>: <span class="pval">40px</span>;
+  <span class="prop">border</span>: <span class="pval">4px solid #f8bbd0</span>;
+  <span class="prop">border-top-color</span>: <span class="pval">#e91e8c</span>;
+  <span class="prop">border-radius</span>: <span class="pval">50%</span>;
+}</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ S12: VARIABLES CSS ══════════════════ -->
+  <span class="section-anchor" id="s12"></span>
+  <div class="lang-section">
+    <div class="cat-header">
+      <div class="cat-header-icon" style="background:linear-gradient(135deg,#92400e,#f59e0b)"><i class="fas fa-database"></i></div>
+      <div><h2>12. Variables CSS (Custom Properties)</h2><p>Reutilizar valores y crear sistemas de diseño coherentes</p></div>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-header">
+        <div class="cc-icon" style="background:linear-gradient(135deg,#92400e,#f59e0b)"><i class="fas fa-sliders-h"></i></div>
+        <div><h3>--variables y la función var()</h3><p>El equivalente CSS de las variables en programación</p></div>
+      </div>
+      <div class="content-card-body">
+        <p>Las <strong>Custom Properties</strong> (variables CSS) permiten definir valores una sola vez y reutilizarlos en todo el CSS. Se definen con <code style="font-family:'Fira Code',monospace;background:#dbeafe;color:#1572b6;padding:1px 6px;border-radius:4px">--nombre: valor</code> y se usan con <code style="font-family:'Fira Code',monospace;background:#dbeafe;color:#1572b6;padding:1px 6px;border-radius:4px">var(--nombre)</code>. Son la base de los <strong>Design Tokens</strong> y los temas (modo oscuro/claro).</p>
+        <div class="note-box tip">
+          <i class="fas fa-lightbulb"></i>
+          <div><strong>Convención:</strong> Definir todas las variables en <code style="font-family:'Fira Code',monospace">:root { }</code> para que estén disponibles globalmente. Usar nombres descriptivos con doble guion: <code style="font-family:'Fira Code',monospace">--color-primario</code>, <code style="font-family:'Fira Code',monospace">--espacio-base</code>, <code style="font-family:'Fira Code',monospace">--radio-tarjeta</code>.</div>
+        </div>
+      </div>
+      <div class="syntax-block">
+        <div class="syntax-header">
+          <div class="win-dots"><div class="win-dot wd-r"></div><div class="win-dot wd-y"></div><div class="win-dot wd-g"></div></div>
+          <div class="syntax-title"><i class="fas fa-code"></i> Sistema de variables CSS completo</div><div></div>
+        </div>
+        <div class="syntax-body">
+<pre><span class="cm">/* ── Definir variables globales ── */</span>
+<span class="sel">:root</span> {
+  <span class="cm">/* Paleta de colores */</span>
+  <span class="prop">--color-primario</span>:  <span class="pval">#e91e8c</span>;
+  <span class="prop">--color-secundario</span>:<span class="pval">#f06292</span>;
+  <span class="prop">--color-oscuro</span>:    <span class="pval">#c2185b</span>;
+  <span class="prop">--color-palido</span>:    <span class="pval">#fce4ec</span>;
+  <span class="prop">--color-fondo</span>:     <span class="pval">#faf6f0</span>;
+  <span class="prop">--color-texto</span>:     <span class="pval">#1a1a1a</span>;
+
+  <span class="cm">/* Tipografía */</span>
+  <span class="prop">--fuente-titulos</span>: <span class="pval">'Fredoka One', cursive</span>;
+  <span class="prop">--fuente-cuerpo</span>:  <span class="pval">'Nunito', sans-serif</span>;
+  <span class="prop">--tamano-base</span>:    <span class="pval">1rem</span>;
+
+  <span class="cm">/* Espaciado */</span>
+  <span class="prop">--espacio-xs</span>: <span class="pval">4px</span>;
+  <span class="prop">--espacio-sm</span>: <span class="pval">8px</span>;
+  <span class="prop">--espacio-md</span>: <span class="pval">16px</span>;
+  <span class="prop">--espacio-lg</span>: <span class="pval">24px</span>;
+  <span class="prop">--espacio-xl</span>: <span class="pval">48px</span>;
+
+  <span class="cm">/* Bordes y sombras */</span>
+  <span class="prop">--radio-sm</span>:     <span class="pval">8px</span>;
+  <span class="prop">--radio-md</span>:     <span class="pval">16px</span>;
+  <span class="prop">--radio-lg</span>:     <span class="pval">24px</span>;
+  <span class="prop">--radio-pill</span>:   <span class="pval">999px</span>;
+  <span class="prop">--sombra-suave</span>: <span class="pval">0 4px 20px rgba(0,0,0,.08)</span>;
+  <span class="prop">--sombra-fuerte</span>:<span class="pval">0 12px 40px rgba(194,24,91,.2)</span>;
+
+  <span class="cm">/* Transición estándar */</span>
+  <span class="prop">--transicion</span>: <span class="pval">all .3s ease</span>;
+}
+
+<span class="cm">/* ── Usar variables ── */</span>
+<span class="sel">body</span> {
+  <span class="prop">font-family</span>: <span class="fn">var</span>(<span class="pval">--fuente-cuerpo</span>);
+  <span class="prop">background</span>:  <span class="fn">var</span>(<span class="pval">--color-fondo</span>);
+  <span class="prop">color</span>:       <span class="fn">var</span>(<span class="pval">--color-texto</span>);
+}
+
+<span class="sel">.tarjeta</span> {
+  <span class="prop">padding</span>:       <span class="fn">var</span>(<span class="pval">--espacio-lg</span>);
+  <span class="prop">border-radius</span>: <span class="fn">var</span>(<span class="pval">--radio-lg</span>);
+  <span class="prop">box-shadow</span>:    <span class="fn">var</span>(<span class="pval">--sombra-suave</span>);
+  <span class="prop">transition</span>:    <span class="fn">var</span>(<span class="pval">--transicion</span>);
+}
+
+<span class="cm">/* ── Tema oscuro: solo cambia las variables ── */</span>
+<span class="at">@media</span> (<span class="prop">prefers-color-scheme</span>: <span class="pval">dark</span>) {
+  <span class="sel">:root</span> {
+    <span class="prop">--color-fondo</span>: <span class="pval">#0a0a0a</span>;
+    <span class="prop">--color-texto</span>: <span class="pval">#f0f0f0</span>;
+    <span class="prop">--color-palido</span>:<span class="pval">#1a1a1a</span>;
+  }
+}
+
+<span class="cm">/* ── Variable con valor de respaldo ── */</span>
+<span class="sel">.elemento</span> {
+  <span class="prop">color</span>: <span class="fn">var</span>(<span class="pval">--color-custom, #e91e8c</span>);
+  <span class="cm">/* si --color-custom no existe, usa #e91e8c */</span>
+}</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sep"><span>🏆</span></div>
+
+  <!-- ══════════════════ S13: BUENAS PRÁCTICAS ══════════════════ -->
+  <span class="section-anchor" id="s13"></span>
+  <div class="lang-section">
+    <div class="cat-header">
+      <div class="cat-header-icon" style="background:linear-gradient(135deg,var(--rosa-oscuro),var(--rosa-medio))"><i class="fas fa-medal"></i></div>
+      <div><h2>13. Buenas Prácticas CSS</h2><p>Hábitos que diferencian el CSS de un profesional</p></div>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-header">
+        <div class="cc-icon" style="background:linear-gradient(135deg,var(--rosa-oscuro),var(--rosa-medio))"><i class="fas fa-check-double"></i></div>
+        <div><h3>Lo que debes y no debes hacer</h3><p>Reglas de oro para escribir CSS limpio y mantenible</p></div>
+      </div>
+      <div class="content-card-body">
+        <div class="note-box tip">
+          <i class="fas fa-check-circle"></i>
+          <div><strong>✅ Usa siempre box-sizing: border-box.</strong> Añade <code style="font-family:'Fira Code',monospace">* { box-sizing: border-box; }</code> al inicio de todo proyecto. Evita cálculos matemáticos con padding y border.</div>
+        </div>
+        <div class="note-box tip">
+          <i class="fas fa-check-circle"></i>
+          <div><strong>✅ Mobile First.</strong> Escribe los estilos base para móvil y luego amplía con <code style="font-family:'Fira Code',monospace">@media (min-width: ...)</code>. Es más fácil añadir que quitar.</div>
+        </div>
+        <div class="note-box tip">
+          <i class="fas fa-check-circle"></i>
+          <div><strong>✅ Usa variables CSS para colores y espaciados.</strong> Un sistema de tokens hace que cambiar el diseño completo sea cuestión de editar pocas líneas en :root.</div>
+        </div>
+        <div class="note-box tip">
+          <i class="fas fa-check-circle"></i>
+          <div><strong>✅ Prefiere clases a IDs en CSS.</strong> Los IDs tienen altísima especificidad y son difíciles de sobreescribir. Usa IDs solo para anclas HTML y JavaScript.</div>
+        </div>
+        <div class="note-box warn">
+          <i class="fas fa-times-circle"></i>
+          <div><strong>❌ Evita !important.</strong> Usar <code style="font-family:'Fira Code',monospace">!important</code> es un parche, no una solución. Indica que la arquitectura CSS tiene problemas de especificidad. Solo úsalo en casos excepcionales.</div>
+        </div>
+        <div class="note-box warn">
+          <i class="fas fa-times-circle"></i>
+          <div><strong>❌ No anides demasiado los selectores.</strong> <code style="font-family:'Fira Code',monospace">.nav .menu .item .link span</code> es frágil y difícil de mantener. Máximo 3 niveles de anidamiento.</div>
+        </div>
+        <div class="note-box warn">
+          <i class="fas fa-times-circle"></i>
+          <div><strong>❌ No uses CSS en línea para diseño.</strong> El atributo <code style="font-family:'Fira Code',monospace">style=""</code> mezcla presentación y estructura. Usa clases CSS. Solo úsalo para valores dinámicos generados con JavaScript.</div>
+        </div>
+        <div class="note-box info">
+          <i class="fas fa-info-circle"></i>
+          <div><strong>💡 Organiza tu CSS con comentarios de sección.</strong> Divide el archivo en secciones: Variables, Reset, Tipografía, Layout, Componentes, Utilidades, Media Queries.</div>
+        </div>
+        <div class="note-box css">
+          <i class="fas fa-star"></i>
+          <div><strong>🌟 Aprende metodologías CSS:</strong> <strong>BEM</strong> (Block-Element-Modifier) es la más popular para nombrar clases. Ejemplo: <code style="font-family:'Fira Code',monospace">.tarjeta__titulo--activo</code>. Hace el CSS predecible y reutilizable.</div>
+        </div>
+      </div>
+      <div class="syntax-block">
+        <div class="syntax-header">
+          <div class="win-dots"><div class="win-dot wd-r"></div><div class="win-dot wd-y"></div><div class="win-dot wd-g"></div></div>
+          <div class="syntax-title"><i class="fas fa-code"></i> Estructura profesional de un archivo CSS</div><div></div>
+        </div>
+        <div class="syntax-body">
+<pre><span class="cm">/* ════════════════════════════════
+   estilos.css — Portafolio Sol Luna
+   CBTIS 144 · Cultura Digital 2
+════════════════════════════════ */</span>
+
+<span class="cm">/* ── 1. VARIABLES ─────────────────── */</span>
+<span class="sel">:root</span> {
+  <span class="prop">--color-primario</span>: <span class="pval">#e91e8c</span>;
+  <span class="prop">--fuente-titulo</span>:  <span class="pval">'Fredoka One', cursive</span>;
+  <span class="prop">--radio-card</span>:     <span class="pval">16px</span>;
+}
+
+<span class="cm">/* ── 2. RESET ─────────────────────── */</span>
+<span class="sel">*</span>, <span class="sel">*::before</span>, <span class="sel">*::after</span> {
+  <span class="prop">box-sizing</span>: <span class="pval">border-box</span>;
+  <span class="prop">margin</span>: <span class="pval">0</span>;
+  <span class="prop">padding</span>: <span class="pval">0</span>;
+}
+
+<span class="cm">/* ── 3. TIPOGRAFÍA ────────────────── */</span>
+<span class="sel">body</span>  { <span class="prop">font-family</span>: <span class="fn">var</span>(<span class="pval">--fuente-cuerpo</span>); }
+<span class="sel">h1,h2</span>{ <span class="prop">font-family</span>: <span class="fn">var</span>(<span class="pval">--fuente-titulo</span>); }
+
+<span class="cm">/* ── 4. LAYOUT ────────────────────── */</span>
+<span class="sel">.page-wrapper</span> {
+  <span class="prop">max-width</span>: <span class="pval">1200px</span>;
+  <span class="prop">margin</span>:    <span class="pval">0 auto</span>;
+  <span class="prop">padding</span>:   <span class="pval">0 24px</span>;
+}
+
+<span class="cm">/* ── 5. COMPONENTES ──────────────── */</span>
+
+<span class="cm">/* Tarjeta — metodología BEM */</span>
+<span class="sel">.tarjeta</span>             { <span class="prop">border-radius</span>: <span class="fn">var</span>(<span class="pval">--radio-card</span>); }
+<span class="sel">.tarjeta__imagen</span>     { <span class="prop">width</span>: <span class="pval">100%</span>; <span class="prop">height</span>: <span class="pval">200px</span>; }
+<span class="sel">.tarjeta__titulo</span>     { <span class="prop">font-size</span>: <span class="pval">1.2rem</span>; }
+<span class="sel">.tarjeta--destacada</span>  { <span class="prop">border</span>: <span class="pval">2px solid var(--color-primario)</span>; }
+
+<span class="cm">/* ── 6. UTILIDADES ───────────────── */</span>
+<span class="sel">.oculto</span>      { <span class="prop">display</span>: <span class="pval">none</span>; }
+<span class="sel">.centrado</span>    { <span class="prop">text-align</span>: <span class="pval">center</span>; }
+<span class="sel">.texto-rosa</span>  { <span class="prop">color</span>: <span class="fn">var</span>(<span class="pval">--color-primario</span>); }
+<span class="sel">.mt-lg</span>       { <span class="prop">margin-top</span>: <span class="pval">var(--espacio-xl)</span>; }
+
+<span class="cm">/* ── 7. MEDIA QUERIES ────────────── */</span>
+<span class="at">@media</span> (<span class="prop">max-width</span>: <span class="pval">768px</span>) {
+  <span class="sel">.tarjeta__imagen</span> { <span class="prop">height</span>: <span class="pval">140px</span>; }
+}</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botón volver -->
+  <div class="back-footer">
+    <a href="index.html" class="btn-volver">
+      <i class="fas fa-arrow-left"></i> Volver al Portafolio
+    </a>
+  </div>
+
+</div><!-- /page-wrapper -->
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-escuela">Centro de Bachillerato Tecnológico<br>Industrial y de Servicios 144</div>
+  <div class="footer-linea"></div>
+  <div class="footer-especialidad">Especialidad · Inteligencia Artificial</div>
+  <div class="footer-nombre">Sol Luna Hernández</div>
+</footer>
+
+</body>
+</html>

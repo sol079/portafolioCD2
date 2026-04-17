@@ -1,0 +1,1927 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Guía Completa HTML5 · Tarea 03 · Cultura Digital 2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --rosa-oscuro:  #c2185b;
+      --rosa-medio:   #e91e8c;
+      --rosa-vivo:    #f06292;
+      --rosa-claro:   #f8bbd0;
+      --rosa-palido:  #fce4ec;
+      --hueso:        #faf6f0;
+      --blanco:       #ffffff;
+      --negro:        #1a1a1a;
+      --gris:         #555;
+      --gris-claro:   #888;
+      --code-bg:      #1a1a2e;
+      --html-naranja: #e44d26;
+      --html-claro:   #f16529;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--hueso);
+      color: var(--negro);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* ══ BOTÓN REGRESAR FIJO ══ */
+    .btn-back {
+      position: fixed;
+      top: 22px; left: 22px;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,.95);
+      border: 2px solid var(--rosa-claro);
+      color: var(--rosa-oscuro);
+      text-decoration: none;
+      font-family: 'Fredoka One', cursive;
+      font-size: 0.88rem;
+      letter-spacing: 0.05em;
+      padding: 9px 20px 9px 16px;
+      border-radius: 40px;
+      box-shadow: 0 4px 18px rgba(194,24,91,.18);
+      backdrop-filter: blur(8px);
+      transition: background .2s, transform .2s;
+    }
+    .btn-back:hover {
+      background: var(--rosa-palido);
+      transform: translateX(-4px);
+    }
+
+    /* ══ ÍNDICE FLOTANTE ══ */
+    .toc {
+      position: fixed;
+      right: 22px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 900;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .toc-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--rosa-claro);
+      border: 2px solid var(--rosa-vivo);
+      cursor: pointer;
+      transition: transform .2s, background .2s;
+      text-decoration: none;
+      display: block;
+      title: attr(data-label);
+    }
+    .toc-dot:hover {
+      transform: scale(1.6);
+      background: var(--rosa-medio);
+    }
+    @media(max-width:900px){ .toc { display:none; } }
+
+    /* ══ HERO ══ */
+    .hero {
+      background: linear-gradient(135deg, #2d0a00 0%, #5c1a00 35%, #b34200 70%, var(--html-naranja) 100%);
+      min-height: 340px;
+      display: flex;
+      align-items: stretch;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 550px; height: 550px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(241,101,41,.2) 0%, transparent 65%);
+      top: -200px; right: -120px;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 280px; height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(228,77,38,.15) 0%, transparent 65%);
+      bottom: -100px; left: -60px;
+    }
+
+    .hero-content {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      padding: 90px 60px 50px;
+      position: relative;
+      z-index: 2;
+      flex-wrap: wrap;
+    }
+    .hero-text { flex: 1; min-width: 260px; }
+
+    .hero-tag {
+      display: inline-block;
+      font-family: 'Fredoka One', cursive;
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #ffb380;
+      background: rgba(255,140,80,.15);
+      border: 1.5px solid rgba(255,140,80,.4);
+      padding: 5px 18px;
+      border-radius: 30px;
+      margin-bottom: 16px;
+    }
+    .hero-tarea {
+      font-family: 'Fredoka One', cursive;
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.4);
+      margin-bottom: 10px;
+    }
+    .hero-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      color: #fff;
+      line-height: 1.08;
+      margin-bottom: 14px;
+    }
+    .hero-title span { color: #ffb380; }
+    .hero-subtitle {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,.55);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin-bottom: 22px;
+    }
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .hero-meta span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,.45);
+      font-weight: 700;
+    }
+    .hero-meta i { color: #ffb380; }
+
+    /* SVG ilustración hero */
+    .hero-illustration {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Barra de niveles */
+    .levels-bar {
+      background: #1a0800;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      border-bottom: 2px solid rgba(228,77,38,.3);
+    }
+    .level-item {
+      padding: 14px 28px;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,.06);
+    }
+    .level-item:last-child { border-right: none; }
+    .level-num {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.4rem;
+      color: #ffb380;
+      display: block;
+    }
+    .level-label {
+      font-size: 0.7rem;
+      color: rgba(255,255,255,.4);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 700;
+    }
+
+    /* ══ WRAPPER PRINCIPAL ══ */
+    .page-wrapper {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 60px 32px 80px;
+      flex: 1;
+    }
+
+    /* Intro box */
+    .intro-box {
+      background: var(--rosa-palido);
+      border-left: 5px solid var(--rosa-medio);
+      border-radius: 0 16px 16px 0;
+      padding: 22px 26px;
+      margin-bottom: 52px;
+    }
+    .intro-box p {
+      font-size: 1.02rem;
+      color: var(--rosa-oscuro);
+      font-weight: 700;
+      line-height: 1.68;
+    }
+
+    /* ══ SECTION HEADER ══ */
+    .section-anchor { display: block; margin-top: -80px; padding-top: 80px; }
+
+    .cat-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--rosa-claro);
+    }
+    .cat-header-icon {
+      width: 50px; height: 50px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .cat-header-icon i { color: white; font-size: 1.3rem; }
+    .cat-header h2 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.65rem;
+      color: var(--rosa-oscuro);
+      letter-spacing: 0.02em;
+    }
+    .cat-header p {
+      font-size: 0.84rem;
+      color: var(--gris-claro);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    /* ══ CONTENT CARD ══ */
+    .content-card {
+      background: var(--blanco);
+      border-radius: 20px;
+      border: 1.5px solid var(--rosa-claro);
+      box-shadow: 0 4px 20px rgba(194,24,91,.07);
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+
+    .content-card-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 24px;
+      background: linear-gradient(135deg, #fff8f5, #fff0eb);
+      border-bottom: 1.5px solid var(--rosa-claro);
+    }
+    .cc-icon {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .cc-icon i { color: white; font-size: 0.95rem; }
+    .content-card-header h3 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.15rem;
+      color: var(--html-naranja);
+      letter-spacing: 0.02em;
+    }
+    .content-card-header p {
+      font-size: 0.8rem;
+      color: var(--gris-claro);
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    .content-card-body {
+      padding: 22px 26px;
+    }
+    .content-card-body p {
+      font-size: 0.93rem;
+      color: var(--gris);
+      line-height: 1.75;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .content-card-body p:last-child { margin-bottom: 0; }
+
+    /* Etiquetas en grid */
+    .tags-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 6px;
+    }
+    .tag-item {
+      background: #fff8f5;
+      border: 1.5px solid #ffd5c0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .tag-item code {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.82rem;
+      color: var(--html-naranja);
+      font-weight: 600;
+      flex-shrink: 0;
+      background: #fff0eb;
+      padding: 2px 8px;
+      border-radius: 6px;
+      display: inline-block;
+      min-width: 80px;
+    }
+    .tag-item .tag-desc {
+      font-size: 0.78rem;
+      color: var(--gris);
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    /* ══ SYNTAX BLOCK ══ */
+    .syntax-block {
+      background: var(--code-bg);
+      border-radius: 0 0 18px 18px;
+      border-top: 2px solid rgba(228,77,38,.25);
+      overflow: hidden;
+    }
+    .syntax-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .syntax-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.35);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .syntax-title i { color: var(--rosa-vivo); }
+    .win-dots { display: flex; gap: 6px; }
+    .win-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .wd-r{background:#ff5f57} .wd-y{background:#febc2e} .wd-g{background:#28c840}
+
+    .syntax-body {
+      padding: 18px 24px 22px;
+      overflow-x: auto;
+    }
+    pre {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.82rem;
+      line-height: 1.72;
+      color: #e2e8f0;
+    }
+    .kw  { color: #ff79c6; font-weight: 600; }
+    .fn  { color: #50fa7b; }
+    .str { color: #f1fa8c; }
+    .cm  { color: #6272a4; font-style: italic; }
+    .num { color: #bd93f9; }
+    .tag { color: #ff79c6; }
+    .atr { color: #50fa7b; }
+    .val { color: #f1fa8c; }
+    .sel { color: #8be9fd; }
+    .prop{ color: #ff79c6; }
+    .pval{ color: #f1fa8c; }
+
+    /* Info box tipo nota */
+    .note-box {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin: 16px 0;
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+    .note-box i { font-size: 1.1rem; flex-shrink: 0; margin-top: 2px; }
+    .note-box.tip   { background: #f0fdf4; border-left: 4px solid #22c55e; color: #166534; }
+    .note-box.tip i { color: #22c55e; }
+    .note-box.warn  { background: #fefce8; border-left: 4px solid #eab308; color: #854d0e; }
+    .note-box.warn i{ color: #eab308; }
+    .note-box.info  { background: #eff6ff; border-left: 4px solid #3b82f6; color: #1e40af; }
+    .note-box.info i{ color: #3b82f6; }
+    .note-box.html  { background: #fff8f5; border-left: 4px solid var(--html-naranja); color: #7c2d12; }
+    .note-box.html i{ color: var(--html-naranja); }
+
+    /* Separador */
+    .sep {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 16px 0 44px;
+    }
+    .sep::before, .sep::after {
+      content: ''; flex: 1;
+      height: 1.5px;
+      background: var(--rosa-claro);
+      border-radius: 2px;
+    }
+    .sep span { font-size: 1rem; color: var(--rosa-vivo); }
+
+    /* Table de atributos */
+    .attr-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.86rem;
+      margin: 12px 0;
+      box-shadow: 0 2px 12px rgba(194,24,91,.08);
+    }
+    .attr-table thead tr {
+      background: linear-gradient(90deg, var(--html-naranja), var(--html-claro));
+      color: white;
+    }
+    .attr-table th {
+      padding: 12px 16px;
+      font-family: 'Fredoka One', cursive;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-align: left;
+    }
+    .attr-table td {
+      padding: 10px 16px;
+      color: var(--gris);
+      font-weight: 700;
+      border-bottom: 1px solid #fce4ec;
+    }
+    .attr-table tbody tr:nth-child(even) { background: var(--rosa-palido); }
+    .attr-table tbody tr:hover { background: #fce4ec; }
+    .attr-table code {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.8rem;
+      background: #fff0eb;
+      color: var(--html-naranja);
+      padding: 1px 7px;
+      border-radius: 5px;
+    }
+
+    /* Progress bar visual nivel */
+    .level-badges {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    .level-badge {
+      font-family: 'Fredoka One', cursive;
+      font-size: 0.78rem;
+      padding: 4px 16px;
+      border-radius: 20px;
+      letter-spacing: 0.08em;
+    }
+
+    /* Sección lang section wrapper */
+    .lang-section { margin-bottom: 56px; }
+
+    /* Botón volver */
+    .back-footer {
+      text-align: center;
+      margin-top: 56px;
+    }
+    .btn-volver {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--rosa-vivo), var(--rosa-medio));
+      color: white;
+      font-family: 'Fredoka One', cursive;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      padding: 14px 34px;
+      border-radius: 40px;
+      box-shadow: 0 6px 22px rgba(233,30,140,.3);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-volver:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 10px 30px rgba(233,30,140,.45);
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, #c2185b, #e91e8c);
+      color: rgba(255,255,255,.75);
+      text-align: center;
+      padding: 38px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+    }
+    .footer-escuela {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1rem;
+      color: #fff;
+      max-width: 520px;
+      line-height: 1.4;
+    }
+    .footer-linea {
+      width: 44px; height: 3px;
+      background: rgba(255,255,255,.5);
+      border-radius: 3px;
+      margin: 6px auto;
+    }
+    .footer-especialidad {
+      font-family: 'Fredoka One', cursive;
+      font-size: 0.82rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #fce4ec;
+    }
+    .footer-nombre {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,.6);
+      font-weight: 700;
+    }
+
+    @media(max-width:640px){
+      .hero-content { padding: 70px 24px 40px; }
+      .page-wrapper { padding: 40px 20px 60px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ BOTÓN REGRESAR FIJO ══ -->
+<a href="index.html" class="btn-back">
+  <i class="fas fa-arrow-left"></i> Regresar
+</a>
+
+<!-- ══ ÍNDICE FLOTANTE ══ -->
+<nav class="toc" aria-label="Índice">
+  <a class="toc-dot" href="#s1" title="¿Qué es HTML?"></a>
+  <a class="toc-dot" href="#s2" title="Estructura base"></a>
+  <a class="toc-dot" href="#s3" title="Etiquetas de texto"></a>
+  <a class="toc-dot" href="#s4" title="Listas"></a>
+  <a class="toc-dot" href="#s5" title="Enlaces e imágenes"></a>
+  <a class="toc-dot" href="#s6" title="Tablas"></a>
+  <a class="toc-dot" href="#s7" title="Formularios"></a>
+  <a class="toc-dot" href="#s8" title="Semántica HTML5"></a>
+  <a class="toc-dot" href="#s9" title="Multimedia"></a>
+  <a class="toc-dot" href="#s10" title="Atributos globales"></a>
+  <a class="toc-dot" href="#s11" title="Meta y SEO"></a>
+  <a class="toc-dot" href="#s12" title="Buenas prácticas"></a>
+</nav>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-tag">✦ Tarea 03 · Cultura Digital 2 ✦</div>
+      <div class="hero-tarea">Inteligencia Artificial — CBTIS 144</div>
+      <h1 class="hero-title">Guía Completa<br><span>HTML 5</span></h1>
+      <div class="hero-subtitle">De cero a dominar el lenguaje de la web</div>
+      <div class="hero-meta">
+        <span><i class="fas fa-user-graduate"></i> Sol Luna</span>
+        <span><i class="fas fa-layer-group"></i> 12 temas</span>
+        <span><i class="fas fa-code"></i> 40+ etiquetas</span>
+        <span><i class="fas fa-clock"></i> 15 min lectura</span>
+      </div>
+    </div>
+    <div class="hero-illustration">
+      <svg viewBox="0 0 220 240" xmlns="http://www.w3.org/2000/svg" width="220" height="240">
+        <!-- Fondo círculo -->
+        <circle cx="110" cy="112" r="95" fill="rgba(228,77,38,.15)" stroke="rgba(241,101,41,.3)" stroke-width="2"/>
+        <!-- Documento HTML -->
+        <rect x="46" y="28" width="128" height="160" rx="12" fill="#2d1200" stroke="#e44d26" stroke-width="2"/>
+        <rect x="46" y="28" width="128" height="36" rx="12" fill="#e44d26"/>
+        <rect x="46" y="52" width="128" height="12" rx="0" fill="#e44d26"/>
+        <!-- Título doc -->
+        <text x="110" y="50" text-anchor="middle" fill="white" font-family="'Fredoka One',cursive" font-size="13">HTML 5</text>
+        <!-- Líneas de código simuladas -->
+        <rect x="60" y="78" width="20" height="6" rx="3" fill="#ff79c6" opacity=".8"/>
+        <rect x="84" y="78" width="50" height="6" rx="3" fill="#f1fa8c" opacity=".7"/>
+        <rect x="138" y="78" width="22" height="6" rx="3" fill="#ff79c6" opacity=".8"/>
+
+        <rect x="68" y="92" width="16" height="6" rx="3" fill="#50fa7b" opacity=".8"/>
+        <rect x="88" y="92" width="40" height="6" rx="3" fill="#8be9fd" opacity=".7"/>
+        <rect x="132" y="92" width="18" height="6" rx="3" fill="#50fa7b" opacity=".8"/>
+
+        <rect x="68" y="106" width="24" height="6" rx="3" fill="#ff79c6" opacity=".8"/>
+        <rect x="96" y="106" width="55" height="6" rx="3" fill="#f1fa8c" opacity=".6"/>
+
+        <rect x="68" y="120" width="18" height="6" rx="3" fill="#50fa7b" opacity=".8"/>
+        <rect x="90" y="120" width="35" height="6" rx="3" fill="#bd93f9" opacity=".7"/>
+        <rect x="130" y="120" width="20" height="6" rx="3" fill="#50fa7b" opacity=".8"/>
+
+        <rect x="68" y="134" width="28" height="6" rx="3" fill="#ff79c6" opacity=".8"/>
+        <rect x="100" y="134" width="45" height="6" rx="3" fill="#f1fa8c" opacity=".6"/>
+
+        <rect x="68" y="148" width="20" height="6" rx="3" fill="#50fa7b" opacity=".8"/>
+        <rect x="92" y="148" width="32" height="6" rx="3" fill="#8be9fd" opacity=".7"/>
+
+        <rect x="60" y="162" width="16" height="6" rx="3" fill="#ff79c6" opacity=".8"/>
+        <rect x="80" y="162" width="48" height="6" rx="3" fill="#f1fa8c" opacity=".7"/>
+        <rect x="132" y="162" width="24" height="6" rx="3" fill="#ff79c6" opacity=".8"/>
+
+        <!-- Número 5 flotante -->
+        <circle cx="168" cy="188" r="26" fill="#e44d26" stroke="#ffb380" stroke-width="3"/>
+        <text x="168" y="196" text-anchor="middle" fill="white" font-family="Arial Black,sans-serif" font-size="24" font-weight="900">5</text>
+        <!-- Estrellitas -->
+        <text x="30"  y="50"  font-size="14" fill="#ffb380" opacity=".5">✦</text>
+        <text x="185" y="38"  font-size="11" fill="#ffb380" opacity=".4">✦</text>
+        <text x="22"  y="180" font-size="10" fill="#ffb380" opacity=".4">✦</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- Barra de datos -->
+<div class="levels-bar">
+  <div class="level-item">
+    <span class="level-num">1991</span>
+    <span class="level-label">Año de creación</span>
+  </div>
+  <div class="level-item">
+    <span class="level-num">HTML5</span>
+    <span class="level-label">Versión actual</span>
+  </div>
+  <div class="level-item">
+    <span class="level-num">100+</span>
+    <span class="level-label">Etiquetas disponibles</span>
+  </div>
+  <div class="level-item">
+    <span class="level-num">W3C</span>
+    <span class="level-label">Organismo estándar</span>
+  </div>
+  <div class="level-item">
+    <span class="level-num">#1</span>
+    <span class="level-label">Lenguaje de la web</span>
+  </div>
+</div>
+
+<!-- ══ CONTENIDO ══ -->
+<div class="page-wrapper">
+
+  <div class="intro-box">
+    <p>HTML (HyperText Markup Language) es el lenguaje con el que se construye toda página web. No es un lenguaje de programación: es un lenguaje de marcado que define la estructura y el significado del contenido. Esta guía te lleva de cero a conocer todas las etiquetas y características esenciales para dominar HTML5. 🌐</p>
+  </div>
+
+  <!-- ════════════════════
+       S1: ¿QUÉ ES HTML?
+  ════════════════════ -->
+  <span class="section-anchor" id="s1"></span>
+  <div class="lang-section">
+    <div class="cat-header">
+      <div class="cat-header-icon" style="background:linear-gradient(135deg,#e44d26,#f16529)">
+        <i class="fas fa-question-circle"></i>
+      </div>
+      <div>
+        <h2>1. ¿Qué es HTML?</h2>
+        <p>Conceptos fundamentales antes de escribir tu primera línea</p>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-header">
+        <div class="cc-icon" style="background:linear-gradient(135deg,#e44d26,#f16529)"><i class="fas fa-info-circle"></i></div>
+        <div>
+          <h3>Definición y propósito</h3>
+          <p>El ABC del lenguaje de la web</p>
+        </div>
+      </div>
+      <div class="content-card-body">
+        <p>HTML son las siglas de <strong>HyperText Markup Language</strong> (Lenguaje de Marcado de Hipertexto). Fue creado en 1991 por Tim Berners-Lee con el objetivo de compartir documentos científicos a través de internet. Hoy es el esqueleto de toda página web que existe.</p>
+        <p>HTML funciona mediante <strong>etiquetas</strong> (tags): palabras clave rodeadas de corchetes angulares como <code style="font-family:'Fira Code',monospace;background:#fff0eb;color:#e44d26;padding:1px 7px;border-radius:5px">&lt;p&gt;</code> que le dicen al navegador cómo mostrar el contenido. La mayoría se abren y se cierran: <code style="font-family:'Fira Code',monospace;background:#fff0eb;color:#e44d26;padding:1px 7px;border-radius:5px">&lt;p&gt;texto&lt;/p&gt;</code>.</p>
+
+        <div class="note-box html">
+          <i class="fas fa-lightbulb"></i>
+          <div><strong>¿HTML es programación?</strong> No. HTML es un lenguaje de marcado, no de programación. No tiene variables, funciones ni lógica condicional. Simplemente describe qué es cada cosa: "esto es un título", "esto es un párrafo", "esto es una imagen".</div>
+        </div>
+
+        <div class="note-box tip">
+          <i class="fas fa-tools"></i>
+          <div><strong>Herramientas para practicar:</strong> Solo necesitas un editor de texto (VS Code recomendado) y un navegador. Guarda tu archivo con extensión <code style="font-family:'Fira Code',monospace">.html</code> y ábrelo en el navegador.</div>
+        </div>
+
+        <p>HTML5 es la versión actual del estándar, publicada en 2014 por el W3C. Introdujo soporte nativo para audio, video, canvas, geolocalización, almacenamiento local y decenas de nuevos elementos semánticos que hacen el código más legible y accesible.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════
+       S2: ESTRUCTURA BASE
+  ════════════════════ -->
+  <span class="section-anchor" id="s2"></span>
+  <div class="lang-section">
+    <div class="cat-header">
+      <div class="cat-header-icon" style="background:linear-gradient(135deg,#c2185b,#e91e8c)">
+        <i class="fas fa-sitemap"></i>
+      </div>
+      <div>
+        <h2>2. Estructura Base de un Documento</h2>
+        <p>El esqueleto que todo archivo HTML debe tener</p>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-header">
+        <div class="cc-icon" style="background:linear-gradient(135deg,#c2185b,#e91e8c)"><i class="fas fa-file-code"></i></div>
+        <div>
+          <h3>Plantilla HTML5 mínima</h3>
+          <p>Las etiquetas que siempre deben estar presentes</p>
+        </div>
+      </div>
+      <div class="content-card-body">
+        <div class="tags-grid">
+          <div class="tag-item"><code>&lt;!DOCTYPE html&gt;</code><span class="tag-desc">Declara que el documento es HTML5. Siempre va en la primera línea.</span></div>
+          <div class="tag-item"><code>&lt;html&gt;</code><span class="tag-desc">Elemento raíz. Contiene todo el documento. Usa el atributo <em>lang</em> para el idioma.</span></div>
+          <div class="tag-item"><code>&lt;head&gt;</code><span class="tag-desc">Cabecera invisible. Contiene metadatos, título y enlaces a CSS/JS.</span></div>
+          <div class="tag-item"><code>&lt;meta charset&gt;</code><span class="tag-desc">Define la codificación de caracteres. UTF-8 es el estándar universal.</span></div>
+          <div class="tag-item"><code>&lt;meta viewport&gt;</code><span class="tag-desc">Controla el comportamiento en dispositivos móviles. Indispensable para responsivo.</span></div>
+          <div class="tag-item"><code>&lt;title&gt;</code><span class="tag-desc">Título del documento. Aparece en la pestaña del navegador y en resultados de Google.</span></div>
+          <div class="tag-item"><code>&lt;body&gt;</code><span class="tag-desc">Cuerpo del documento. Todo el contenido visible va aquí.</span></div>
+          <div class="tag-item"><code>&lt;link&gt;</code><span class="tag-desc">Vincula recursos externos. Lo más común: hojas de estilos CSS.</span></div>
+          <div class="tag-item"><code>&lt;script&gt;</code><span class="tag-desc">Incluye código JavaScript. Se recomienda al final del body para mejor rendimiento.</span></div>
+          <div class="tag-item"><code>&lt;style&gt;</code><span class="tag-desc">CSS interno. Se coloca dentro del head. Para proyectos grandes usa archivos externos.</span></div>
+        </div>
+      </div>
+      <div class="syntax-block">
+        <div class="syntax-header">
+          <div class="win-dots"><div class="win-dot wd-r"></div><div class="win-dot wd-y"></div><div class="win-dot wd-g"></div></div>
+          <div class="syntax-title"><i class="fas fa-code"></i> Plantilla base HTML5 completa</div>
+          <div></div>
+        </div>
+        <div class="syntax-body">
+<pre><span class="cm">&lt;!-- Siempre empieza con el DOCTYPE --&gt;</span>
+<span class="tag">&lt;!</span><span class="kw">DOCTYPE</span> <span class="atr">html</span><span class="tag">&gt;</span>
+
+<span class="tag">&lt;html</span> <span class="atr">lang</span>=<span class="val">"es"</span><span class="tag">&gt;</span>
+
+<span class="tag">&lt;head&gt;</span>
+  <span class="cm">&lt;!-- Codificación: permite acentos y ñ --&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="atr">charset</span>=<span class="val">"UTF-8"</span><span class="tag">/&gt;</span>
+
+  <span class="cm">&lt;!-- Responsivo en móviles --&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="atr">name</span>=<span class="val">"viewport"</span>
+        <span class="atr">content</span>=<span class="val">"width=device-width, initial-scale=1.0"</span><span class="tag">/&gt;</span>
+
+  <span class="cm">&lt;!-- Descripción para SEO y redes sociales --&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="atr">name</span>=<span class="val">"description"</span>
+        <span class="atr">content</span>=<span class="val">"Mi primera página web con HTML5"</span><span class="tag">/&gt;</span>
+
+  <span class="cm">&lt;!-- Título: aparece en pestaña y Google --&gt;</span>
+  <span class="tag">&lt;title&gt;</span>Mi página · Portafolio Sol Luna<span class="tag">&lt;/title&gt;</span>
+
+  <span class="cm">&lt;!-- Hoja de estilos externa --&gt;</span>
+  <span class="tag">&lt;link</span> <span class="atr">rel</span>=<span class="val">"stylesheet"</span> <span class="atr">href</span>=<span class="val">"estilos.css"</span><span class="tag">/&gt;</span>
+
+  <span class="cm">&lt;!-- Fuente de Google Fonts --&gt;</span>
+  <span class="tag">&lt;link</span> <span class="atr">href</span>=<span class="val">"https://fonts.googleapis.com/css2?family=Nunito"</span>
+        <span class="atr">rel</span>=<span class="val">"stylesheet"</span><span class="tag">/&gt;</span>
+<span class="tag">&lt;/head&gt;</span>
+
+<span class="tag">&lt;body&gt;</span>
+
+  <span class="cm">&lt;!-- TODO el contenido visible va aquí --&gt;</span>
+  <span class="tag">&lt;h1&gt;</span>¡Hola Mundo! 🌍<span class="tag">&lt;/h1&gt;</span>
+
+  <span class="cm">&lt;!-- JavaScript al final para mejor rendimiento --&gt;</span>
+  <span class="tag">&lt;script</span> <span class="atr">src</span>=<span class="val">"app.js"</span><span class="tag">&gt;&lt;/script&gt;</span>
+
+<span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/html&gt;</span></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════
+       S3: ETIQUETAS DE TEXTO
+  ════════════════════ -->
+  <span class="section-anchor" id="s3"></span>
+  <div class="lang-section">
+    <div class="cat-header">
+      <div class="cat-header-icon" style="background:linear-gradient(135deg,#7c3aed,#a855f7)">
+        <i class="fas fa-font"></i>
+      </div>
+      <div>
+        <h2>3. Etiquetas de Texto y Tipografía</h2>
+        <p>Para estructurar y dar formato al contenido escrito</p>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-header">
+        <div class="cc-icon" style="background:linear-gradient(135deg,#7c3aed,#a855f7)"><i class="fas fa-heading"></i></div>
+        <div>
+          <h3>Encabezados y párrafos</h3>
+          <p>Jerarquía de títulos y bloques de texto</p>
+        </div>
+      </div>
+      <div class="content-card-body">
+        <div class="tags-grid">
+          <div class="tag-item"><code>&lt;h1&gt;</code><span class="tag-desc">Título principal. Solo debe haber uno por página. El más importante para SEO.</span></div>
+          <div class="tag-item"><code>&lt;h2&gt;</code><span class="tag-desc">Subtítulo de sección. Puede haber varios. Estructura el contenido.</span></div>
+          <div class="tag-item"><code>&lt;h3&gt;</code><span class="tag-desc">Subtítulo de subsección. Tercer nivel de jerarquía.</span></div>
+          <div class="tag-item"><code>&lt;h4&gt; - &lt;h6&gt;</code><span class="tag-desc">Títulos de menor importancia. h6 es el más pequeño de la jerarquía.</span></div>
+          <div class="tag-item"><code>&lt;p&gt;</code><span class="tag-desc">Párrafo de texto. Elemento más usado para contenido escrito. Agrega margen arriba y abajo.</span></div>
+          <div class="tag-item"><code>&lt;br&gt;</code><span class="tag-desc">Salto de línea. No cierra. No crea nuevo párrafo, solo baja el cursor.</span></div>
+          <div class="tag-item"><code>&lt;hr&gt;</code><span class="tag-desc">Línea horizontal divisora. Separa secciones temáticas del contenido.</span></div>
+          <div class="tag-item"><code>&lt;pre&gt;</code><span class="tag-desc">Texto preformateado. Respeta espacios y saltos de línea. Ideal para código.</span></div>
+          <div class="tag-item"><code>&lt;blockquote&gt;</code><span class="tag-desc">Cita larga de otra fuente. Se muestra con sangría. Usa el atributo cite.</span></div>
+          <div class="tag-item"><code>&lt;q&gt;</code><span class="tag-desc">Cita corta en línea. El navegador añade automáticamente las comillas.</span></div>
+        </div>
+
+        <div class="note-box warn" style="margin-top:16px">
+          <i class="fas fa-exclamation-triangle"></i>
+          <div><strong>No uses h1→h6 por tamaño visual.</strong> Los encabezados tienen jerarquía semántica. Si quieres texto grande, usa CSS. Un lector de pantalla para personas con discapacidad visual lee los encabezados en orden para navegar la página.</div>
+        </div>
+      </div>
+      <div class="syntax-block">
+        <div class="syntax-header">
+          <div class="win-dots"><div class="win-dot wd-r"></div><div class="win-dot wd-y"></div><div class="win-dot wd-g"></div></div>
+          <div class="syntax-title"><i class="fas fa-code"></i> Encabezados, párrafos y formato</div>
+          <div></div>
+        </div>
+        <div class="syntax-body">
+<pre><span class="cm">&lt;!-- Jerarquía de encabezados --&gt;</span>
+<span class="tag">&lt;h1&gt;</span>Título Principal de la Página<span class="tag">&lt;/h1&gt;</span>
+<span class="tag">&lt;h2&gt;</span>Sección: Inteligencia Artificial<span class="tag">&lt;/h2&gt;</span>
+<span class="tag">&lt;h3&gt;</span>Subsección: Redes Neuronales<span class="tag">&lt;/h3&gt;</span>
+<span class="tag">&lt;h4&gt;</span>Tema: Backpropagation<span class="tag">&lt;/h4&gt;</span>
+
+<span class="cm">&lt;!-- Párrafo normal --&gt;</span>
+<span class="tag">&lt;p&gt;</span>
+  HTML es el lenguaje con el que se construye
+  toda página web que existe en internet.
+<span class="tag">&lt;/p&gt;</span>
+
+<span class="cm">&lt;!-- Citas --&gt;</span>
+<span class="tag">&lt;blockquote</span> <span class="atr">cite</span>=<span class="val">"https://w3.org"</span><span class="tag">&gt;</span>
+  La web es más una creación social que tecnológica.
+<span class="tag">&lt;/blockquote&gt;</span>
+
+<span class="cm">&lt;!-- Separador temático --&gt;</span>
+<span class="tag">&lt;hr/&gt;</span>
+
+<span class="cm">&lt;!-- Salto de línea (dentro de texto) --&gt;</span>
+<span class="tag">&lt;p&gt;</span>Línea 1<span class="tag">&lt;br/&gt;</span>Línea 2 (mismo párrafo)<span class="tag">&lt;/p&gt;</span>
+
+<span class="cm">&lt;!-- Preformateado: preserva espacios --&gt;</span>
+<span class="tag">&lt;pre&gt;</span>
+  var x = 5;
+  var y = 10;
+  console.log(x + y);
+<span class="tag">&lt;/pre&gt;</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-header">
+        <div class="cc-icon" style="background:linear-gradient(135deg,#7c3aed,#a855f7)"><i class="fas fa-bold"></i></div>
+        <div>
+          <h3>Formato en línea (inline)</h3>
+          <p>Etiquetas para dar estilo dentro de un texto</p>
+        </div>
+      </div>
+      <div class="content-card-body">
+        <div class="tags-grid">
+          <div class="tag-item"><code>&lt;strong&gt;</code><span class="tag-desc">Texto importante en negrita. Tiene valor semántico: indica importancia.</span></div>
+          <div class="tag-item"><code>&lt;em&gt;</code><span class="tag-desc">Texto enfatizado en cursiva. También semántico: indica énfasis.</span></div>
+          <div class="tag-item"><code>&lt;b&gt;</code><span class="tag-desc">Negrita visual sin semántica. Para estilo sin importancia de contenido.</span></div>
+          <div class="tag-item"><code>&lt;i&gt;</code><span class="tag-desc">Cursiva visual sin semántica. Para términos técnicos, títulos de libros.</span></div>
+          <div class="tag-item"><code>&lt;u&gt;</code><span class="tag-desc">Subrayado. Úsalo con cuidado: puede confundirse con un enlace.</span></div>
+          <div class="tag-item"><code>&lt;s&gt;</code><span class="tag-desc">Tachado. Indica contenido eliminado o ya no relevante.</span></div>
+          <div class="tag-item"><code>&lt;mark&gt;</code><span class="tag-desc">Texto resaltado en amarillo. Como un marcador fluorescente digital.</span></div>
+          <div class="tag-item"><code>&lt;small&gt;</code><span class="tag-desc">Texto de tamaño menor. Para aclaraciones, notas legales, derechos de autor.</span></div>
+          <div class="tag-item"><code>&lt;sup&gt;</code><span class="tag-desc">Superíndice. Para exponentes: x² o notas al pie¹.</span></div>
+          <div class="tag-item"><code>&lt;sub&gt;</code><span class="tag-desc">Subíndice. Para fórmulas químicas: H₂O.</span></div>
+          <div class="tag-item"><code>&lt;code&gt;</code><span class="tag-desc">Código fuente en línea. Muestra en fuente monoespaciada.</span></div>
+          <div class="tag-item"><code>&lt;kbd&gt;</code><span class="tag-desc">Tecla o entrada de teclado. Ej: Presiona <kbd style="background:#eee;padding:1px 5px;border-radius:3px;font-family:monospace">Ctrl+S</kbd></span></div>
+          <div class="tag-item"><code>&lt;abbr&gt;</code><span class="tag-desc">Abreviatura. Al pasar el mouse aparece la definición completa.</span></div>
+          <div class="tag-item"><code>&lt;span&gt;</code><span class="tag-desc">Contenedor en línea sin semántica. Para aplicar estilos CSS a fragmentos de texto.</span></div>
+        </div>
+      </div>
+      <div class="syntax-block">
+        <div class="syntax-header">
+          <div class="win-dots"><div class="win-dot wd-r"></div><div class="win-dot wd-y"></div><div class="win-dot wd-g"></div></div>
+          <div class="syntax-title"><i class="fas fa-code"></i> Formato de texto en línea</div>
+          <div></div>
+        </div>
+        <div class="syntax-body">
+<pre><span class="tag">&lt;p&gt;</span>
+  Texto <span class="tag">&lt;strong&gt;</span>muy importante<span class="tag">&lt;/strong&gt;</span> y
+  texto <span class="tag">&lt;em&gt;</span>enfatizado<span class="tag">&lt;/em&gt;</span> en el mismo párrafo.
+<span class="tag">&lt;/p&gt;</span>
+
+<span class="tag">&lt;p&gt;</span>
+  El precio era <span class="tag">&lt;s&gt;</span>$500<span class="tag">&lt;/s&gt;</span>
+  ahora solo <span class="tag">&lt;mark&gt;</span>$299<span class="tag">&lt;/mark&gt;</span> 🎉
+<span class="tag">&lt;/p&gt;</span>
+
+<span class="tag">&lt;p&gt;</span>
+  Fórmula del agua: H<span class="tag">&lt;sub&gt;</span>2<span class="tag">&lt;/sub&gt;</span>O
+  y Einstein: E = mc<span class="tag">&lt;sup&gt;</span>2<span class="tag">&lt;/sup&gt;</span>
+<span class="tag">&lt;/p&gt;</span>
+
+<span class="tag">&lt;p&gt;</span>
+  Usa <span class="tag">&lt;code&gt;</span>console.log()<span class="tag">&lt;/code&gt;</span> para depurar.
+  Presiona <span class="tag">&lt;kbd&gt;</span>F12<span class="tag">&lt;/kbd&gt;</span> para abrir DevTools.
+<span class="tag">&lt;/p&gt;</span>
+
+<span class="tag">&lt;p&gt;</span>
+  La <span class="tag">&lt;abbr</span> <span class="atr">title</span>=<span class="val">"Inteligencia Artificial"</span><span class="tag">&gt;</span>IA<span class="tag">&lt;/abbr&gt;</span>
+  está transformando la educación.
+<span class="tag">&lt;/p&gt;</span>
+
+<span class="tag">&lt;p&gt;</span>
+  La palabra <span class="tag">&lt;span</span> <span class="atr">style</span>=<span class="val">"color:#e91e8c"</span><span class="tag">&gt;</span>rosa<span class="tag">&lt;/span&gt;</span>
+  está coloreada con un span.
+<span class="tag">&lt;/p&gt;</span></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sep"><span>📋</span></div>
+
+  <!-- ════════════════════
+       S4: LISTAS
+  ════════════════════ -->
+  <span class="section-anchor" id="s4"></span>
+  <div class="lang-section">
+    <div class="cat-header">
+      <div class="cat-header-icon" style="background:linear-gradient(135deg,#0369a1,#0ea5e9)">
+        <i class="fas fa-list"></i>
+      </div>
+      <div>
+        <h2>4. Listas</h2>
+        <p>Ordenadas, desordenadas y de definición</p>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-header">
+        <div class="cc-icon" style="background:linear-gradient(135deg,#0369a1,#0ea5e9)"><i class="fas fa-list-ul"></i></div>
+        <div>
+          <h3>Tipos de listas en HTML</h3>
+          <p>Tres formas diferentes de agrupar elementos</p>
+        </div>
+      </div>
+      <div class="content-card-body">
+        <div class="tags-grid">
+          <div class="tag-item"><code>&lt;ul&gt;</code><span class="tag-desc">Lista desordenada. Muestra puntos (bullets). Para ítems sin orden específico.</span></div>
+          <div class="tag-item"><code>&lt;ol&gt;</code><span class="tag-desc">Lista ordenada. Muestra números o letras. Para pasos, rangos, secuencias.</span></div>
+          <div class="tag-item"><code>&lt;li&gt;</code><span class="tag-desc">Elemento de lista. Va dentro de ul u ol. Puede contener otros elementos HTML.</span></div>
+          <div class="tag-item"><code>&lt;dl&gt;</code><span class="tag-desc">Lista de definición. Agrupa términos y sus descripciones. Como un glosario.</span></div>
+          <div class="tag-item"><code>&lt;dt&gt;</code><span class="tag-desc">Término a definir. Va dentro de dl. El "nombre" del término.</span></div>
+          <div class="tag-item"><code>&lt;dd&gt;</code><span class="tag-desc">Descripción del término. Va debajo de dt. La definición del término.</span></div>
+        </div>
+      </div>
+      <div class="syntax-block">
+        <div class="syntax-header">
+          <div class="win-dots"><div class="win-dot wd-r"></div><div class="win-dot wd-y"></div><div class="win-dot wd-g"></div></div>
+          <div class="syntax-title"><i class="fas fa-code"></i> Los tres tipos de listas</div>
+          <div></div>
+        </div>
+        <div class="syntax-body">
+<pre><span class="cm">&lt;!-- Lista desordenada (bullets) --&gt;</span>
+<span class="tag">&lt;ul&gt;</span>
+  <span class="tag">&lt;li&gt;</span>HTML — estructura<span class="tag">&lt;/li&gt;</span>
+  <span class="tag">&lt;li&gt;</span>CSS — estilos<span class="tag">&lt;/li&gt;</span>
+  <span class="tag">&lt;li&gt;</span>JavaScript — interactividad
+    <span class="cm">&lt;!-- Lista anidada --&gt;</span>
+    <span class="tag">&lt;ul&gt;</span>
+      <span class="tag">&lt;li&gt;</span>React<span class="tag">&lt;/li&gt;</span>
+      <span class="tag">&lt;li&gt;</span>Vue<span class="tag">&lt;/li&gt;</span>
+    <span class="tag">&lt;/ul&gt;</span>
+  <span class="tag">&lt;/li&gt;</span>
+<span class="tag">&lt;/ul&gt;</span>
+
+<span class="cm">&lt;!-- Lista ordenada (numerada) --&gt;</span>
+<span class="tag">&lt;ol</span> <span class="atr">type</span>=<span class="val">"1"</span> <span class="atr">start</span>=<span class="val">"1"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;li&gt;</span>Aprender HTML<span class="tag">&lt;/li&gt;</span>
+  <span class="tag">&lt;li&gt;</span>Aprender CSS<span class="tag">&lt;/li&gt;</span>
+  <span class="tag">&lt;li&gt;</span>Aprender JavaScript<span class="tag">&lt;/li&gt;</span>
+<span class="tag">&lt;/ol&gt;</span>
+<span class="cm">&lt;!-- type: "1" números | "A" mayúsc | "a" minúsc | "I" romanos --&gt;</span>
+
+<span class="cm">&lt;!-- Lista de definición (glosario) --&gt;</span>
+<span class="tag">&lt;dl&gt;</span>
+  <span class="tag">&lt;dt&gt;</span>HTML<span class="tag">&lt;/dt&gt;</span>
+  <span class="tag">&lt;dd&gt;</span>HyperText Markup Language. Lenguaje de marcado web.<span class="tag">&lt;/dd&gt;</span>
+
+  <span class="tag">&lt;dt&gt;</span>CSS<span class="tag">&lt;/dt&gt;</span>
+  <span class="tag">&lt;dd&gt;</span>Cascading Style Sheets. Lenguaje de estilos visuales.<span class="tag">&lt;/dd&gt;</span>
+
+  <span class="tag">&lt;dt&gt;</span>IA<span class="tag">&lt;/dt&gt;</span>
+  <span class="tag">&lt;dd&gt;</span>Inteligencia Artificial. Sistemas que aprenden y razonan.<span class="tag">&lt;/dd&gt;</span>
+<span class="tag">&lt;/dl&gt;</span></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sep"><span>🔗</span></div>
+
+  <!-- ════════════════════
+       S5: ENLACES E IMÁGENES
+  ════════════════════ -->
+  <span class="section-anchor" id="s5"></span>
+  <div class="lang-section">
+    <div class="cat-header">
+      <div class="cat-header-icon" style="background:linear-gradient(135deg,#0d9488,#14b8a6)">
+        <i class="fas fa-link"></i>
+      </div>
+      <div>
+        <h2>5. Enlaces e Imágenes</h2>
+        <p>Hipervínculos y elementos multimedia básicos</p>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-header">
+        <div class="cc-icon" style="background:linear-gradient(135deg,#0d9488,#14b8a6)"><i class="fas fa-external-link-alt"></i></div>
+        <div>
+          <h3>Etiqueta &lt;a&gt; — Ancla / Enlace</h3>
+          <p>La base del hipertexto: conectar páginas y recursos</p>
+        </div>
+      </div>
+      <div class="content-card-body">
+        <table class="attr-table">
+          <thead><tr><th>Atributo</th><th>Valores comunes</th><th>Descripción</th></tr></thead>
+          <tbody>
+            <tr><td><code>href</code></td><td><code>"https://..."</code> <code>"pagina.html"</code> <code>"#seccion"</code></td><td>URL de destino. Obligatorio.</td></tr>
+            <tr><td><code>target</code></td><td><code>"_blank"</code> <code>"_self"</code> <code>"_parent"</code></td><td>_blank: abre en nueva pestaña.</td></tr>
+            <tr><td><code>rel</code></td><td><code>"noopener"</code> <code>"noreferrer"</code></td><td>Seguridad al abrir en nueva pestaña.</td></tr>
+            <tr><td><code>download</code></td><td><code>"archivo.pdf"</code></td><td>Fuerza la descarga del enlace.</td></tr>
+            <tr><td><code>title</code></td><td><code>"Descripción"</code></td><td>Texto al pasar el mouse sobre el enlace.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="syntax-block">
+        <div class="syntax-header">
+          <div class="win-dots"><div class="win-dot wd-r"></div><div class="win-dot wd-y"></div><div class="win-dot wd-g"></div></div>
+          <div class="syntax-title"><i class="fas fa-code"></i> Tipos de enlaces</div>
+          <div></div>
+        </div>
+        <div class="syntax-body">
+<pre><span class="cm">&lt;!-- Enlace externo (abre en nueva pestaña) --&gt;</span>
+<span class="tag">&lt;a</span> <span class="atr">href</span>=<span class="val">"https://www.google.com"</span>
+   <span class="atr">target</span>=<span class="val">"_blank"</span>
+   <span class="atr">rel</span>=<span class="val">"noopener noreferrer"</span><span class="tag">&gt;</span>
+  Visita Google
+<span class="tag">&lt;/a&gt;</span>
+
+<span class="cm">&lt;!-- Enlace interno (misma carpeta) --&gt;</span>
+<span class="tag">&lt;a</span> <span class="atr">href</span>=<span class="val">"tarea01.html"</span><span class="tag">&gt;</span>Ver Tarea 01<span class="tag">&lt;/a&gt;</span>
+
+<span class="cm">&lt;!-- Enlace ancla (salta a una sección) --&gt;</span>
+<span class="tag">&lt;a</span> <span class="atr">href</span>=<span class="val">"#seccion-contacto"</span><span class="tag">&gt;</span>Ir a Contacto<span class="tag">&lt;/a&gt;</span>
+<span class="cm">&lt;!-- El destino debe tener ese id: --&gt;</span>
+<span class="tag">&lt;section</span> <span class="atr">id</span>=<span class="val">"seccion-contacto"</span><span class="tag">&gt;</span>...<span class="tag">&lt;/section&gt;</span>
+
+<span class="cm">&lt;!-- Enlace de correo electrónico --&gt;</span>
+<span class="tag">&lt;a</span> <span class="atr">href</span>=<span class="val">"mailto:sol@ejemplo.com"</span><span class="tag">&gt;</span>Escríbeme<span class="tag">&lt;/a&gt;</span>
+
+<span class="cm">&lt;!-- Enlace de teléfono (móvil) --&gt;</span>
+<span class="tag">&lt;a</span> <span class="atr">href</span>=<span class="val">"tel:+529611234567"</span><span class="tag">&gt;</span>Llámame<span class="tag">&lt;/a&gt;</span>
+
+<span class="cm">&lt;!-- Descarga de archivo --&gt;</span>
+<span class="tag">&lt;a</span> <span class="atr">href</span>=<span class="val">"cv.pdf"</span> <span class="atr">download</span>=<span class="val">"CV-SolLuna.pdf"</span><span class="tag">&gt;</span>
+  Descargar CV 📄
+<span class="tag">&lt;/a&gt;</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-header">
+        <div class="cc-icon" style="background:linear-gradient(135deg,#0d9488,#14b8a6)"><i class="fas fa-image"></i></div>
+        <div>
+          <h3>Etiqueta &lt;img&gt; — Imágenes</h3>
+          <p>Mostrar imágenes en la página web</p>
+        </div>
+      </div>
+      <div class="content-card-body">
+        <div class="note-box info">
+          <i class="fas fa-info-circle"></i>
+          <div>La etiqueta <code style="font-family:'Fira Code',monospace">&lt;img&gt;</code> es una etiqueta vacía (no tiene cierre). El atributo <strong>alt</strong> es obligatorio por accesibilidad: describe la imagen para lectores de pantalla y cuando la imagen no carga.</div>
+        </div>
+        <table class="attr-table" style="margin-top:12px">
+          <thead><tr><th>Atributo</th><th>Ejemplo</th><th>Descripción</th></tr></thead>
+          <tbody>
+            <tr><td><code>src</code></td><td><code>"foto.jpg"</code></td><td>Ruta de la imagen. Obligatorio.</td></tr>
+            <tr><td><code>alt</code></td><td><code>"Foto de Sol"</code></td><td>Texto alternativo. Obligatorio para accesibilidad.</td></tr>
+            <tr><td><code>width</code></td><td><code>"300"</code></td><td>Ancho en píxeles. Mejor definirlo en CSS.</td></tr>
+            <tr><td><code>height</code></td><td><code>"200"</code></td><td>Alto en píxeles. Define ambos para evitar "layout shift".</td></tr>
+            <tr><td><code>loading</code></td><td><code>"lazy"</code></td><td>Carga diferida: la imagen solo carga cuando está visible. Mejora el rendimiento.</td></tr>
+            <tr><td><code>title</code></td><td><code>"Descripción"</code></td><td>Tooltip al pasar el mouse.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="syntax-block">
+        <div class="syntax-header">
+          <div class="win-dots"><div class="win-dot wd-r"></div><div class="win-dot wd-y"></div><div class="win-dot wd-g"></div></div>
+          <div class="syntax-title"><i class="fas fa-code"></i> Imágenes y figure</div>
+          <div></div>
+        </div>
+        <div class="syntax-body">
+<pre><span class="cm">&lt;!-- Imagen básica --&gt;</span>
+<span class="tag">&lt;img</span> <span class="atr">src</span>=<span class="val">"foto.jpg"</span>
+     <span class="atr">alt</span>=<span class="val">"Foto de perfil de Sol Luna"</span>
+     <span class="atr">width</span>=<span class="val">"300"</span>
+     <span class="atr">height</span>=<span class="val">"300"</span>
+     <span class="atr">loading</span>=<span class="val">"lazy"</span><span class="tag">/&gt;</span>
+
+<span class="cm">&lt;!-- Imagen con figura y pie de foto (semántico) --&gt;</span>
+<span class="tag">&lt;figure&gt;</span>
+  <span class="tag">&lt;img</span> <span class="atr">src</span>=<span class="val">"tim-berners-lee.jpg"</span>
+       <span class="atr">alt</span>=<span class="val">"Tim Berners-Lee, creador de la WWW"</span>
+       <span class="atr">loading</span>=<span class="val">"lazy"</span><span class="tag">/&gt;</span>
+  <span class="tag">&lt;figcaption&gt;</span>
+    Tim Berners-Lee — Padre de la World Wide Web (1989)
+  <span class="tag">&lt;/figcaption&gt;</span>
+<span class="tag">&lt;/figure&gt;</span>
+
+<span class="cm">&lt;!-- Imagen como enlace --&gt;</span>
+<span class="tag">&lt;a</span> <span class="atr">href</span>=<span class="val">"index.html"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;img</span> <span class="atr">src</span>=<span class="val">"logo.png"</span> <span class="atr">alt</span>=<span class="val">"Ir al inicio"</span><span class="tag">/&gt;</span>
+<span class="tag">&lt;/a&gt;</span>
+
+<span class="cm">&lt;!-- Imagen responsiva con picture --&gt;</span>
+<span class="tag">&lt;picture&gt;</span>
+  <span class="tag">&lt;source</span> <span class="atr">media</span>=<span class="val">"(min-width:800px)"</span>
+          <span class="atr">srcset</span>=<span class="val">"banner-grande.jpg"</span><span class="tag">/&gt;</span>
+  <span class="tag">&lt;source</span> <span class="atr">media</span>=<span class="val">"(min-width:400px)"</span>
+          <span class="atr">srcset</span>=<span class="val">"banner-mediano.jpg"</span><span class="tag">/&gt;</span>
+  <span class="tag">&lt;img</span> <span class="atr">src</span>=<span class="val">"banner-chico.jpg"</span>
+       <span class="atr">alt</span>=<span class="val">"Banner portafolio"</span><span class="tag">/&gt;</span>
+<span class="tag">&lt;/picture&gt;</span></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sep"><span>📊</span></div>
+
+  <!-- ════════════════════
+       S6: TABLAS
+  ════════════════════ -->
+  <span class="section-anchor" id="s6"></span>
+  <div class="lang-section">
+    <div class="cat-header">
+      <div class="cat-header-icon" style="background:linear-gradient(135deg,#b45309,#d97706)">
+        <i class="fas fa-table"></i>
+      </div>
+      <div>
+        <h2>6. Tablas</h2>
+        <p>Para mostrar datos tabulares y relaciones entre ellos</p>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-header">
+        <div class="cc-icon" style="background:linear-gradient(135deg,#b45309,#d97706)"><i class="fas fa-th"></i></div>
+        <div>
+          <h3>Estructura de una tabla HTML</h3>
+          <p>Etiquetas para organizar datos en filas y columnas</p>
+        </div>
+      </div>
+      <div class="content-card-body">
+        <div class="note-box warn">
+          <i class="fas fa-exclamation-triangle"></i>
+          <div><strong>¡Las tablas son para datos, no para maquetación!</strong> En HTML antiguo se usaban tablas para diseñar layouts de página. Hoy eso está completamente obsoleto. Usa CSS Grid o Flexbox para layouts.</div>
+        </div>
+        <div class="tags-grid" style="margin-top:14px">
+          <div class="tag-item"><code>&lt;table&gt;</code><span class="tag-desc">Contenedor principal de la tabla. Todo va dentro de aquí.</span></div>
+          <div class="tag-item"><code>&lt;thead&gt;</code><span class="tag-desc">Sección de encabezado. Contiene las filas de títulos de columna.</span></div>
+          <div class="tag-item"><code>&lt;tbody&gt;</code><span class="tag-desc">Cuerpo de la tabla. Contiene las filas de datos principales.</span></div>
+          <div class="tag-item"><code>&lt;tfoot&gt;</code><span class="tag-desc">Pie de la tabla. Para totales, sumas u otros resúmenes.</span></div>
+          <div class="tag-item"><code>&lt;tr&gt;</code><span class="tag-desc">Table Row: fila de la tabla. Contiene celdas td o th.</span></div>
+          <div class="tag-item"><code>&lt;th&gt;</code><span class="tag-desc">Table Header: celda de encabezado. En negrita y centrada por defecto.</span></div>
+          <div class="tag-item"><code>&lt;td&gt;</code><span class="tag-desc">Table Data: celda de datos. El contenido de la tabla.</span></div>
+          <div class="tag-item"><code>&lt;caption&gt;</code><span class="tag-desc">Título descriptivo de la tabla. Importante para accesibilidad.</span></div>
+        </div>
+      </div>
+      <div class="syntax-block">
+        <div class="syntax-header">
+          <div class="win-dots"><div class="win-dot wd-r"></div><div class="win-dot wd-y"></div><div class="win-dot wd-g"></div></div>
+          <div class="syntax-title"><i class="fas fa-code"></i> Tabla completa con colspan y rowspan</div>
+          <div></div>
+        </div>
+        <div class="syntax-body">
+<pre><span class="tag">&lt;table&gt;</span>
+  <span class="tag">&lt;caption&gt;</span>Lenguajes de Programación Web<span class="tag">&lt;/caption&gt;</span>
+
+  <span class="tag">&lt;thead&gt;</span>
+    <span class="tag">&lt;tr&gt;</span>
+      <span class="tag">&lt;th&gt;</span>Lenguaje<span class="tag">&lt;/th&gt;</span>
+      <span class="tag">&lt;th&gt;</span>Tipo<span class="tag">&lt;/th&gt;</span>
+      <span class="tag">&lt;th&gt;</span>Año<span class="tag">&lt;/th&gt;</span>
+      <span class="tag">&lt;th&gt;</span>Nivel<span class="tag">&lt;/th&gt;</span>
+    <span class="tag">&lt;/tr&gt;</span>
+  <span class="tag">&lt;/thead&gt;</span>
+
+  <span class="tag">&lt;tbody&gt;</span>
+    <span class="tag">&lt;tr&gt;</span>
+      <span class="cm">&lt;!-- rowspan: esta celda ocupa 2 filas --&gt;</span>
+      <span class="tag">&lt;td</span> <span class="atr">rowspan</span>=<span class="val">"2"</span><span class="tag">&gt;</span>Frontend<span class="tag">&lt;/td&gt;</span>
+      <span class="tag">&lt;td&gt;</span>HTML<span class="tag">&lt;/td&gt;</span>
+      <span class="tag">&lt;td&gt;</span>1991<span class="tag">&lt;/td&gt;</span>
+      <span class="tag">&lt;td&gt;</span>⭐ Básico<span class="tag">&lt;/td&gt;</span>
+    <span class="tag">&lt;/tr&gt;</span>
+    <span class="tag">&lt;tr&gt;</span>
+      <span class="tag">&lt;td&gt;</span>CSS<span class="tag">&lt;/td&gt;</span>
+      <span class="tag">&lt;td&gt;</span>1996<span class="tag">&lt;/td&gt;</span>
+      <span class="tag">&lt;td&gt;</span>⭐ Básico<span class="tag">&lt;/td&gt;</span>
+    <span class="tag">&lt;/tr&gt;</span>
+    <span class="tag">&lt;tr&gt;</span>
+      <span class="tag">&lt;td&gt;</span>Backend<span class="tag">&lt;/td&gt;</span>
+      <span class="tag">&lt;td&gt;</span>Python<span class="tag">&lt;/td&gt;</span>
+      <span class="tag">&lt;td&gt;</span>1991<span class="tag">&lt;/td&gt;</span>
+      <span class="tag">&lt;td&gt;</span>⭐⭐ Medio<span class="tag">&lt;/td&gt;</span>
+    <span class="tag">&lt;/tr&gt;</span>
+    <span class="tag">&lt;tr&gt;</span>
+      <span class="cm">&lt;!-- colspan: esta celda ocupa 3 columnas --&gt;</span>
+      <span class="tag">&lt;td</span> <span class="atr">colspan</span>=<span class="val">"3"</span><span class="tag">&gt;</span>Total de lenguajes:<span class="tag">&lt;/td&gt;</span>
+      <span class="tag">&lt;td&gt;</span><span class="tag">&lt;strong&gt;</span>3<span class="tag">&lt;/strong&gt;&lt;/td&gt;</span>
+    <span class="tag">&lt;/tr&gt;</span>
+  <span class="tag">&lt;/tbody&gt;</span>
+<span class="tag">&lt;/table&gt;</span></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sep"><span>📝</span></div>
+
+  <!-- ════════════════════
+       S7: FORMULARIOS
+  ════════════════════ -->
+  <span class="section-anchor" id="s7"></span>
+  <div class="lang-section">
+    <div class="cat-header">
+      <div class="cat-header-icon" style="background:linear-gradient(135deg,#065f46,#10b981)">
+        <i class="fas fa-wpforms"></i>
+      </div>
+      <div>
+        <h2>7. Formularios</h2>
+        <p>Capturar información del usuario: el corazón de la interacción web</p>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-header">
+        <div class="cc-icon" style="background:linear-gradient(135deg,#065f46,#10b981)"><i class="fas fa-keyboard"></i></div>
+        <div>
+          <h3>Etiquetas y tipos de input</h3>
+          <p>Todo lo que necesitas para crear formularios completos</p>
+        </div>
+      </div>
+      <div class="content-card-body">
+        <div class="tags-grid">
+          <div class="tag-item"><code>&lt;form&gt;</code><span class="tag-desc">Contenedor del formulario. Define action (destino) y method (GET/POST).</span></div>
+          <div class="tag-item"><code>&lt;label&gt;</code><span class="tag-desc">Etiqueta de un campo. Asociada con "for". Mejora accesibilidad.</span></div>
+          <div class="tag-item"><code>&lt;input&gt;</code><span class="tag-desc">Campo de entrada. El más versátil. Su comportamiento cambia con el tipo.</span></div>
+          <div class="tag-item"><code>&lt;textarea&gt;</code><span class="tag-desc">Área de texto multilínea. Para mensajes, comentarios, descripciones largas.</span></div>
+          <div class="tag-item"><code>&lt;select&gt;</code><span class="tag-desc">Lista desplegable. Contiene elementos option para elegir.</span></div>
+          <div class="tag-item"><code>&lt;option&gt;</code><span class="tag-desc">Opción dentro de un select. Tiene atributo value para enviar datos.</span></div>
+          <div class="tag-item"><code>&lt;button&gt;</code><span class="tag-desc">Botón interactivo. Tipos: submit, reset, button.</span></div>
+          <div class="tag-item"><code>&lt;fieldset&gt;</code><span class="tag-desc">Agrupa campos relacionados con un borde. Para organizar formularios largos.</span></div>
+          <div class="tag-item"><code>&lt;legend&gt;</code><span class="tag-desc">Título del fieldset. Aparece en el borde del agrupador.</span></div>
+          <div class="tag-item"><code>&lt;datalist&gt;</code><span class="tag-desc">Sugerencias autocomplete para un input. Como un buscador con sugerencias.</span></div>
+        </div>
+      </div>
+      <div class="syntax-block">
+        <div class="syntax-header">
+          <div class="win-dots"><div class="win-dot wd-r"></div><div class="win-dot wd-y"></div><div class="win-dot wd-g"></div></div>
+          <div class="syntax-title"><i class="fas fa-code"></i> Formulario completo con todos los tipos</div>
+          <div></div>
+        </div>
+        <div class="syntax-body">
+<pre><span class="tag">&lt;form</span> <span class="atr">action</span>=<span class="val">"/enviar"</span> <span class="atr">method</span>=<span class="val">"POST"</span><span class="tag">&gt;</span>
+
+  <span class="tag">&lt;fieldset&gt;</span>
+    <span class="tag">&lt;legend&gt;</span>Datos personales<span class="tag">&lt;/legend&gt;</span>
+
+    <span class="cm">&lt;!-- Texto --&gt;</span>
+    <span class="tag">&lt;label</span> <span class="atr">for</span>=<span class="val">"nombre"</span><span class="tag">&gt;</span>Nombre:<span class="tag">&lt;/label&gt;</span>
+    <span class="tag">&lt;input</span> <span class="atr">type</span>=<span class="val">"text"</span> <span class="atr">id</span>=<span class="val">"nombre"</span>
+           <span class="atr">name</span>=<span class="val">"nombre"</span> <span class="atr">placeholder</span>=<span class="val">"Sol Luna"</span>
+           <span class="atr">required</span> <span class="atr">minlength</span>=<span class="val">"2"</span><span class="tag">/&gt;</span>
+
+    <span class="cm">&lt;!-- Email (valida formato automáticamente) --&gt;</span>
+    <span class="tag">&lt;label</span> <span class="atr">for</span>=<span class="val">"email"</span><span class="tag">&gt;</span>Email:<span class="tag">&lt;/label&gt;</span>
+    <span class="tag">&lt;input</span> <span class="atr">type</span>=<span class="val">"email"</span> <span class="atr">id</span>=<span class="val">"email"</span>
+           <span class="atr">name</span>=<span class="val">"email"</span> <span class="atr">required</span><span class="tag">/&gt;</span>
+
+    <span class="cm">&lt;!-- Contraseña (oculta caracteres) --&gt;</span>
+    <span class="tag">&lt;input</span> <span class="atr">type</span>=<span class="val">"password"</span> <span class="atr">minlength</span>=<span class="val">"8"</span><span class="tag">/&gt;</span>
+
+    <span class="cm">&lt;!-- Número con rango --&gt;</span>
+    <span class="tag">&lt;input</span> <span class="atr">type</span>=<span class="val">"number"</span> <span class="atr">min</span>=<span class="val">"1"</span>
+           <span class="atr">max</span>=<span class="val">"100"</span> <span class="atr">step</span>=<span class="val">"1"</span><span class="tag">/&gt;</span>
+
+    <span class="cm">&lt;!-- Fecha --&gt;</span>
+    <span class="tag">&lt;input</span> <span class="atr">type</span>=<span class="val">"date"</span> <span class="atr">name</span>=<span class="val">"fecha"</span><span class="tag">/&gt;</span>
+
+    <span class="cm">&lt;!-- Color picker --&gt;</span>
+    <span class="tag">&lt;input</span> <span class="atr">type</span>=<span class="val">"color"</span> <span class="atr">value</span>=<span class="val">"#e91e8c"</span><span class="tag">/&gt;</span>
+
+    <span class="cm">&lt;!-- Rango slider --&gt;</span>
+    <span class="tag">&lt;input</span> <span class="atr">type</span>=<span class="val">"range"</span> <span class="atr">min</span>=<span class="val">"0"</span>
+           <span class="atr">max</span>=<span class="val">"100"</span> <span class="atr">value</span>=<span class="val">"50"</span><span class="tag">/&gt;</span>
+
+    <span class="cm">&lt;!-- Checkbox y Radio --&gt;</span>
+    <span class="tag">&lt;input</span> <span class="atr">type</span>=<span class="val">"checkbox"</span> <span class="atr">id</span>=<span class="val">"acepto"</span>
+           <span class="atr">name</span>=<span class="val">"acepto"</span> <span class="atr">checked</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;label</span> <span class="atr">for</span>=<span class="val">"acepto"</span><span class="tag">&gt;</span>Acepto términos<span class="tag">&lt;/label&gt;</span>
+
+    <span class="tag">&lt;input</span> <span class="atr">type</span>=<span class="val">"radio"</span> <span class="atr">name</span>=<span class="val">"nivel"</span>
+           <span class="atr">value</span>=<span class="val">"basico"</span><span class="tag">/&gt;</span> Básico
+    <span class="tag">&lt;input</span> <span class="atr">type</span>=<span class="val">"radio"</span> <span class="atr">name</span>=<span class="val">"nivel"</span>
+           <span class="atr">value</span>=<span class="val">"avanzado"</span><span class="tag">/&gt;</span> Avanzado
+
+    <span class="cm">&lt;!-- Select desplegable --&gt;</span>
+    <span class="tag">&lt;select</span> <span class="atr">name</span>=<span class="val">"carrera"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;option</span> <span class="atr">value</span>=<span class="val">""</span><span class="tag">&gt;</span>Elige tu carrera<span class="tag">&lt;/option&gt;</span>
+      <span class="tag">&lt;option</span> <span class="atr">value</span>=<span class="val">"ia"</span><span class="tag">&gt;</span>Inteligencia Artificial<span class="tag">&lt;/option&gt;</span>
+      <span class="tag">&lt;option</span> <span class="atr">value</span>=<span class="val">"web"</span><span class="tag">&gt;</span>Desarrollo Web<span class="tag">&lt;/option&gt;</span>
+    <span class="tag">&lt;/select&gt;</span>
+
+    <span class="cm">&lt;!-- Textarea --&gt;</span>
+    <span class="tag">&lt;textarea</span> <span class="atr">rows</span>=<span class="val">"4"</span> <span class="atr">cols</span>=<span class="val">"40"</span>
+              <span class="atr">placeholder</span>=<span class="val">"Tu mensaje..."</span><span class="tag">&gt;&lt;/textarea&gt;</span>
+
+    <span class="cm">&lt;!-- Archivo --&gt;</span>
+    <span class="tag">&lt;input</span> <span class="atr">type</span>=<span class="val">"file"</span> <span class="atr">accept</span>=<span class="val">".pdf,.jpg,.png"</span><span class="tag">/&gt;</span>
+
+  <span class="tag">&lt;/fieldset&gt;</span>
+
+  <span class="cm">&lt;!-- Botones --&gt;</span>
+  <span class="tag">&lt;button</span> <span class="atr">type</span>=<span class="val">"submit"</span><span class="tag">&gt;</span>Enviar ✅<span class="tag">&lt;/button&gt;</span>
+  <span class="tag">&lt;button</span> <span class="atr">type</span>=<span class="val">"reset"</span><span class="tag">&gt;</span>Limpiar ❌<span class="tag">&lt;/button&gt;</span>
+
+<span class="tag">&lt;/form&gt;</span></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sep"><span>🏗️</span></div>
+
+  <!-- ════════════════════
+       S8: SEMÁNTICA HTML5
+  ════════════════════ -->
+  <span class="section-anchor" id="s8"></span>
+  <div class="lang-section">
+    <div class="cat-header">
+      <div class="cat-header-icon" style="background:linear-gradient(135deg,#e44d26,#f16529)">
+        <i class="fas fa-layer-group"></i>
+      </div>
+      <div>
+        <h2>8. Etiquetas Semánticas HTML5</h2>
+        <p>Elementos que describen el significado del contenido, no solo su apariencia</p>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-header">
+        <div class="cc-icon" style="background:linear-gradient(135deg,#e44d26,#f16529)"><i class="fas fa-puzzle-piece"></i></div>
+        <div>
+          <h3>¿Qué es la semántica HTML?</h3>
+          <p>La diferencia entre &lt;div&gt; y los elementos HTML5 modernos</p>
+        </div>
+      </div>
+      <div class="content-card-body">
+        <p>Antes de HTML5, los desarrolladores usaban <code style="font-family:'Fira Code',monospace;background:#fff0eb;color:#e44d26;padding:1px 6px;border-radius:4px">&lt;div&gt;</code> para todo. El problema es que un <code style="font-family:'Fira Code',monospace;background:#fff0eb;color:#e44d26;padding:1px 6px;border-radius:4px">&lt;div&gt;</code> no dice nada sobre su contenido. HTML5 introdujo etiquetas semánticas que sí describen su propósito. Esto beneficia el SEO, la accesibilidad y la legibilidad del código.</p>
+        <div class="tags-grid">
+          <div class="tag-item"><code>&lt;header&gt;</code><span class="tag-desc">Cabecera de la página o de una sección. Logo, navegación, título principal.</span></div>
+          <div class="tag-item"><code>&lt;nav&gt;</code><span class="tag-desc">Menú de navegación. Contiene los enlaces principales del sitio.</span></div>
+          <div class="tag-item"><code>&lt;main&gt;</code><span class="tag-desc">Contenido principal único. Solo debe haber uno por página. No incluir header/footer.</span></div>
+          <div class="tag-item"><code>&lt;section&gt;</code><span class="tag-desc">Sección temática del contenido. Debe tener su propio encabezado.</span></div>
+          <div class="tag-item"><code>&lt;article&gt;</code><span class="tag-desc">Contenido independiente y reutilizable. Noticias, posts, productos, comentarios.</span></div>
+          <div class="tag-item"><code>&lt;aside&gt;</code><span class="tag-desc">Contenido secundario o complementario. Barra lateral, anuncios, widgets.</span></div>
+          <div class="tag-item"><code>&lt;footer&gt;</code><span class="tag-desc">Pie de la página o sección. Derechos, links secundarios, contacto.</span></div>
+          <div class="tag-item"><code>&lt;figure&gt;</code><span class="tag-desc">Contenido ilustrativo: imagen, diagrama, código. Con figcaption opcional.</span></div>
+          <div class="tag-item"><code>&lt;figcaption&gt;</code><span class="tag-desc">Pie de foto/figura. Describe la imagen o elemento figure que la contiene.</span></div>
+          <div class="tag-item"><code>&lt;address&gt;</code><span class="tag-desc">Información de contacto del autor. Email, dirección, redes sociales.</span></div>
+          <div class="tag-item"><code>&lt;time&gt;</code><span class="tag-desc">Fecha u hora. Atributo datetime para formato legible por máquinas.</span></div>
+          <div class="tag-item"><code>&lt;details&gt;</code><span class="tag-desc">Sección desplegable. Muestra u oculta contenido al hacer clic.</span></div>
+          <div class="tag-item"><code>&lt;summary&gt;</code><span class="tag-desc">Título visible de un details. El texto que se ve antes de expandir.</span></div>
+          <div class="tag-item"><code>&lt;dialog&gt;</code><span class="tag-desc">Cuadro de diálogo / modal nativo de HTML5. Sin JavaScript externo.</span></div>
+          <div class="tag-item"><code>&lt;div&gt;</code><span class="tag-desc">Contenedor genérico sin semántica. Usar solo cuando no hay etiqueta semántica apropiada.</span></div>
+          <div class="tag-item"><code>&lt;span&gt;</code><span class="tag-desc">Contenedor en línea sin semántica. Para estilos CSS en fragmentos de texto.</span></div>
+        </div>
+      </div>
+      <div class="syntax-block">
+        <div class="syntax-header">
+          <div class="win-dots"><div class="win-dot wd-r"></div><div class="win-dot wd-y"></div><div class="win-dot wd-g"></div></div>
+          <div class="syntax-title"><i class="fas fa-code"></i> Layout semántico completo de una página</div>
+          <div></div>
+        </div>
+        <div class="syntax-body">
+<pre><span class="tag">&lt;body&gt;</span>
+
+  <span class="cm">&lt;!-- CABECERA GLOBAL --&gt;</span>
+  <span class="tag">&lt;header&gt;</span>
+    <span class="tag">&lt;h1&gt;</span>Portafolio Sol Luna<span class="tag">&lt;/h1&gt;</span>
+    <span class="tag">&lt;nav&gt;</span>
+      <span class="tag">&lt;a</span> <span class="atr">href</span>=<span class="val">"#inicio"</span><span class="tag">&gt;</span>Inicio<span class="tag">&lt;/a&gt;</span>
+      <span class="tag">&lt;a</span> <span class="atr">href</span>=<span class="val">"#tareas"</span><span class="tag">&gt;</span>Tareas<span class="tag">&lt;/a&gt;</span>
+      <span class="tag">&lt;a</span> <span class="atr">href</span>=<span class="val">"#contacto"</span><span class="tag">&gt;</span>Contacto<span class="tag">&lt;/a&gt;</span>
+    <span class="tag">&lt;/nav&gt;</span>
+  <span class="tag">&lt;/header&gt;</span>
+
+  <span class="cm">&lt;!-- CONTENIDO PRINCIPAL --&gt;</span>
+  <span class="tag">&lt;main&gt;</span>
+
+    <span class="tag">&lt;section</span> <span class="atr">id</span>=<span class="val">"tareas"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;h2&gt;</span>Mis Tareas<span class="tag">&lt;/h2&gt;</span>
+
+      <span class="cm">&lt;!-- Cada tarea es un artículo independiente --&gt;</span>
+      <span class="tag">&lt;article&gt;</span>
+        <span class="tag">&lt;h3&gt;</span>Tarea 01: Tim Berners-Lee<span class="tag">&lt;/h3&gt;</span>
+        <span class="tag">&lt;time</span> <span class="atr">datetime</span>=<span class="val">"2025-02-10"</span><span class="tag">&gt;</span>10 feb 2025<span class="tag">&lt;/time&gt;</span>
+        <span class="tag">&lt;figure&gt;</span>
+          <span class="tag">&lt;img</span> <span class="atr">src</span>=<span class="val">"tim.jpg"</span> <span class="atr">alt</span>=<span class="val">"Tim Berners-Lee"</span><span class="tag">/&gt;</span>
+          <span class="tag">&lt;figcaption&gt;</span>Creador de la WWW en 1989<span class="tag">&lt;/figcaption&gt;</span>
+        <span class="tag">&lt;/figure&gt;</span>
+        <span class="tag">&lt;p&gt;</span>Tim inventó la World Wide Web...<span class="tag">&lt;/p&gt;</span>
+
+        <span class="cm">&lt;!-- Acordeón nativo sin JS --&gt;</span>
+        <span class="tag">&lt;details&gt;</span>
+          <span class="tag">&lt;summary&gt;</span>Ver datos curiosos ▼<span class="tag">&lt;/summary&gt;</span>
+          <span class="tag">&lt;p&gt;</span>Nunca patentó la WWW...<span class="tag">&lt;/p&gt;</span>
+        <span class="tag">&lt;/details&gt;</span>
+      <span class="tag">&lt;/article&gt;</span>
+
+    <span class="tag">&lt;/section&gt;</span>
+
+    <span class="cm">&lt;!-- BARRA LATERAL --&gt;</span>
+    <span class="tag">&lt;aside&gt;</span>
+      <span class="tag">&lt;h3&gt;</span>Temas relacionados<span class="tag">&lt;/h3&gt;</span>
+      <span class="tag">&lt;ul&gt;</span>
+        <span class="tag">&lt;li&gt;</span><span class="tag">&lt;a</span> <span class="atr">href</span>=<span class="val">"#"</span><span class="tag">&gt;</span>Historia del Internet<span class="tag">&lt;/a&gt;&lt;/li&gt;</span>
+        <span class="tag">&lt;li&gt;</span><span class="tag">&lt;a</span> <span class="atr">href</span>=<span class="val">"#"</span><span class="tag">&gt;</span>Protocolo HTTP<span class="tag">&lt;/a&gt;&lt;/li&gt;</span>
+      <span class="tag">&lt;/ul&gt;</span>
+    <span class="tag">&lt;/aside&gt;</span>
+
+  <span class="tag">&lt;/main&gt;</span>
+
+  <span class="cm">&lt;!-- PIE DE PÁGINA GLOBAL --&gt;</span>
+  <span class="tag">&lt;footer&gt;</span>
+    <span class="tag">&lt;address&gt;</span>
+      Creado por <span class="tag">&lt;a</span> <span class="atr">href</span>=<span class="val">"mailto:sol@cbtis144.edu.mx"</span><span class="tag">&gt;</span>
+        Sol Luna Hernández
+      <span class="tag">&lt;/a&gt;</span>
+    <span class="tag">&lt;/address&gt;</span>
+    <span class="tag">&lt;p&gt;&lt;small&gt;</span>© 2025 CBTIS 144 · Cultura Digital 2<span class="tag">&lt;/small&gt;&lt;/p&gt;</span>
+  <span class="tag">&lt;/footer&gt;</span>
+
+<span class="tag">&lt;/body&gt;</span></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sep"><span>🎬</span></div>
+
+  <!-- ════════════════════
+       S9: MULTIMEDIA
+  ════════════════════ -->
+  <span class="section-anchor" id="s9"></span>
+  <div class="lang-section">
+    <div class="cat-header">
+      <div class="cat-header-icon" style="background:linear-gradient(135deg,#1d4ed8,#3b82f6)">
+        <i class="fas fa-photo-video"></i>
+      </div>
+      <div>
+        <h2>9. Multimedia — Audio, Video e iFrames</h2>
+        <p>Incrustar medios directamente en HTML5 sin plugins</p>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-header">
+        <div class="cc-icon" style="background:linear-gradient(135deg,#1d4ed8,#3b82f6)"><i class="fas fa-film"></i></div>
+        <div>
+          <h3>Video, Audio e iFrame</h3>
+          <p>HTML5 permite reproducir medios nativamente sin Flash</p>
+        </div>
+      </div>
+      <div class="content-card-body">
+        <div class="note-box tip">
+          <i class="fas fa-star"></i>
+          <div><strong>Gran avance de HTML5:</strong> Antes era necesario instalar Flash Player para reproducir video o audio. HTML5 lo hace de forma nativa, segura y compatible con todos los dispositivos.</div>
+        </div>
+        <div class="tags-grid" style="margin-top:14px">
+          <div class="tag-item"><code>&lt;video&gt;</code><span class="tag-desc">Reproductor de video nativo. Atributos: controls, autoplay, muted, loop, poster.</span></div>
+          <div class="tag-item"><code>&lt;audio&gt;</code><span class="tag-desc">Reproductor de audio. Mismos atributos que video. Formatos: MP3, OGG, WAV.</span></div>
+          <div class="tag-item"><code>&lt;source&gt;</code><span class="tag-desc">Fuente alternativa para video/audio. Permite ofrecer varios formatos al navegador.</span></div>
+          <div class="tag-item"><code>&lt;track&gt;</code><span class="tag-desc">Subtítulos y capítulos para video. Formato WebVTT. Accesibilidad.</span></div>
+          <div class="tag-item"><code>&lt;iframe&gt;</code><span class="tag-desc">Incrusta otra página web. YouTube, Google Maps, formularios externos.</span></div>
+          <div class="tag-item"><code>&lt;canvas&gt;</code><span class="tag-desc">Lienzo para gráficos 2D con JavaScript. Juegos, visualizaciones, animaciones.</span></div>
+          <div class="tag-item"><code>&lt;svg&gt;</code><span class="tag-desc">Gráficos vectoriales escalables directamente en HTML. Iconos, ilustraciones, logos.</span></div>
+          <div class="tag-item"><code>&lt;embed&gt;</code><span class="tag-desc">Incrustar contenido externo (PDF, Flash legacy). Usar iframe o object es preferible.</span></div>
+        </div>
+      </div>
+      <div class="syntax-block">
+        <div class="syntax-header">
+          <div class="win-dots"><div class="win-dot wd-r"></div><div class="win-dot wd-y"></div><div class="win-dot wd-g"></div></div>
+          <div class="syntax-title"><i class="fas fa-code"></i> Video, audio, iframe y canvas</div>
+          <div></div>
+        </div>
+        <div class="syntax-body">
+<pre><span class="cm">&lt;!-- VIDEO --&gt;</span>
+<span class="tag">&lt;video</span>
+  <span class="atr">src</span>=<span class="val">"presentacion.mp4"</span>
+  <span class="atr">poster</span>=<span class="val">"miniatura.jpg"</span>
+  <span class="atr">controls</span>
+  <span class="atr">width</span>=<span class="val">"640"</span>
+  <span class="atr">height</span>=<span class="val">"360"</span><span class="tag">&gt;</span>
+  <span class="cm">&lt;!-- Formatos alternativos --&gt;</span>
+  <span class="tag">&lt;source</span> <span class="atr">src</span>=<span class="val">"video.webm"</span> <span class="atr">type</span>=<span class="val">"video/webm"</span><span class="tag">/&gt;</span>
+  <span class="tag">&lt;source</span> <span class="atr">src</span>=<span class="val">"video.mp4"</span>  <span class="atr">type</span>=<span class="val">"video/mp4"</span><span class="tag">/&gt;</span>
+  <span class="cm">&lt;!-- Subtítulos --&gt;</span>
+  <span class="tag">&lt;track</span> <span class="atr">kind</span>=<span class="val">"subtitles"</span> <span class="atr">src</span>=<span class="val">"subs.vtt"</span>
+         <span class="atr">srclang</span>=<span class="val">"es"</span> <span class="atr">label</span>=<span class="val">"Español"</span><span class="tag">/&gt;</span>
+  Tu navegador no soporta video HTML5.
+<span class="tag">&lt;/video&gt;</span>
+
+<span class="cm">&lt;!-- AUDIO --&gt;</span>
+<span class="tag">&lt;audio</span> <span class="atr">controls</span> <span class="atr">loop</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;source</span> <span class="atr">src</span>=<span class="val">"musica.mp3"</span> <span class="atr">type</span>=<span class="val">"audio/mpeg"</span><span class="tag">/&gt;</span>
+  <span class="tag">&lt;source</span> <span class="atr">src</span>=<span class="val">"musica.ogg"</span> <span class="atr">type</span>=<span class="val">"audio/ogg"</span><span class="tag">/&gt;</span>
+<span class="tag">&lt;/audio&gt;</span>
+
+<span class="cm">&lt;!-- IFRAME: video de YouTube --&gt;</span>
+<span class="tag">&lt;iframe</span>
+  <span class="atr">src</span>=<span class="val">"https://www.youtube.com/embed/ID_VIDEO"</span>
+  <span class="atr">width</span>=<span class="val">"560"</span> <span class="atr">height</span>=<span class="val">"315"</span>
+  <span class="atr">allowfullscreen</span>
+  <span class="atr">title</span>=<span class="val">"Video explicativo de IA"</span>
+  <span class="atr">loading</span>=<span class="val">"lazy"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/iframe&gt;</span>
+
+<span class="cm">&lt;!-- IFRAME: Google Maps --&gt;</span>
+<span class="tag">&lt;iframe</span>
+  <span class="atr">src</span>=<span class="val">"https://maps.google.com/maps?q=CBTIS+144&output=embed"</span>
+  <span class="atr">width</span>=<span class="val">"600"</span> <span class="atr">height</span>=<span class="val">"400"</span>
+  <span class="atr">style</span>=<span class="val">"border:0"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/iframe&gt;</span>
+
+<span class="cm">&lt;!-- CANVAS (dibujado con JS) --&gt;</span>
+<span class="tag">&lt;canvas</span> <span class="atr">id</span>=<span class="val">"miCanvas"</span>
+        <span class="atr">width</span>=<span class="val">"400"</span> <span class="atr">height</span>=<span class="val">"200"</span><span class="tag">&gt;&lt;/canvas&gt;</span>
+<span class="tag">&lt;script&gt;</span>
+  <span class="kw">const</span> canvas = document.<span class="fn">getElementById</span>(<span class="str">'miCanvas'</span>);
+  <span class="kw">const</span> ctx    = canvas.<span class="fn">getContext</span>(<span class="str">'2d'</span>);
+  ctx.fillStyle = <span class="str">'#e91e8c'</span>;
+  ctx.<span class="fn">fillRect</span>(<span class="num">50</span>, <span class="num">50</span>, <span class="num">150</span>, <span class="num">80</span>);
+<span class="tag">&lt;/script&gt;</span></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sep"><span>🌍</span></div>
+
+  <!-- ════════════════════
+       S10: ATRIBUTOS GLOBALES
+  ════════════════════ -->
+  <span class="section-anchor" id="s10"></span>
+  <div class="lang-section">
+    <div class="cat-header">
+      <div class="cat-header-icon" style="background:linear-gradient(135deg,#92400e,#d97706)">
+        <i class="fas fa-cog"></i>
+      </div>
+      <div>
+        <h2>10. Atributos Globales</h2>
+        <p>Atributos que se pueden aplicar a cualquier etiqueta HTML</p>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-header">
+        <div class="cc-icon" style="background:linear-gradient(135deg,#92400e,#d97706)"><i class="fas fa-tags"></i></div>
+        <div>
+          <h3>Los atributos más importantes</h3>
+          <p>Presentes en casi todos los elementos HTML</p>
+        </div>
+      </div>
+      <div class="content-card-body">
+        <table class="attr-table">
+          <thead><tr><th>Atributo</th><th>Ejemplo</th><th>Descripción</th></tr></thead>
+          <tbody>
+            <tr><td><code>id</code></td><td><code>id="encabezado"</code></td><td>Identificador único en la página. Para CSS (#id) y JS (getElementById).</td></tr>
+            <tr><td><code>class</code></td><td><code>class="tarjeta activa"</code></td><td>Clases CSS. Un elemento puede tener varias separadas por espacio.</td></tr>
+            <tr><td><code>style</code></td><td><code>style="color:red"</code></td><td>CSS en línea. Evitarlo; usar clases CSS externas.</td></tr>
+            <tr><td><code>title</code></td><td><code>title="Más info"</code></td><td>Tooltip al pasar el mouse. También ayuda a la accesibilidad.</td></tr>
+            <tr><td><code>lang</code></td><td><code>lang="es"</code></td><td>Idioma del elemento. Útil para lectores de pantalla y SEO.</td></tr>
+            <tr><td><code>tabindex</code></td><td><code>tabindex="0"</code></td><td>Orden de navegación con teclado (Tab). 0: orden natural; -1: excluir.</td></tr>
+            <tr><td><code>hidden</code></td><td><code>hidden</code></td><td>Oculta el elemento. Equivale a display:none.</td></tr>
+            <tr><td><code>contenteditable</code></td><td><code>contenteditable="true"</code></td><td>Hace editable el contenido directamente en el navegador.</td></tr>
+            <tr><td><code>draggable</code></td><td><code>draggable="true"</code></td><td>Permite arrastrar el elemento con el mouse.</td></tr>
+            <tr><td><code>data-*</code></td><td><code>data-id="42"</code></td><td>Atributos personalizados para guardar datos en HTML. Accesibles por JS.</td></tr>
+            <tr><td><code>aria-*</code></td><td><code>aria-label="Menú"</code></td><td>Atributos de accesibilidad ARIA. Para lectores de pantalla.</td></tr>
+            <tr><td><code>role</code></td><td><code>role="navigation"</code></td><td>Define el rol del elemento para tecnología asistiva.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="syntax-block">
+        <div class="syntax-header">
+          <div class="win-dots"><div class="win-dot wd-r"></div><div class="win-dot wd-y"></div><div class="win-dot wd-g"></div></div>
+          <div class="syntax-title"><i class="fas fa-code"></i> Atributos globales en práctica</div>
+          <div></div>
+        </div>
+        <div class="syntax-body">
+<pre><span class="cm">&lt;!-- id y class: los más usados --&gt;</span>
+<span class="tag">&lt;div</span> <span class="atr">id</span>=<span class="val">"seccion-hero"</span> <span class="atr">class</span>=<span class="val">"hero activo"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;h1</span> <span class="atr">class</span>=<span class="val">"titulo-principal"</span><span class="tag">&gt;</span>Sol Luna<span class="tag">&lt;/h1&gt;</span>
+<span class="tag">&lt;/div&gt;</span>
+
+<span class="cm">&lt;!-- data-* para guardar datos --&gt;</span>
+<span class="tag">&lt;article</span>
+  <span class="atr">data-tarea-id</span>=<span class="val">"01"</span>
+  <span class="atr">data-materia</span>=<span class="val">"cultura-digital"</span>
+  <span class="atr">data-completado</span>=<span class="val">"true"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;h3&gt;</span>Tarea 01<span class="tag">&lt;/h3&gt;</span>
+<span class="tag">&lt;/article&gt;</span>
+
+<span class="cm">&lt;!-- Accesibilidad ARIA --&gt;</span>
+<span class="tag">&lt;button</span>
+  <span class="atr">aria-label</span>=<span class="val">"Cerrar menú de navegación"</span>
+  <span class="atr">aria-expanded</span>=<span class="val">"false"</span>
+  <span class="atr">type</span>=<span class="val">"button"</span><span class="tag">&gt;</span>
+  ✕
+<span class="tag">&lt;/button&gt;</span>
+
+<span class="cm">&lt;!-- Contenido editable (útil para prototipos) --&gt;</span>
+<span class="tag">&lt;p</span> <span class="atr">contenteditable</span>=<span class="val">"true"</span><span class="tag">&gt;</span>
+  Haz clic aquí para editar este texto 📝
+<span class="tag">&lt;/p&gt;</span>
+
+<span class="cm">&lt;!-- Acceso con JS a data-* --&gt;</span>
+<span class="tag">&lt;script&gt;</span>
+  <span class="kw">const</span> art = document.<span class="fn">querySelector</span>(<span class="str">'article'</span>);
+  console.<span class="fn">log</span>(art.dataset.tareaId);   <span class="cm">// "01"</span>
+  console.<span class="fn">log</span>(art.dataset.completado); <span class="cm">// "true"</span>
+<span class="tag">&lt;/script&gt;</span></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sep"><span>🔍</span></div>
+
+  <!-- ════════════════════
+       S11: META Y SEO
+  ════════════════════ -->
+  <span class="section-anchor" id="s11"></span>
+  <div class="lang-section">
+    <div class="cat-header">
+      <div class="cat-header-icon" style="background:linear-gradient(135deg,#065f46,#059669)">
+        <i class="fas fa-search"></i>
+      </div>
+      <div>
+        <h2>11. Etiquetas Meta y SEO</h2>
+        <p>Metadatos invisibles que controlan SEO, redes sociales y comportamiento del navegador</p>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-header">
+        <div class="cc-icon" style="background:linear-gradient(135deg,#065f46,#059669)"><i class="fas fa-tags"></i></div>
+        <div>
+          <h3>Metaetiquetas esenciales</h3>
+          <p>Lo que va en el &lt;head&gt; para posicionar tu web</p>
+        </div>
+      </div>
+      <div class="content-card-body">
+        <div class="tags-grid">
+          <div class="tag-item"><code>&lt;meta charset&gt;</code><span class="tag-desc">Codificación de texto. UTF-8 soporta todos los idiomas y caracteres especiales.</span></div>
+          <div class="tag-item"><code>&lt;meta viewport&gt;</code><span class="tag-desc">Control de vista en móviles. Esencial para diseño responsivo.</span></div>
+          <div class="tag-item"><code>&lt;meta description&gt;</code><span class="tag-desc">Descripción para Google. Aparece bajo el título en los resultados de búsqueda.</span></div>
+          <div class="tag-item"><code>&lt;meta keywords&gt;</code><span class="tag-desc">Palabras clave. Google ya no las usa activamente, pero otros motores sí.</span></div>
+          <div class="tag-item"><code>&lt;meta author&gt;</code><span class="tag-desc">Nombre del autor del documento.</span></div>
+          <div class="tag-item"><code>&lt;meta robots&gt;</code><span class="tag-desc">Instrucciones para robots de búsqueda: index/noindex, follow/nofollow.</span></div>
+          <div class="tag-item"><code>&lt;meta og:title&gt;</code><span class="tag-desc">Open Graph: título al compartir en Facebook, WhatsApp, LinkedIn.</span></div>
+          <div class="tag-item"><code>&lt;meta og:image&gt;</code><span class="tag-desc">Imagen que aparece al compartir en redes sociales.</span></div>
+          <div class="tag-item"><code>&lt;meta twitter:card&gt;</code><span class="tag-desc">Tipo de tarjeta al compartir en Twitter/X.</span></div>
+          <div class="tag-item"><code>&lt;link canonical&gt;</code><span class="tag-desc">URL canónica. Evita contenido duplicado en SEO.</span></div>
+        </div>
+      </div>
+      <div class="syntax-block">
+        <div class="syntax-header">
+          <div class="win-dots"><div class="win-dot wd-r"></div><div class="win-dot wd-y"></div><div class="win-dot wd-g"></div></div>
+          <div class="syntax-title"><i class="fas fa-code"></i> Head completo con SEO y Open Graph</div>
+          <div></div>
+        </div>
+        <div class="syntax-body">
+<pre><span class="tag">&lt;head&gt;</span>
+  <span class="cm">&lt;!-- ── Esenciales ──────────────────── --&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="atr">charset</span>=<span class="val">"UTF-8"</span><span class="tag">/&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="atr">name</span>=<span class="val">"viewport"</span>
+        <span class="atr">content</span>=<span class="val">"width=device-width, initial-scale=1.0"</span><span class="tag">/&gt;</span>
+
+  <span class="cm">&lt;!-- ── SEO básico ───────────────────── --&gt;</span>
+  <span class="tag">&lt;title&gt;</span>Portafolio Sol Luna · CBTIS 144<span class="tag">&lt;/title&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="atr">name</span>=<span class="val">"description"</span>
+        <span class="atr">content</span>=<span class="val">"Portafolio digital de Sol Luna,
+        estudiante de IA en CBTIS 144"</span><span class="tag">/&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="atr">name</span>=<span class="val">"author"</span>
+        <span class="atr">content</span>=<span class="val">"Sol Luna Hernández"</span><span class="tag">/&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="atr">name</span>=<span class="val">"keywords"</span>
+        <span class="atr">content</span>=<span class="val">"HTML, CSS, IA, portafolio, CBTIS"</span><span class="tag">/&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="atr">name</span>=<span class="val">"robots"</span>
+        <span class="atr">content</span>=<span class="val">"index, follow"</span><span class="tag">/&gt;</span>
+
+  <span class="cm">&lt;!-- URL canónica --&gt;</span>
+  <span class="tag">&lt;link</span> <span class="atr">rel</span>=<span class="val">"canonical"</span>
+        <span class="atr">href</span>=<span class="val">"https://sol.cbtis144.mx/"</span><span class="tag">/&gt;</span>
+
+  <span class="cm">&lt;!-- ── Open Graph (Facebook/WhatsApp) ── --&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="atr">property</span>=<span class="val">"og:type"</span>
+        <span class="atr">content</span>=<span class="val">"website"</span><span class="tag">/&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="atr">property</span>=<span class="val">"og:title"</span>
+        <span class="atr">content</span>=<span class="val">"Portafolio Sol Luna"</span><span class="tag">/&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="atr">property</span>=<span class="val">"og:description"</span>
+        <span class="atr">content</span>=<span class="val">"Trabajos de Cultura Digital 2"</span><span class="tag">/&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="atr">property</span>=<span class="val">"og:image"</span>
+        <span class="atr">content</span>=<span class="val">"https://sol.cbtis144.mx/preview.jpg"</span><span class="tag">/&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="atr">property</span>=<span class="val">"og:url"</span>
+        <span class="atr">content</span>=<span class="val">"https://sol.cbtis144.mx/"</span><span class="tag">/&gt;</span>
+
+  <span class="cm">&lt;!-- ── Twitter Card ──────────────────── --&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="atr">name</span>=<span class="val">"twitter:card"</span>
+        <span class="atr">content</span>=<span class="val">"summary_large_image"</span><span class="tag">/&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="atr">name</span>=<span class="val">"twitter:title"</span>
+        <span class="atr">content</span>=<span class="val">"Portafolio Sol Luna"</span><span class="tag">/&gt;</span>
+<span class="tag">&lt;/head&gt;</span></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sep"><span>✅</span></div>
+
+  <!-- ════════════════════
+       S12: BUENAS PRÁCTICAS
+  ════════════════════ -->
+  <span class="section-anchor" id="s12"></span>
+  <div class="lang-section">
+    <div class="cat-header">
+      <div class="cat-header-icon" style="background:linear-gradient(135deg,var(--rosa-oscuro),var(--rosa-medio))">
+        <i class="fas fa-medal"></i>
+      </div>
+      <div>
+        <h2>12. Buenas Prácticas HTML5</h2>
+        <p>Lo que distingue a un buen desarrollador de uno excelente</p>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-header">
+        <div class="cc-icon" style="background:linear-gradient(135deg,var(--rosa-oscuro),var(--rosa-medio))"><i class="fas fa-check-double"></i></div>
+        <div>
+          <h3>Reglas de oro del HTML profesional</h3>
+          <p>Hábitos que debes desarrollar desde el primer día</p>
+        </div>
+      </div>
+      <div class="content-card-body">
+
+        <div class="note-box tip">
+          <i class="fas fa-check-circle"></i>
+          <div><strong>✅ Usa siempre DOCTYPE y lang.</strong> <code style="font-family:'Fira Code',monospace">&lt;!DOCTYPE html&gt;</code> y <code style="font-family:'Fira Code',monospace">&lt;html lang="es"&gt;</code> son obligatorios. Sin ellos, el navegador entra en "quirks mode" (modo antiguo).</div>
+        </div>
+        <div class="note-box tip">
+          <i class="fas fa-check-circle"></i>
+          <div><strong>✅ Usa etiquetas semánticas.</strong> Prefiere <code style="font-family:'Fira Code',monospace">&lt;header&gt;</code>, <code style="font-family:'Fira Code',monospace">&lt;main&gt;</code>, <code style="font-family:'Fira Code',monospace">&lt;article&gt;</code> sobre <code style="font-family:'Fira Code',monospace">&lt;div&gt;</code> cuando sea posible. Tu código será más legible y accesible.</div>
+        </div>
+        <div class="note-box tip">
+          <i class="fas fa-check-circle"></i>
+          <div><strong>✅ Siempre incluye el atributo alt en imágenes.</strong> Es obligatorio por accesibilidad. Describe brevemente lo que muestra la imagen.</div>
+        </div>
+        <div class="note-box tip">
+          <i class="fas fa-check-circle"></i>
+          <div><strong>✅ Usa minúsculas para etiquetas y atributos.</strong> Aunque HTML no distingue mayúsculas, la convención profesional es escribir todo en minúsculas.</div>
+        </div>
+        <div class="note-box warn">
+          <i class="fas fa-times-circle"></i>
+          <div><strong>❌ Nunca uses tablas para maquetar layouts.</strong> Las tablas son solo para datos tabulares. Para diseño usa CSS Grid y Flexbox.</div>
+        </div>
+        <div class="note-box warn">
+          <i class="fas fa-times-circle"></i>
+          <div><strong>❌ Evita el CSS en línea (style="...").</strong> Separa estructura (HTML) de presentación (CSS externo). Solo úsalo en casos muy específicos o prototipos rápidos.</div>
+        </div>
+        <div class="note-box warn">
+          <i class="fas fa-times-circle"></i>
+          <div><strong>❌ No abuses de &lt;br&gt;.</strong> Si necesitas mucho espacio entre bloques, usa margin/padding en CSS, no múltiples saltos de línea.</div>
+        </div>
+        <div class="note-box info">
+          <i class="fas fa-info-circle"></i>
+          <div><strong>💡 Valida tu HTML.</strong> Usa el validador oficial del W3C en <strong>validator.w3.org</strong> para detectar errores en tu código. ¡Es gratuito!</div>
+        </div>
+        <div class="note-box info">
+          <i class="fas fa-info-circle"></i>
+          <div><strong>💡 Indenta tu código.</strong> Usa 2 espacios de sangría por nivel de anidamiento. Hace el código mucho más legible para ti y otros desarrolladores.</div>
+        </div>
+        <div class="note-box html">
+          <i class="fas fa-star"></i>
+          <div><strong>🌟 Accesibilidad primero.</strong> Piensa siempre en personas que usan lectores de pantalla. Etiquetas semánticas, atributos alt, labels en formularios y contraste adecuado hacen tu web inclusiva.</div>
+        </div>
+      </div>
+      <div class="syntax-block">
+        <div class="syntax-header">
+          <div class="win-dots"><div class="win-dot wd-r"></div><div class="win-dot wd-y"></div><div class="win-dot wd-g"></div></div>
+          <div class="syntax-title"><i class="fas fa-code"></i> Código bien escrito vs mal escrito</div>
+          <div></div>
+        </div>
+        <div class="syntax-body">
+<pre><span class="cm">❌ MAL — Código antiguo sin buenas prácticas:</span>
+<span class="tag">&lt;DIV</span> <span class="atr">id</span>=<span class="val">Header</span> <span class="atr">STYLE</span>=<span class="val">"background:pink"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;TABLE</span> <span class="atr">width</span>=<span class="val">100%</span><span class="tag">&gt;&lt;TR&gt;&lt;TD&gt;</span>
+    <span class="tag">&lt;IMG</span> <span class="atr">SRC</span>=<span class="val">logo.png</span><span class="tag">&gt;</span>     <span class="cm">&lt;!-- sin alt! --&gt;</span>
+    <span class="tag">&lt;br&gt;&lt;br&gt;&lt;br&gt;</span>               <span class="cm">&lt;!-- espacio con br --&gt;</span>
+    <span class="tag">&lt;b&gt;&lt;font</span> <span class="atr">color</span>=<span class="val">red</span><span class="tag">&gt;</span>Título<span class="tag">&lt;/font&gt;&lt;/b&gt;</span>
+  <span class="tag">&lt;/TD&gt;&lt;/TR&gt;&lt;/TABLE&gt;</span>
+<span class="tag">&lt;/DIV&gt;</span>
+
+
+<span class="cm">✅ BIEN — Código HTML5 profesional:</span>
+<span class="tag">&lt;header&gt;</span>
+  <span class="tag">&lt;img</span>
+    <span class="atr">src</span>=<span class="val">"logo.png"</span>
+    <span class="atr">alt</span>=<span class="val">"Logo Portafolio Sol Luna"</span>
+    <span class="atr">loading</span>=<span class="val">"lazy"</span>
+    <span class="atr">width</span>=<span class="val">"120"</span>
+    <span class="atr">height</span>=<span class="val">"60"</span><span class="tag">/&gt;</span>
+  <span class="tag">&lt;h1</span> <span class="atr">class</span>=<span class="val">"titulo-principal"</span><span class="tag">&gt;</span>Título<span class="tag">&lt;/h1&gt;</span>
+  <span class="tag">&lt;nav</span> <span class="atr">aria-label</span>=<span class="val">"Menú principal"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;a</span> <span class="atr">href</span>=<span class="val">"#inicio"</span><span class="tag">&gt;</span>Inicio<span class="tag">&lt;/a&gt;</span>
+  <span class="tag">&lt;/nav&gt;</span>
+<span class="tag">&lt;/header&gt;</span>
+
+
+<span class="cm">🗂️ ESTRUCTURA DE ARCHIVOS recomendada:</span>
+<span class="fn">portafolio/</span>
+├── <span class="str">index.html</span>                <span class="cm">← página principal</span>
+├── <span class="str">tarea01.html</span>
+├── <span class="str">tarea02.html</span>
+├── <span class="str">tarea03_html5.html</span>        <span class="cm">← esta guía</span>
+├── <span class="fn">css/</span>
+│   └── <span class="str">estilos.css</span>
+├── <span class="fn">js/</span>
+│   └── <span class="str">app.js</span>
+└── <span class="fn">img/</span>
+    ├── <span class="str">logo.png</span>
+    └── <span class="str">banner.jpg</span></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botón volver -->
+  <div class="back-footer">
+    <a href="index.html" class="btn-volver">
+      <i class="fas fa-arrow-left"></i> Volver al Portafolio
+    </a>
+  </div>
+
+</div><!-- /page-wrapper -->
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-escuela">
+    Centro de Bachillerato Tecnológico<br>Industrial y de Servicios 144
+  </div>
+  <div class="footer-linea"></div>
+  <div class="footer-especialidad">Especialidad · Inteligencia Artificial</div>
+  <div class="footer-nombre">Sol Luna Hernández</div>
+</footer>
+
+</body>
+</html>

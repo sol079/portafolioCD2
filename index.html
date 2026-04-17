@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portafolio – Cultura Digital 2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+
+    :root {
+      --rosa-prof:    #d4547a;
+      --rosa-medio:   #e8799a;
+      --rosa-claro:   #f7b8cb;
+      --rosa-palido:  #fde8ef;
+      --rosa-suave:   #fdf0f4;
+
+      --hueso:        #f5f0e8;
+      --hueso-borde:  #ede5d8;
+      --blanco:       #ffffff;
+      --negro:        #1a1a1a;
+      --gris:         #6b6b6b;
+      --gris-suave:   #999;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--hueso);
+      color: var(--negro);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ══════════════════════════════════
+       PORTADA
+    ══════════════════════════════════ */
+    header {
+      background: linear-gradient(150deg, #e8799a 0%, #f2a0b8 40%, #fbc8d8 75%, #fde8ef 100%);
+      padding: 72px 40px 62px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Círculos decorativos de fondo */
+    header::before {
+      content: '';
+      position: absolute;
+      width: 480px; height: 480px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,.22) 0%, transparent 68%);
+      top: -160px; right: -100px;
+      pointer-events: none;
+    }
+    header::after {
+      content: '';
+      position: absolute;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,.15) 0%, transparent 68%);
+      bottom: -100px; left: -70px;
+      pointer-events: none;
+    }
+
+    /* Círculos burbuja flotantes */
+    .burbuja {
+      position: absolute;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,.4);
+      background: rgba(255,255,255,.1);
+      pointer-events: none;
+    }
+    .b1 { width: 90px;  height: 90px;  top: 18px;  left: 6%; }
+    .b2 { width: 55px;  height: 55px;  top: 70px;  right: 9%; }
+    .b3 { width: 38px;  height: 38px;  bottom: 28px; left: 18%; }
+    .b4 { width: 22px;  height: 22px;  top: 30px;  right: 22%; }
+    .b5 { width: 70px;  height: 70px;  bottom: 20px; right: 6%; }
+
+    /* Tag pequeño "Portafolio" */
+    .tag-portafolio {
+      font-family: 'Fredoka One', cursive;
+      font-size: 0.75rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--blanco);
+      background: rgba(255,255,255,.22);
+      border: 1.5px solid rgba(255,255,255,.5);
+      padding: 5px 22px;
+      border-radius: 30px;
+      margin-bottom: 2px;
+    }
+
+    /* Título grande */
+    header h1 {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(3rem, 6.5vw, 5.4rem);
+      color: var(--blanco);
+      line-height: 1.0;
+      letter-spacing: 0.02em;
+      text-shadow: 0 2px 16px rgba(180,60,100,.25);
+    }
+    header h1 span {
+      color: var(--rosa-prof);
+      -webkit-text-stroke: 1px rgba(255,255,255,.6);
+    }
+
+    /* Especialidad mediana */
+    .especialidad {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(1rem, 2.4vw, 1.38rem);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.88);
+    }
+
+    /* By Sol Luna */
+    .autor {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,.7);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+    .autor strong { color: var(--blanco); font-weight: 800; }
+
+    /* Separador decorativo */
+    .separador {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 4px 0;
+    }
+    .separador span {
+      width: 40px; height: 1.5px;
+      background: rgba(255,255,255,.45);
+      border-radius: 2px;
+    }
+    .separador i { color: rgba(255,255,255,.65); font-size: 0.7rem; }
+
+    /* Redes sociales */
+    .redes {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .red-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--blanco);
+      background: rgba(255,255,255,.18);
+      border: 1.5px solid rgba(255,255,255,.45);
+      padding: 9px 24px;
+      border-radius: 40px;
+      font-family: 'Fredoka One', cursive;
+      font-size: 0.92rem;
+      letter-spacing: 0.05em;
+      transition: background .25s, transform .2s, box-shadow .2s;
+    }
+    .red-link:hover {
+      background: rgba(255,255,255,.32);
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 6px 18px rgba(180,60,100,.2);
+    }
+    .red-link i { font-size: 1.05rem; }
+    .red-link .fa-tiktok    { color: var(--blanco); }
+    .red-link .fa-instagram { color: #ffe0ec; }
+
+    /* tu-red placeholder */
+    .red-usuario {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,.55);
+      margin-top: 2px;
+      letter-spacing: 0.04em;
+    }
+
+    /* ══════════════════════════════════
+       CONTENEDOR CARDS — fondo hueso
+    ══════════════════════════════════ */
+    main {
+      flex: 1;
+      background: var(--hueso);
+      padding: 64px 36px 72px;
+      position: relative;
+    }
+
+    /* Puntos decorativos de fondo */
+    main::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(212,84,122,.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+
+    .seccion-titulo {
+      text-align: center;
+      margin-bottom: 48px;
+      position: relative;
+    }
+    .seccion-titulo h2 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 2rem;
+      color: var(--rosa-prof);
+      letter-spacing: 0.04em;
+    }
+    .seccion-titulo p {
+      font-size: 0.88rem;
+      color: var(--gris-suave);
+      margin-top: 6px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .linea-titulo {
+      width: 50px; height: 3px;
+      background: linear-gradient(90deg, var(--rosa-medio), var(--rosa-claro));
+      border-radius: 3px;
+      margin: 10px auto 0;
+    }
+
+    /* Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 28px;
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* ══════════════════════════════════
+       CARD — blanca con letras negras
+    ══════════════════════════════════ */
+    .card {
+      background: var(--blanco);
+      border-radius: 22px;
+      box-shadow: 0 4px 22px rgba(180,60,100,.10);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 1.5px solid var(--hueso-borde);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .card:hover {
+      transform: translateY(-7px) rotate(-0.4deg);
+      box-shadow: 0 14px 38px rgba(180,60,100,.18);
+    }
+
+    /* Imagen superior de la card */
+    .card-img {
+      height: 175px;
+      overflow: hidden;
+      position: relative;
+    }
+    .card-img svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      transition: transform .4s ease;
+    }
+    .card:hover .card-img svg {
+      transform: scale(1.05);
+    }
+
+    /* Cuerpo de la card */
+    .card-body {
+      padding: 20px 22px 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .card-numero {
+      font-family: 'Fredoka One', cursive;
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--rosa-prof);
+    }
+
+    .card h3 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.18rem;
+      color: var(--negro);
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+    }
+
+    .card p {
+      font-size: 0.84rem;
+      color: var(--gris);
+      line-height: 1.58;
+      font-weight: 600;
+      flex: 1;
+    }
+
+    .btn-tarea {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 10px 26px;
+      background: linear-gradient(135deg, var(--rosa-medio), var(--rosa-prof));
+      color: var(--blanco);
+      border: none;
+      border-radius: 30px;
+      font-family: 'Fredoka One', cursive;
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      text-decoration: none;
+      align-self: flex-start;
+      box-shadow: 0 4px 14px rgba(212,84,122,.28);
+      transition: transform .18s, box-shadow .18s;
+    }
+    .btn-tarea:hover {
+      transform: scale(1.06);
+      box-shadow: 0 7px 22px rgba(212,84,122,.42);
+    }
+
+    /* ══════════════════════════════════
+       PIE DE PÁGINA
+    ══════════════════════════════════ */
+    footer {
+      background: linear-gradient(135deg, #d4547a 0%, #e8799a 100%);
+      color: rgba(255,255,255,.75);
+      text-align: center;
+      padding: 40px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    footer .footer-corazon { font-size: 1.1rem; margin-bottom: 4px; }
+
+    footer .footer-escuela {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1rem;
+      color: var(--blanco);
+      letter-spacing: 0.02em;
+      max-width: 540px;
+      line-height: 1.4;
+    }
+    .footer-linea {
+      width: 44px; height: 2.5px;
+      background: rgba(255,255,255,.45);
+      border-radius: 3px;
+      margin: 8px auto;
+    }
+    footer .footer-especialidad {
+      font-family: 'Fredoka One', cursive;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.9);
+    }
+    footer .footer-nombre {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,.7);
+      font-weight: 700;
+      margin-top: 4px;
+      letter-spacing: 0.04em;
+    }
+    footer .footer-copy {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,.45);
+      margin-top: 10px;
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ PORTADA ══ -->
+  <header>
+    <div class="burbuja b1"></div>
+    <div class="burbuja b2"></div>
+    <div class="burbuja b3"></div>
+    <div class="burbuja b4"></div>
+    <div class="burbuja b5"></div>
+
+    <div class="tag-portafolio">🌸 Portafolio 🌸</div>
+
+    <h1>Cultura <span>Digital 2</span></h1>
+
+    <div class="especialidad">✦ Inteligencia Artificial ✦</div>
+
+    <div class="separador">
+      <span></span><i class="fas fa-star"></i><span></span>
+    </div>
+
+    <div class="autor">by <strong>Sol Luna</strong></div>
+
+    <!-- Redes sociales -->
+    <div class="redes">
+      <a target="_blanck" href="https://www.tiktok.com./munkli2.2" class="red-link">
+        <i class="fab fa-tiktok"></i> TikTok
+      </a>
+      <a target="_blanck" href="https://www.instagram.com/sol.lunnaa" class="red-link">
+        <i class="fab fa-instagram"></i> Instagram
+      </a>
+    </div>
+  </header>
+
+  <!-- ══ CARDS ══ -->
+  <main>
+    <div class="seccion-titulo">
+      <h2>🌸 Mis Tareas</h2>
+      <p>Trabajos del semestre · Cultura Digital 2</p>
+      <div class="linea-titulo"></div>
+    </div>
+
+    <div class="cards-grid">
+
+      <!-- CARD 1 – Introducción a la IA -->
+      <div class="card">
+        <div class="card-img">
+          <svg viewBox="0 0 400 175" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="p1a" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fce7f3"/>
+                <stop offset="100%" stop-color="#fbcfe8"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="175" fill="url(#p1a)"/>
+            <!-- circuito de fondo -->
+            <line x1="20" y1="87" x2="380" y2="87" stroke="#f9a8d4" stroke-width="1" stroke-dasharray="6 4"/>
+            <line x1="200" y1="10" x2="200" y2="165" stroke="#f9a8d4" stroke-width="1" stroke-dasharray="6 4"/>
+            <!-- Robot cara -->
+            <rect x="148" y="42" width="104" height="90" rx="20" fill="#fff" stroke="#f472b6" stroke-width="2.5"/>
+            <!-- Ojos -->
+            <rect x="165" y="62" width="24" height="18" rx="6" fill="#fbcfe8" stroke="#ec4899" stroke-width="2"/>
+            <circle cx="177" cy="71" r="6" fill="#db2777"/>
+            <circle cx="180" cy="68" r="2" fill="white" opacity=".8"/>
+            <rect x="211" y="62" width="24" height="18" rx="6" fill="#fbcfe8" stroke="#ec4899" stroke-width="2"/>
+            <circle cx="223" cy="71" r="6" fill="#db2777"/>
+            <circle cx="226" cy="68" r="2" fill="white" opacity=".8"/>
+            <!-- Boca -->
+            <path d="M174 100 Q200 114 226 100" stroke="#ec4899" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <!-- Antena -->
+            <line x1="200" y1="42" x2="200" y2="24" stroke="#f472b6" stroke-width="2.5"/>
+            <circle cx="200" cy="20" r="6" fill="#ec4899"/>
+            <circle cx="200" cy="20" r="3" fill="#fff"/>
+            <!-- Orejas / conectores -->
+            <rect x="136" y="68" width="12" height="22" rx="5" fill="#fce7f3" stroke="#f472b6" stroke-width="1.5"/>
+            <rect x="252" y="68" width="12" height="22" rx="5" fill="#fce7f3" stroke="#f472b6" stroke-width="1.5"/>
+            <!-- Nodos flotantes -->
+            <circle cx="70" cy="50" r="7" fill="#f9a8d4" opacity=".8"/>
+            <circle cx="330" cy="45" r="7" fill="#f9a8d4" opacity=".8"/>
+            <circle cx="60" cy="130" r="5" fill="#fda4af" opacity=".7"/>
+            <circle cx="340" cy="130" r="5" fill="#fda4af" opacity=".7"/>
+            <line x1="77" y1="54" x2="136" y2="72" stroke="#f9a8d4" stroke-width="1" opacity=".6"/>
+            <line x1="323" y1="49" x2="264" y2="72" stroke="#f9a8d4" stroke-width="1" opacity=".6"/>
+            <!-- Etiqueta -->
+            <rect x="120" y="148" width="160" height="19" rx="10" fill="#ec4899" opacity=".85"/>
+            <text x="200" y="161" text-anchor="middle" fill="white" font-size="9" font-family="sans-serif" font-weight="bold" letter-spacing="1.5">INTELIGENCIA ARTIFICIAL</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-numero">🌸 Tarea 01</span>
+          <h3>EL PADRE DEL INTERNET</h3>
+          <p>TIM BERNES LEE ES CONSIDERADO EL PADRE DEL INTERNET CREADOR DE LA WWW.</p>
+          <a href="tarea01.html" class="btn-tarea">Ver tarea</a>
+        </div>
+      </div>
+
+      <!-- CARD 2 – Redes Neuronales -->
+      <div class="card">
+        <div class="card-img">
+          <svg viewBox="0 0 400 175" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="p2a" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fdf2f8"/>
+                <stop offset="100%" stop-color="#fce7f3"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="175" fill="url(#p2a)"/>
+            <!-- Conexiones -->
+            <g stroke="#f9a8d4" stroke-width="1" opacity=".6">
+              <line x1="75" y1="45" x2="180" y2="35"/><line x1="75" y1="45" x2="180" y2="75"/>
+              <line x1="75" y1="45" x2="180" y2="115"/><line x1="75" y1="45" x2="180" y2="145"/>
+              <line x1="75" y1="87" x2="180" y2="35"/><line x1="75" y1="87" x2="180" y2="75"/>
+              <line x1="75" y1="87" x2="180" y2="115"/><line x1="75" y1="87" x2="180" y2="145"/>
+              <line x1="75" y1="130" x2="180" y2="35"/><line x1="75" y1="130" x2="180" y2="75"/>
+              <line x1="75" y1="130" x2="180" y2="115"/><line x1="75" y1="130" x2="180" y2="145"/>
+              <line x1="220" y1="35" x2="325" y2="62"/><line x1="220" y1="35" x2="325" y2="113"/>
+              <line x1="220" y1="75" x2="325" y2="62"/><line x1="220" y1="75" x2="325" y2="113"/>
+              <line x1="220" y1="115" x2="325" y2="62"/><line x1="220" y1="115" x2="325" y2="113"/>
+              <line x1="220" y1="145" x2="325" y2="62"/><line x1="220" y1="145" x2="325" y2="113"/>
+            </g>
+            <!-- Input -->
+            <circle cx="75" cy="45"  r="13" fill="white" stroke="#f472b6" stroke-width="2"/>
+            <circle cx="75" cy="87"  r="13" fill="white" stroke="#f472b6" stroke-width="2"/>
+            <circle cx="75" cy="130" r="13" fill="white" stroke="#f472b6" stroke-width="2"/>
+            <text x="75" y="49"  text-anchor="middle" fill="#db2777" font-size="9" font-family="sans-serif" font-weight="bold">X1</text>
+            <text x="75" y="91"  text-anchor="middle" fill="#db2777" font-size="9" font-family="sans-serif" font-weight="bold">X2</text>
+            <text x="75" y="134" text-anchor="middle" fill="#db2777" font-size="9" font-family="sans-serif" font-weight="bold">X3</text>
+            <!-- Hidden -->
+            <circle cx="200" cy="35"  r="13" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+            <circle cx="200" cy="75"  r="13" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+            <circle cx="200" cy="115" r="13" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+            <circle cx="200" cy="145" r="13" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+            <!-- Output -->
+            <circle cx="325" cy="62"  r="15" fill="#f9a8d4" stroke="#db2777" stroke-width="2.5"/>
+            <circle cx="325" cy="113" r="15" fill="#f9a8d4" stroke="#db2777" stroke-width="2.5"/>
+            <text x="325" y="66"  text-anchor="middle" fill="#831843" font-size="9" font-family="sans-serif" font-weight="bold">Y1</text>
+            <text x="325" y="117" text-anchor="middle" fill="#831843" font-size="9" font-family="sans-serif" font-weight="bold">Y2</text>
+            <!-- Labels -->
+            <text x="75"  y="162" text-anchor="middle" fill="#db2777" font-size="8" font-family="sans-serif" font-weight="bold">INPUT</text>
+            <text x="200" y="162" text-anchor="middle" fill="#db2777" font-size="8" font-family="sans-serif" font-weight="bold">HIDDEN</text>
+            <text x="325" y="162" text-anchor="middle" fill="#db2777" font-size="8" font-family="sans-serif" font-weight="bold">OUTPUT</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-numero">🌸 Tarea 02</span>
+          <h3>LENGUAJE DE DISEÑO Y PROGRAMACION</h3>
+          <p>EXISTEN DIFERENTES LENGUAJES CADA UNO CON UN ENFOQUE ESPECIFICO EXISTEN LENGUAJE DE DISEÑO Y MAQUETACION Y LENGUAJES DE PROGRAMACION.</p>
+          <a href="tarea02.html" class="btn-tarea">Ver tarea</a>
+        </div>
+      </div>
+
+      <!-- CARD 3 – Machine Learning -->
+      <div class="card">
+        <div class="card-img">
+          <svg viewBox="0 0 400 175" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="p3a" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fff1f2"/>
+                <stop offset="100%" stop-color="#ffe4e6"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="175" fill="url(#p3a)"/>
+            <!-- Ejes -->
+            <line x1="55" y1="145" x2="370" y2="145" stroke="#fda4af" stroke-width="2" stroke-linecap="round"/>
+            <line x1="55" y1="20"  x2="55"  y2="145" stroke="#fda4af" stroke-width="2" stroke-linecap="round"/>
+            <!-- Flecha eje X -->
+            <polygon points="370,141 378,145 370,149" fill="#fda4af"/>
+            <!-- Flecha eje Y -->
+            <polygon points="51,20 55,12 59,20" fill="#fda4af"/>
+            <!-- Guías -->
+            <line x1="55" y1="110" x2="368" y2="110" stroke="#fecdd3" stroke-width=".8"/>
+            <line x1="55" y1="75"  x2="368" y2="75"  stroke="#fecdd3" stroke-width=".8"/>
+            <line x1="55" y1="40"  x2="368" y2="40"  stroke="#fecdd3" stroke-width=".8"/>
+            <!-- Puntos dispersos -->
+            <circle cx="85"  cy="130" r="5" fill="#f43f5e" opacity=".85"/>
+            <circle cx="115" cy="118" r="5" fill="#f43f5e" opacity=".85"/>
+            <circle cx="145" cy="108" r="5" fill="#f43f5e" opacity=".85"/>
+            <circle cx="178" cy="94"  r="5" fill="#f43f5e" opacity=".85"/>
+            <circle cx="210" cy="82"  r="5" fill="#f43f5e" opacity=".85"/>
+            <circle cx="240" cy="70"  r="5" fill="#f43f5e" opacity=".85"/>
+            <circle cx="272" cy="57"  r="5" fill="#f43f5e" opacity=".85"/>
+            <circle cx="305" cy="44"  r="5" fill="#f43f5e" opacity=".85"/>
+            <circle cx="338" cy="33"  r="5" fill="#f43f5e" opacity=".85"/>
+            <!-- Outliers -->
+            <circle cx="130" cy="125" r="4" fill="#fb7185" opacity=".6"/>
+            <circle cx="190" cy="65"  r="4" fill="#fb7185" opacity=".6"/>
+            <circle cx="255" cy="88"  r="4" fill="#fb7185" opacity=".6"/>
+            <circle cx="320" cy="52"  r="4" fill="#fb7185" opacity=".6"/>
+            <!-- Línea de regresión -->
+            <line x1="68" y1="138" x2="355" y2="25" stroke="#db2777" stroke-width="3" stroke-linecap="round"/>
+            <!-- Label -->
+            <rect x="120" y="152" width="160" height="17" rx="9" fill="#db2777" opacity=".85"/>
+            <text x="200" y="164" text-anchor="middle" fill="white" font-size="8.5" font-family="sans-serif" font-weight="bold" letter-spacing="1">MACHINE LEARNING</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-numero">🌸 Tarea 03</span>
+          <h3>GUIA DE HTML5</h3>
+          <p>PORQUE ES HTML 5.</p>
+          <a href="tarea03.html" class="btn-tarea">Ver tarea</a>
+        </div>
+      </div>
+
+      <!-- CARD 4 – Procesamiento del Lenguaje -->
+      <div class="card">
+        <div class="card-img">
+          <svg viewBox="0 0 400 175" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="p4a" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fdf2f8"/>
+                <stop offset="100%" stop-color="#fce7f3"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="175" fill="url(#p4a)"/>
+            <!-- Burbuja bot izquierda -->
+            <rect x="22" y="18" width="185" height="42" rx="18" fill="white" stroke="#f472b6" stroke-width="2"/>
+            <polygon points="36,60 24,74 52,60" fill="white" stroke="#f472b6" stroke-width="1.5" stroke-linejoin="round"/>
+            <circle cx="38" cy="34" r="8" fill="#fce7f3" stroke="#f472b6" stroke-width="1.5"/>
+            <text x="36" y="38" text-anchor="middle" fill="#db2777" font-size="9">🤖</text>
+            <text x="120" y="34" text-anchor="middle" fill="#9d174d" font-size="8.5" font-family="sans-serif" font-weight="700">Hola! Soy un asistente</text>
+            <text x="120" y="47" text-anchor="middle" fill="#9d174d" font-size="8.5" font-family="sans-serif" font-weight="700">de lenguaje natural ✨</text>
+            <!-- Burbuja usuario derecha -->
+            <rect x="193" y="75" width="178" height="38" rx="18" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+            <polygon points="357,113 373,124 357,113" fill="#fce7f3" stroke="#ec4899" stroke-width="1.5" stroke-linejoin="round"/>
+            <text x="282" y="90" text-anchor="middle" fill="#9d174d" font-size="8.5" font-family="sans-serif" font-weight="700">¿Qué es el NLP?</text>
+            <text x="282" y="104" text-anchor="middle" fill="#9d174d" font-size="8.5" font-family="sans-serif" font-weight="700">Explícame 💬</text>
+            <!-- Burbuja respuesta bot -->
+            <rect x="18" y="120" width="220" height="38" rx="18" fill="white" stroke="#f472b6" stroke-width="2"/>
+            <polygon points="32,120 20,108 50,120" fill="white" stroke="#f472b6" stroke-width="1.5" stroke-linejoin="round"/>
+            <text x="128" y="135" text-anchor="middle" fill="#9d174d" font-size="8" font-family="sans-serif" font-weight="700">Procesamiento de Lenguaje</text>
+            <text x="128" y="148" text-anchor="middle" fill="#9d174d" font-size="8" font-family="sans-serif" font-weight="700">Natural: IA que entiende texto 🌸</text>
+            <!-- Puntos "escribiendo" -->
+            <circle cx="282" cy="148" r="4.5" fill="#ec4899" opacity=".5"/>
+            <circle cx="296" cy="148" r="4.5" fill="#ec4899" opacity=".75"/>
+            <circle cx="310" cy="148" r="4.5" fill="#ec4899"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-numero">🌸 Tarea 04</span>
+          <h3>GUIA PARA APRENDER CSS3</h3>
+          <p>PORQUE ES CSS3.</p>
+          <a href="tarea04.html" class="btn-tarea">Ver tarea</a>
+        </div>
+      </div>
+
+      <!-- CARD 5 – Visión por Computadora -->
+      <div class="card">
+        <div class="card-img">
+          <svg viewBox="0 0 400 175" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="p5a" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fdf4ff"/>
+                <stop offset="100%" stop-color="#fce7f3"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="175" fill="url(#p5a)"/>
+            <!-- Cara -->
+            <circle cx="200" cy="82" r="58" fill="white" stroke="#f9a8d4" stroke-width="2"/>
+            <!-- Cabello -->
+            <path d="M145 65 Q155 30 200 28 Q245 30 255 65" fill="#fce7f3" stroke="#f472b6" stroke-width="1.5"/>
+            <!-- Ojos con cajas de detección -->
+            <rect x="158" y="59" width="32" height="26" rx="4" fill="none" stroke="#ec4899" stroke-width="2"/>
+            <circle cx="174" cy="72" r="10" fill="#fce7f3" stroke="#f9a8d4" stroke-width="1.5"/>
+            <circle cx="174" cy="72" r="5" fill="#db2777"/>
+            <circle cx="177" cy="69" r="1.8" fill="white" opacity=".9"/>
+            <rect x="210" y="59" width="32" height="26" rx="4" fill="none" stroke="#ec4899" stroke-width="2"/>
+            <circle cx="226" cy="72" r="10" fill="#fce7f3" stroke="#f9a8d4" stroke-width="1.5"/>
+            <circle cx="226" cy="72" r="5" fill="#db2777"/>
+            <circle cx="229" cy="69" r="1.8" fill="white" opacity=".9"/>
+            <!-- Nariz -->
+            <ellipse cx="200" cy="88" rx="5" ry="3.5" fill="#fda4af" opacity=".7"/>
+            <!-- Boca -->
+            <path d="M183 101 Q200 112 217 101" stroke="#ec4899" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <!-- Recuadro detección cara completa -->
+            <rect x="136" y="22" width="128" height="120" rx="6" fill="none" stroke="#f472b6" stroke-width="2" stroke-dasharray="8 4"/>
+            <!-- Puntos landmark -->
+            <circle cx="158" cy="55" r="3" fill="#f9a8d4"/>
+            <circle cx="242" cy="55" r="3" fill="#f9a8d4"/>
+            <circle cx="200" cy="38" r="3" fill="#f9a8d4"/>
+            <circle cx="148" cy="82" r="3" fill="#f9a8d4"/>
+            <circle cx="252" cy="82" r="3" fill="#f9a8d4"/>
+            <circle cx="200" cy="115" r="3" fill="#f9a8d4"/>
+            <!-- Etiqueta -->
+            <rect x="145" y="150" width="110" height="18" rx="9" fill="#ec4899" opacity=".85"/>
+            <text x="200" y="163" text-anchor="middle" fill="white" font-size="8.5" font-family="sans-serif" font-weight="bold" letter-spacing="1">FACE DETECTION</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-numero">🌸 Tarea 05</span>
+          <h3>Visión por Computadora</h3>
+          <p>Sistemas de reconocimiento de imágenes y su uso en la vida cotidiana.</p>
+          <a href="#" class="btn-tarea">Ver tarea</a>
+        </div>
+      </div>
+
+      <!-- CARD 6 – Ética en la IA -->
+      <div class="card">
+        <div class="card-img">
+          <svg viewBox="0 0 400 175" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="p6a" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fdf2f8"/>
+                <stop offset="100%" stop-color="#fce7f3"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="175" fill="url(#p6a)"/>
+            <!-- Mástil de la balanza -->
+            <line x1="200" y1="20" x2="200" y2="148" stroke="#f472b6" stroke-width="3.5" stroke-linecap="round"/>
+            <!-- Base -->
+            <rect x="165" y="145" width="70" height="10" rx="5" fill="#f9a8d4"/>
+            <rect x="178" y="155" width="44" height="8" rx="4" fill="#fda4af"/>
+            <!-- Barra horizontal ligeramente inclinada (plato derecho más pesado) -->
+            <line x1="80" y1="68" x2="320" y2="58" stroke="#f472b6" stroke-width="3" stroke-linecap="round"/>
+            <!-- Cuerda plato izquierdo -->
+            <line x1="95"  y1="68" x2="83"  y2="102"/>
+            <line x1="130" y1="66" x2="142" y2="100"/>
+            <!-- Plato izquierdo -->
+            <ellipse cx="113" cy="103" rx="35" ry="9" fill="white" stroke="#f472b6" stroke-width="2"/>
+            <!-- Icono beneficio -->
+            <text x="113" y="96" text-anchor="middle" font-size="18">✅</text>
+            <text x="113" y="118" text-anchor="middle" fill="#db2777" font-size="7.5" font-family="sans-serif" font-weight="bold">BENEFICIOS</text>
+            <!-- Cuerda plato derecho -->
+            <line x1="270" y1="60" x2="258" y2="90"/>
+            <line x1="305" y1="59" x2="317" y2="89"/>
+            <!-- Plato derecho (más bajo) -->
+            <ellipse cx="288" cy="91" rx="35" ry="9" fill="white" stroke="#f472b6" stroke-width="2"/>
+            <text x="288" y="84" text-anchor="middle" font-size="18">⚠️</text>
+            <text x="288" y="106" text-anchor="middle" fill="#db2777" font-size="7.5" font-family="sans-serif" font-weight="bold">RIESGOS</text>
+            <!-- Estrellitas decorativas -->
+            <circle cx="45"  cy="35"  r="2.5" fill="#fda4af" opacity=".7"/>
+            <circle cx="355" cy="28"  r="2.5" fill="#fda4af" opacity=".7"/>
+            <circle cx="38"  cy="140" r="2"   fill="#fda4af" opacity=".6"/>
+            <circle cx="362" cy="135" r="2"   fill="#fda4af" opacity=".6"/>
+            <circle cx="60"  cy="80"  r="2"   fill="#fda4af" opacity=".5"/>
+            <circle cx="340" cy="90"  r="2"   fill="#fda4af" opacity=".5"/>
+            <!-- Label -->
+            <rect x="135" y="155" width="130" height="16" rx="8" fill="#db2777" opacity=".85"/>
+            <text x="200" y="167" text-anchor="middle" fill="white" font-size="8.5" font-family="sans-serif" font-weight="bold" letter-spacing="1">ÉTICA EN LA IA</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-numero">🌸 Tarea 06</span>
+          <h3>Ética en la IA</h3>
+          <p>Reflexión sobre los principios éticos, sesgos y responsabilidad en sistemas de IA.</p>
+          <a href="#" class="btn-tarea">Ver tarea</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ══ PIE DE PÁGINA ══ -->
+  <footer>
+    <div class="footer-corazon">🌸</div>
+    <div class="footer-escuela">
+      Centro de Bachillerato Tecnológico<br>Industrial y de Servicios 144
+    </div>
+    <div class="footer-linea"></div>
+    <div class="footer-especialidad">Especialidad · Inteligencia Artificial</div>
+    <div class="footer-nombre">Sol Luna Hernández</div>
+    <div class="footer-copy">Portafolio · Cultura Digital 2</div>
+  </footer>
+
+</body>
+</html>
